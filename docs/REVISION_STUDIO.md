@@ -90,3 +90,30 @@ flashcard weights and results are unchanged; `CALCULATION_VERSION` stays `rb-1`.
   a rebuild is queued. Best effort: a failure is logged by type and never fails or blocks the graph job.
 - **Without a worker or provider:** the fallback lines stand and `updating` is false. After a provider failure the topic
   stays `stale` and the next refresh or graph change retries.
+
+## Frontend
+
+Code: `frontend/src/features/revision-studio/`, API client `frontend/src/lib/api/revision-studio.ts` (types come from the
+generated OpenAPI file, never hand-copied). It lives in each subject's learning environment as the **Revision Studio**
+tab (`.../subjects/{id}/studio`), linked from the Knowledge Graph tab. It needs a folder (subject), so at workspace
+level the tab explains that.
+
+- **Overview** (`overview-map.tsx`): topic boxes joined by arrows labelled with the link count, coloured by mastery.
+  Small screens show the same topics as a list. Arrows are also written out as text for screen readers.
+- **Recaps** (`recap.tsx`): 30 seconds (one paragraph and a line per topic), 5 minutes (the open topic's concepts and
+  source pages), Full detail (every concept with a mastery bar, loaded when a topic is expanded). All text is built from
+  API data; with no notes yet only titles and mastery show.
+- **Revise weakest first**: orders topics by need (forgotten counts double, then shaky), opens each in Recall mode and
+  ends with a finished message. A deeper guided session with a summary is Prompt 3.
+- **Topic board** (`topic-board.tsx`, `board-layout.ts`): sticky notes joined by SVG lines with arrowheads and labels.
+  Positions are computed from `layout_type` and note order, never stored: cycle on a loop, flow in learning order in
+  rows of three, tree by depth, contrast in two facing columns with a dashed line and shared notes underneath, web with
+  the hub in the middle, cluster as a grid. A Layout menu overrides the layout (PATCH) and the reason line says why the
+  layout was chosen. Sub-topics appear as "See more" notes. Below the `md` breakpoint the board is a vertical list with
+  the relationship written between notes.
+- **Read and Recall**: Recall hides the one-liners ("Tap to recall"); revealing shows "Got it" and "Forgot", which call
+  the recall endpoint, recolour the note from the response and show "Saved". Revealed state is component state only.
+- **States**: loading, empty (build button plus a link to the knowledge graph), "Updating" tag while a rebuild is
+  queued (the overview is re-checked every 6 seconds, up to 12 times), and an error with retry.
+- **Colours**: green remembered, amber shaky, red forgotten, grey not tested, always with an icon and a word. Keyboard:
+  every note and topic is a button reachable by Tab; Enter opens it.

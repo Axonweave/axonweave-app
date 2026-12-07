@@ -30,6 +30,7 @@ export const TONES: Record<EnvironmentTab, Tone> = {
   graph: NEUTRAL,
   intelligence: NEUTRAL,
   revision: NEUTRAL,
+  studio: NEUTRAL,
   research: NEUTRAL,
   progress: NEUTRAL,
 };

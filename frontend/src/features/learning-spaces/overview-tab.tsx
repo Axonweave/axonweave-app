@@ -388,6 +388,7 @@ const TOOL_COPY: Record<ContextTool, { title: string; text: (name: string) => st
   graph: { title: "Knowledge Graph", text: () => "Concepts and how they connect" },
   intelligence: { title: "Intelligence", text: () => "Your strengths and gaps" },
   revision: { title: "Revision", text: () => "Spaced flashcard review" },
+  studio: { title: "Revision Studio", text: () => "Topic boards and recall" },
   research: { title: "Research", text: () => "Projects, papers, evidence" },
   progress: { title: "Progress", text: () => "Scores, reviews, streaks" },
 };

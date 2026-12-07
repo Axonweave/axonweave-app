@@ -6,12 +6,14 @@
  * nearest level it supports and says so (no silent widening, no invented filtering).
  */
 import { Info } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KnowledgeExplorer } from "@/features/knowledge/knowledge-explorer";
 import { IntelligenceView } from "@/features/knowledge/intelligence-view";
 import { ResearchStudio } from "@/features/research/research-studio";
 import { ProgressView } from "@/features/revision/progress-view";
 import { RevisionCentre } from "@/features/revision/revision-centre";
+import { RevisionStudio } from "@/features/revision-studio/revision-studio";
 import {
   ENVIRONMENT_TABS,
   SCOPE_LABELS,
@@ -101,6 +103,7 @@ const TOOL_NAMES: Record<ContextTool, string> = {
   graph: "The knowledge graph",
   intelligence: "Learner intelligence",
   revision: "Revision",
+  studio: "Revision Studio",
   research: "Research Studio",
   progress: "Progress",
 };
@@ -114,9 +117,33 @@ function renderTool(
   switch (tool) {
     case "graph":
       return (
-        <KnowledgeExplorer
-          scope={{ workspaceId: applied.workspaceId, subjectId: applied.subjectId }}
+        <div className="space-y-3">
+          {applied.subjectId ? (
+            <p className="text-muted-foreground text-sm">
+              Want to revise this graph?{" "}
+              <Link
+                href={environmentHref(space.ctx, "studio")}
+                className="text-primary underline underline-offset-2"
+              >
+                Open the Revision Studio
+              </Link>
+            </p>
+          ) : null}
+          <KnowledgeExplorer
+            scope={{ workspaceId: applied.workspaceId, subjectId: applied.subjectId }}
+          />
+        </div>
+      );
+    case "studio":
+      return applied.subjectId ? (
+        <RevisionStudio
+          subjectId={applied.subjectId}
+          graphHref={environmentHref(space.ctx, "graph")}
         />
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          The Revision Studio is built for one folder at a time. Open a folder to use it.
+        </p>
       );
     case "intelligence":
       return (
