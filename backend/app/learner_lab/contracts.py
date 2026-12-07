@@ -119,6 +119,9 @@ class Params:
     prereq_weight: float = 0.3  # how strongly prerequisites shift a thinly evidenced concept
     lift_cap: float = 0.7  # prerequisite signal alone never lifts mastery above this
     prereq_edge_floor: float = 0.0  # ignore prerequisite edges below this text confidence
+    own_prior_strength: float = (
+        2.0  # pseudo-answers the own-evidence estimate starts with (rb-1 stand-in)
+    )
 
     # I-03 diagnosis
     hop_decay: float = 0.85  # confidence kept per extra hop on a prerequisite path
