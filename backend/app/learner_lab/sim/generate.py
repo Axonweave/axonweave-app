@@ -340,3 +340,12 @@ def generate_world(seed: int) -> World:
         events=tuple(events),
         truth=truth,
     )
+
+
+def sample_skills(world: World, rng: random.Random) -> dict[str, float]:
+    """True skill per concept for one more fake learner, from the world's real prerequisite
+    structure. Uses the caller's rng, so it never changes `generate_world`'s output."""
+    prereqs: dict[str, list[str]] = {c.concept_id: [] for c in world.concepts}
+    for pre, con in sorted(world.truth.true_prerequisites):
+        prereqs[con].append(pre)
+    return _true_skill(rng, world.concepts, prereqs, rng.uniform(0.35, 0.95), None)

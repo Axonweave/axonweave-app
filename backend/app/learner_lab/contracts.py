@@ -165,7 +165,7 @@ class Params:
     max_ignored_streak: int = 4  # stop nudging after this many ignored in a row
 
     # I-40 edge confidence
-    learner_weight: float = 1.0  # weight of learner evidence in log-odds
+    learner_weight: float = 10.0  # log-odds added per unit of (shrunk) learner effect
     floor: float = 0.2  # learner evidence alone never pushes a confident text edge below this
     max_boost: float = 1.0  # most log-odds learner evidence can add
     min_learners: int = 10  # fewer learners than this means "uninformative"
@@ -174,4 +174,11 @@ class Params:
     low_a_threshold: float = 0.4  # prerequisite mastery counted as "low"
     shrink_strength: float = 20.0  # sample size at which an effect is half trusted
     confident_text: float = 0.7  # text confidence counted as "high" for the review queue
-    review_threshold: float = 0.3  # learner effect size that triggers review
+    review_threshold: float = 0.8  # learner confidence above which a low-text edge is reviewed
+    low_text_confidence: float = 0.4  # text confidence counted as "low" for the review queue
+    min_group_learners: int = 2  # learners needed in each of the high and low groups
+    evidence_z: float = 1.645  # standard errors needed to call an effect real (one-sided 95%)
+    expected_effect: float = (
+        0.15  # B-success gap expected between high and low A if the link is real
+    )
+    min_meaningful_effect: float = 0.05  # an effect confidently below this contradicts the link
