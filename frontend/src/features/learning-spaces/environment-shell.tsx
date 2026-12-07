@@ -14,6 +14,7 @@ import {
   Folder as FolderIcon,
   FolderTree,
   Gauge,
+  Layers,
   LayoutDashboard,
   Network,
   RotateCcw,
@@ -60,6 +61,7 @@ export const TAB_ICONS: Record<EnvironmentTab, React.ElementType> = {
   graph: Network,
   intelligence: Gauge,
   revision: RotateCcw,
+  studio: Layers,
   research: FlaskConical,
   progress: ClipboardCheck,
 };

@@ -28,6 +28,7 @@ export type EnvironmentTab =
   | "intelligence"
   | "tutor"
   | "revision"
+  | "studio"
   | "research"
   | "progress";
 
@@ -38,6 +39,7 @@ export const ENVIRONMENT_TABS: { id: EnvironmentTab; label: string; segment: str
   { id: "graph", label: "Knowledge Graph", segment: "graph" },
   { id: "intelligence", label: "Intelligence", segment: "intelligence" },
   { id: "revision", label: "Revision", segment: "revision" },
+  { id: "studio", label: "Revision Studio", segment: "studio" },
   { id: "research", label: "Research", segment: "research" },
   { id: "progress", label: "Progress", segment: "progress" },
 ];
@@ -86,6 +88,7 @@ const GLOBAL_TOOL_HREF: Record<EnvironmentTab, string> = {
   intelligence: "/insights",
   tutor: "/ai-tutor",
   revision: "/revision",
+  studio: "/subjects", // the studio belongs to one folder, so pick it first
   research: "/research",
   progress: "/progress",
 };
@@ -159,6 +162,8 @@ const SUPPORT: Record<ContextTool, (scope: LearningScope) => LearningScope> = {
   tutor: (s) => s, // conversations can be scoped to any level
   graph: (s) => (DEPTH[s] >= 1 ? "subject" : "workspace"),
   intelligence: (s) => (DEPTH[s] >= 1 ? "subject" : "workspace"),
+  // the studio is built per subject (folder level), so it needs one
+  studio: (s) => (DEPTH[s] >= 1 ? "subject" : "workspace"),
   research: () => "workspace",
   // revision lists and analytics filter by subject and chapter, not folder
   revision: (s) => (s === "folder" ? "subject" : s),
