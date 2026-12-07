@@ -109,6 +109,11 @@ class Params:
     min_session_minutes: int = 5  # clamp for preferred session length
     max_session_minutes: int = 90
     default_session_minutes: int = 20  # when no complete session is seen
+    default_latency_ms: float = 8000.0  # median latency reported when there are no timed answers
+    min_forgetting_concepts: int = (
+        3  # concepts with spaced answers needed to trust a forgetting estimate
+    )
+    min_forgetting_pairs: int = 12  # spaced answer pairs needed for "ok" forgetting confidence
 
     # I-02 mastery rb-2
     prereq_weight: float = 0.3  # how strongly prerequisites shift a thinly evidenced concept
