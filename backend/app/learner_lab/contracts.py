@@ -130,6 +130,7 @@ class Params:
     unseen_suspicion: float = 0.8  # recency factor for a never-practiced prerequisite
     fine_mastery: float = 0.75  # suspects with mastery above this are ignored
     recency_halflife_days: float = 14.0  # how fast suspicion grows after the fresh window
+    recency_boost: float = 0.5  # most extra suspicion a long-unpractised prerequisite can gain
 
     # I-15 Elo ratings
     elo_scale: float = 400.0  # rating points per factor of ten in odds
