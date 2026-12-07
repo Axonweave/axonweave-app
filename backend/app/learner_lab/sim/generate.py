@@ -24,6 +24,7 @@ from ..contracts import Edge, Event
 TOPIC_NAMES = ("Foundations", "Structures", "Processes", "Methods", "Applications")
 CONCEPTS_PER_TOPIC = 8
 LEARNER_COUNT = 20
+FAST_LEARNERS = 8  # learners in a --fast run
 DAYS = 60
 START = datetime(2026, 1, 1, tzinfo=UTC)  # fixed: the generator never reads the clock
 
@@ -147,7 +148,7 @@ def _build_graph(
 
 
 def _build_learners(
-    rng: random.Random,
+    rng: random.Random, count: int = LEARNER_COUNT
 ) -> tuple[
     tuple[SimLearner, ...], dict[str, float], dict[str, int], dict[str, float], dict[str, float]
 ]:
@@ -156,7 +157,7 @@ def _build_learners(
     peak: dict[str, int] = {}
     hint_propensity: dict[str, float] = {}
     ability: dict[str, float] = {}
-    for i in range(LEARNER_COUNT):
+    for i in range(count):
         lid = f"L{i + 1:02d}"
         skipper = rng.random() < 0.3
         learners.append(
@@ -276,11 +277,17 @@ def hash_free_index(learner_id: str) -> int:
     return sum(ord(ch) * (i + 1) for i, ch in enumerate(learner_id))
 
 
-def generate_world(seed: int) -> World:
-    """Build the whole fake world for `seed`. Deterministic."""
+def learner_count(fast: bool) -> int:
+    """How many fake learners a normal or --fast run uses."""
+    return FAST_LEARNERS if fast else LEARNER_COUNT
+
+
+def generate_world(seed: int, learner_total: int = LEARNER_COUNT) -> World:
+    """Build the whole fake world for `seed`. Deterministic. The default learner count gives
+    exactly the world the earlier steps were measured on."""
     rng = random.Random(seed)  # noqa: S311  (seeded fake data, not security)
     concepts, edges, prereqs = _build_graph(rng)
-    learners, forgetting, peak, hint_propensity, ability = _build_learners(rng)
+    learners, forgetting, peak, hint_propensity, ability = _build_learners(rng, learner_total)
 
     skill: dict[str, dict[str, float]] = {}
     planted_gap: dict[str, str] = {}

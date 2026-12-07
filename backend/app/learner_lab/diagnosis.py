@@ -154,11 +154,11 @@ def _own_mastery(answers: int, correct: int, params: Params) -> float:
     return (correct + params.prior_mastery * strength) / (answers + strength)
 
 
-def simulate() -> dict[str, object]:
-    from .sim.generate import generate_world
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
-    world = generate_world(SIM_SEED)
+    world = generate_world(seed, learner_count(fast))
     ids = [c.concept_id for c in world.concepts]
     hits: dict[str, list[float]] = {
         "diagnose": [0.0, 0.0],
@@ -203,13 +203,16 @@ def simulate() -> dict[str, object]:
             counts[cid][1] += int(e.correct)
             seen[cid] = e.at
 
-    print(
-        f"I-03 diagnosis (fake data, seed {SIM_SEED}, {cases} failed answers with a planted cause)"
-    )
+    print(f"I-03 diagnosis (fake data, seed {seed}, {cases} failed answers with a planted cause)")
     print(f"  {'method':<16} {'top-1':>7} {'top-3':>7}")
+    top1_by: dict[str, float] = {}
+    top3_by: dict[str, float] = {}
     out: dict[str, object] = {"cases": cases}
     for name, (top1, top3) in hits.items():
         r1, r3 = (top1 / cases, top3 / cases) if cases else (0.0, 0.0)
         print(f"  {name:<16} {r1:>7.1%} {r3:>7.1%}")
         out[name] = f"{r1:.1%} / {r3:.1%}"
+        top1_by[name], top3_by[name] = round(r1, 4), round(r3, 4)
+    out["top1"] = top1_by
+    out["top3"] = top3_by
     return out

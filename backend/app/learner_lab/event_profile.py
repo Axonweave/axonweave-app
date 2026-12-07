@@ -199,11 +199,11 @@ def _hour_distance(a: int, b: int) -> int:
     return min(d, HOURS - d)
 
 
-def simulate() -> dict[str, object]:
-    from .sim.generate import generate_world
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
-    world = generate_world(SIM_SEED)
+    world = generate_world(seed, learner_count(fast))
     now = world.start + timedelta(days=world.days)
     near = scored = 0
     errors: list[float] = []
@@ -228,6 +228,7 @@ def simulate() -> dict[str, object]:
     share = near / scored if scored else 0.0
     out: dict[str, object] = {
         "peak_hour_within_1h": f"{share:.0%} of {scored}",
+        "peak_share": round(share, 4),
         "peak_target_met": share >= PEAK_TARGET,
         "forgetting_mae": round(sum(errors) / len(errors), 4),
         "forgetting_mae_if_always_default": round(sum(baseline) / len(baseline), 4),
@@ -235,7 +236,7 @@ def simulate() -> dict[str, object]:
     }
     if ok_errors:
         out["forgetting_mae_ok_only"] = round(sum(ok_errors) / len(ok_errors), 4)
-    print(f"I-01 event profile (fake data, seed {SIM_SEED})")
+    print(f"I-01 event profile (fake data, seed {seed})")
     for key, value in out.items():
         print(f"  {key}: {value}")
     if share < PEAK_TARGET:

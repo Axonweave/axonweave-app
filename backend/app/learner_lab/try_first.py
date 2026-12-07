@@ -176,14 +176,14 @@ ASKS_FOR_ANSWER_AFTER = 2  # the fake learner demands the answer after this many
 STRUGGLING_SKILL = 0.4  # skill below this is reported as the "struggling" group
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
 
     from .sim import generate as g
 
     params = Params()
-    world = g.generate_world(SIM_SEED)
-    rng = random.Random(SIM_SEED)  # noqa: S311  (seeded fake data, not security)
+    world = g.generate_world(seed, g.learner_count(fast))
+    rng = random.Random(seed)  # noqa: S311  (seeded fake data, not security)
 
     def policy_gain(skill: float, profile: LearnerProfile) -> float:
         attempts = hints = 0
@@ -245,7 +245,7 @@ def simulate() -> dict[str, object]:
                     if skill < STRUGGLING_SKILL:
                         low[name].append(gain)
 
-    print(f"I-21 try-first (fake data, seed {SIM_SEED}, assumption-based learning model)")
+    print(f"I-21 try-first (fake data, seed {seed}, assumption-based learning model)")
     print(f"  {'policy':<20} {'mean gain':>10} {'struggling':>11}")
     out: dict[str, object] = {}
     for name, _ in policies:

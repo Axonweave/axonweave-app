@@ -184,13 +184,13 @@ def _hour_gap(a: int, b: int) -> int:
     return min(d, HOURS - d)
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
 
-    from .sim.generate import generate_world
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
-    world = generate_world(SIM_SEED)
+    world = generate_world(seed, learner_count(fast))
     start = world.start.replace(tzinfo=None)  # local naive time throughout
     stats = {name: {"sent": 0, "opened": 0, "churned": 0} for name in SCHEDULERS}
     churn_days: dict[str, list[int]] = {name: [] for name in SCHEDULERS}
@@ -206,14 +206,14 @@ def simulate() -> dict[str, object]:
         profile = LearnerProfile(
             lid, tuple(c / total for c in counts), 0.0, 0.0, 0.0, params.default_session_minutes
         )
-        rng = random.Random(SIM_SEED * 10007 + index)  # noqa: S311  (seeded fake data)
+        rng = random.Random(seed * 10007 + index)  # noqa: S311  (seeded fake data)
         due = [rng.random() < DUE_PROBABILITY for _ in range(DAYS)]
         self_open = [rng.random() < SELF_OPEN_PROBABILITY for _ in range(DAYS)]
         threshold = rng.randint(ANNOYANCE_MIN, ANNOYANCE_MAX)
         random_hours = [rng.randrange(HOURS) for _ in range(DAYS)]
 
         for name in SCHEDULERS:
-            draw = random.Random(SIM_SEED * 31 + index * 7 + SCHEDULERS.index(name))  # noqa: S311
+            draw = random.Random(seed * 31 + index * 7 + SCHEDULERS.index(name))  # noqa: S311
             history: list[PastNudge] = []
             annoyance = 0
             churned = False
@@ -253,7 +253,7 @@ def simulate() -> dict[str, object]:
 
     learners = len(world.learners)
     weeks = DAYS / 7.0
-    print(f"I-33 nudges (fake data, seed {SIM_SEED}, {learners} learners x {DAYS} days)")
+    print(f"I-33 nudges (fake data, seed {seed}, {learners} learners x {DAYS} days)")
     header = f"{'scheduler':<14} {'open rate':>10} {'per week':>9} {'churned':>8}"
     print(f"  {header} {'mean churn day':>15}")
     out: dict[str, object] = {}
@@ -265,6 +265,11 @@ def simulate() -> dict[str, object]:
         days = churn_days[name]
         mean_day = f"{sum(days) / len(days):.0f}" if days else "-"
         print(f"  {name:<14} {rate:>10.1%} {per_week:>9.2f} {churn:>8.0%} {mean_day:>15}")
-        out[name] = f"open {rate:.0%}, {per_week:.1f}/week, churn {churn:.0%}"
+        out[name] = {
+            "open_rate": round(rate, 4),
+            "per_week": round(per_week, 2),
+            "churn": round(churn, 4),
+            "mean_churn_day": round(sum(days) / len(days), 1) if days else None,
+        }
     print("  Note: opens and annoyance follow invented assumptions in this file, not evidence.")
     return out

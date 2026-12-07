@@ -199,14 +199,14 @@ def _accuracy(pairs: Sequence[tuple[float, bool]], threshold: float) -> float:
     return sum(1 for p, y in pairs if (p >= threshold) == y) / len(pairs)
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
 
-    from .sim.generate import generate_world
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
-    world = generate_world(SIM_SEED)
-    rng = random.Random(SIM_SEED)  # noqa: S311  (seeded fake data, not security)
+    world = generate_world(seed, learner_count(fast))
+    rng = random.Random(seed)  # noqa: S311  (seeded fake data, not security)
     ids = [c.concept_id for c in world.concepts]
     own_preds: list[tuple[float, bool]] = []
     rb2_preds: list[tuple[float, bool]] = []
@@ -244,7 +244,7 @@ def simulate() -> dict[str, object]:
         "rb2": (_accuracy(rb2_preds, params.prior_mastery), _log_loss(rb2_preds)),
         "always_0.5": (_accuracy(base_preds, params.prior_mastery), _log_loss(base_preds)),
     }
-    print(f"I-02 rb-2 mastery (fake data, seed {SIM_SEED}, {len(own_preds)} hidden answers)")
+    print(f"I-02 rb-2 mastery (fake data, seed {seed}, {len(own_preds)} hidden answers)")
     print(f"  {'method':<12} {'accuracy':>9} {'log-loss':>9}")
     for name, (accuracy, loss) in results.items():
         print(f"  {name:<12} {accuracy:>9.3f} {loss:>9.3f}")

@@ -307,7 +307,9 @@ def lowest_mastery(
 
 # ── simulation ───────────────────────────────────────────────────────────────
 
-SEEDS = tuple(range(1, 6))  # fake worlds
+SIM_SEED = 1
+SEEDS = tuple(range(1, 6))  # fake worlds (their count; the first seed comes from --seed)
+FAST_WORLDS = 2  # worlds in a --fast run
 BUDGETS = (15, 30, 45, 90)  # minutes
 EXAM_SIZE = 12  # concepts in the fake exam
 REVISED_RECALL = 0.95  # hidden recall of a concept after it is revised directly
@@ -340,17 +342,18 @@ def _standard_error(values: Sequence[float]) -> float:
     return math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1) / n)
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
 
-    from .sim.generate import generate_world
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
+    seeds = tuple(range(seed, seed + (FAST_WORLDS if fast else len(SEEDS))))
     scores: dict[tuple[int, str], list[float]] = {(b, m): [] for b in BUDGETS for m in METHODS}
     untouched: list[float] = []
 
-    for seed in SEEDS:
-        world = generate_world(seed)
+    for world_seed in seeds:
+        world = generate_world(world_seed, learner_count(fast))
         ids = [c.concept_id for c in world.concepts]
         degree = {c: 0 for c in ids}
         for e in world.edges:
@@ -367,7 +370,7 @@ def simulate() -> dict[str, object]:
 
         for index, learner in enumerate(world.learners):
             lid = learner.learner_id
-            rng = random.Random(seed * 1000 + index)  # noqa: S311  (seeded fake data)
+            rng = random.Random(world_seed * 1000 + index)  # noqa: S311  (seeded fake data)
             last: dict[str, float] = {}
             for ev in world.events:
                 if ev.learner_id == lid and ev.kind in ("answer", "recall") and ev.concept_id:
@@ -399,7 +402,7 @@ def simulate() -> dict[str, object]:
                 chosen = {
                     "graph greedy": select(concepts, world.edges, budget, params, text_cov),
                     "random": random_pick(
-                        concepts, world.edges, budget, params, seed * 7919 + index, text_cov
+                        concepts, world.edges, budget, params, world_seed * 7919 + index, text_cov
                     ),
                     "highest importance": highest_importance(
                         concepts, world.edges, budget, params, text_cov
@@ -412,7 +415,8 @@ def simulate() -> dict[str, object]:
                     scores[(budget, method)].append(_exam_score(sel, exam, hidden, true_cov))
 
     trials = len(untouched)
-    print(f"I-31 revision budget (fake data, {len(SEEDS)} worlds x 20 learners = {trials} trials)")
+    shape = f"{len(seeds)} worlds x {len(world.learners)} learners = {trials} trials"
+    print(f"I-31 revision budget (fake data, {shape})")
     print(
         f"  mean exam score of {EXAM_SIZE} concepts (higher is better; no revision = "
         f"{sum(untouched) / trials:.2f})"

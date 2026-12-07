@@ -153,15 +153,15 @@ def spearman(xs: Sequence[float], ys: Sequence[float]) -> float:
     return cov / (sx * sy) if sx > 0 and sy > 0 else 0.0
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
     from datetime import timedelta
 
-    from .sim.generate import generate_world
+    from .sim.generate import generate_world, learner_count
 
     params = Params()
-    world = generate_world(SIM_SEED)
-    rng = random.Random(SIM_SEED)  # noqa: S311  (seeded fake data, not security)
+    world = generate_world(seed, learner_count(fast))
+    rng = random.Random(seed)  # noqa: S311  (seeded fake data, not security)
     topics = sorted({c.topic for c in world.concepts})
     learners = [x.learner_id for x in world.learners]
 
@@ -180,7 +180,7 @@ def simulate() -> dict[str, object]:
     }
     topic_of = dict(items)
 
-    print(f"I-15 Elo (fake data, seed {SIM_SEED}, {len(items)} items, {len(learners)} learners)")
+    print(f"I-15 Elo (fake data, seed {seed}, {len(items)} items, {len(learners)} learners)")
     print(f"  {'answers/item':>12} {'Spearman':>9} {'pick within 0.1':>16} {'random pick':>12}")
     out: dict[str, object] = {}
     for per_item in ANSWERS_PER_ITEM:

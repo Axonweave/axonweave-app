@@ -181,6 +181,7 @@ def flag_review_queue(
 SIM_SEED = 1
 LEARNER_COUNTS = (10, 30, 100)
 REPEATS = 5  # fresh sets of learners per size, averaged
+FAST_REPEATS = 2  # the same in a --fast run
 ANSWERS_PER_LEARNER = 10  # answers each learner gave on each concept
 A_NOISE_SD = 0.1  # error in the observed mastery on A
 FALSE_TEXT_RANGE = (0.5, 0.9)  # text confidence of planted wrong links ("plausible")
@@ -197,14 +198,21 @@ def _auc(scores: Sequence[float], labels: Sequence[bool]) -> float:
     return wins / (len(pos) * len(neg))
 
 
-def simulate() -> dict[str, object]:
+def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     import random
 
-    from .sim.generate import GUESS_RATE, SLIP_RATE, generate_world, sample_skills
+    from .sim.generate import (
+        GUESS_RATE,
+        SLIP_RATE,
+        generate_world,
+        learner_count,
+        sample_skills,
+    )
 
     params = Params()
-    world = generate_world(SIM_SEED)
-    rng = random.Random(SIM_SEED)  # noqa: S311  (seeded fake data, not security)
+    repeats = FAST_REPEATS if fast else REPEATS
+    world = generate_world(seed, learner_count(fast))
+    rng = random.Random(seed)  # noqa: S311  (seeded fake data, not security)
 
     true_pairs: dict[tuple[str, str], float] = {}
     for e in world.edges:
@@ -236,8 +244,8 @@ def simulate() -> dict[str, object]:
     wrong_total = labels.count(False)
 
     print(
-        f"I-40 edge confidence (fake data, seed {SIM_SEED}, {len(true_pairs)} real and "
-        f"{wrong_total} planted wrong links, mean of {REPEATS} runs)"
+        f"I-40 edge confidence (fake data, seed {seed}, {len(true_pairs)} real and "
+        f"{wrong_total} planted wrong links, mean of {repeats} runs)"
     )
     print(
         f"  {'learners':>8} {'method':<16} {'precision':>9} {'recall':>7} {'AUC':>6} "
@@ -247,7 +255,7 @@ def simulate() -> dict[str, object]:
     for n_learners in LEARNER_COUNTS:
         totals: dict[str, list[float]] = {m: [0.0, 0.0, 0.0] for m in METHODS}
         caught = flagged_real = 0.0
-        for _ in range(REPEATS):
+        for _ in range(repeats):
             skills = [sample_skills(world, rng) for _ in range(n_learners)]
             scored: list[tuple[Edge, EdgeConfidence]] = []
             for edge, _real in links:
@@ -269,14 +277,14 @@ def simulate() -> dict[str, object]:
                 tp = sum(1 for p_, y in zip(predicted, labels, strict=True) if p_ and y)
                 precision = tp / max(1, sum(predicted))
                 recall = tp / labels.count(True)
-                totals[method][0] += precision / REPEATS
-                totals[method][1] += recall / REPEATS
-                totals[method][2] += _auc(scores, labels) / REPEATS
+                totals[method][0] += precision / repeats
+                totals[method][1] += recall / repeats
+                totals[method][2] += _auc(scores, labels) / repeats
             queue = flag_review_queue(scored, params)
             wrong_set = {(e.from_id, e.to_id) for (e, real) in links if not real}
-            caught += sum(1 for r in queue if (r.edge.from_id, r.edge.to_id) in wrong_set) / REPEATS
+            caught += sum(1 for r in queue if (r.edge.from_id, r.edge.to_id) in wrong_set) / repeats
             flagged_real += (
-                sum(1 for r in queue if (r.edge.from_id, r.edge.to_id) not in wrong_set) / REPEATS
+                sum(1 for r in queue if (r.edge.from_id, r.edge.to_id) not in wrong_set) / repeats
             )
         for method in METHODS:
             precision, recall, auc = totals[method]
