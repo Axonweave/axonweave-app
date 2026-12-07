@@ -29,6 +29,7 @@ from app.modules.research.paper_routes import router as research_papers_router
 from app.modules.research.routes import router as research_router
 from app.modules.revision.routes import card_router as revision_card_router
 from app.modules.revision.routes import router as revision_router
+from app.modules.revision_studio.routes import router as revision_studio_router
 from app.modules.search.routes import router as search_router
 from app.modules.study.collection_routes import router as collection_router
 from app.modules.study.flashcard_routes import router as flashcard_router
@@ -80,3 +81,4 @@ router.include_router(research_citation_router)
 router.include_router(research_draft_router)
 router.include_router(research_concept_router)
 router.include_router(research_dashboard_router)
+router.include_router(revision_studio_router)

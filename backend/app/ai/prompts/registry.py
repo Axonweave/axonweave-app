@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass
 
-from app.ai.prompts import academic_tutor, doubt, knowledge, rag, research, study
+from app.ai.prompts import academic_tutor, doubt, knowledge, rag, research, revision_studio, study
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +42,9 @@ PROMPTS: tuple[PromptDefinition, ...] = (
     PromptDefinition(knowledge.EXTRACT_KEY, knowledge.EXTRACT_VERSION, knowledge.EXTRACT),
     PromptDefinition(
         knowledge.MISCONCEPTION_KEY, knowledge.MISCONCEPTION_VERSION, knowledge.MISCONCEPTION
+    ),
+    PromptDefinition(
+        revision_studio.NOTES_KEY, revision_studio.NOTES_VERSION, revision_studio.NOTES
     ),
 )
 

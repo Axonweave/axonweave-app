@@ -38,7 +38,7 @@ from app.database.fk import SetNullColumnsFK
 LINK_SOURCE_TYPES = ("quiz_question", "flashcard")
 LINK_METHODS = ("exact_name", "alias", "source_reference", "user")
 LINK_STATUSES = ("confirmed", "proposed", "rejected")
-EVIDENCE_SOURCE_TYPES = ("quiz_answer", "flashcard_review")
+EVIDENCE_SOURCE_TYPES = ("quiz_answer", "flashcard_review", "recall_note")
 
 
 def _sql(values: tuple[str, ...]) -> str:

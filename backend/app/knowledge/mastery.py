@@ -41,7 +41,14 @@ from typing import Any
 
 CALCULATION_VERSION = "rb-1"
 
-RELIABILITY = {"quiz_answer": 1.0, "quiz_answer_ai": 0.85, "flashcard_review": 0.7}
+# `recall_note` (Revision Studio, D-151) is the learner's own "got it / forgot" on a one-line
+# note: weaker than a flashcard rating because there is no scheduled prompt or rating scale.
+RELIABILITY = {
+    "quiz_answer": 1.0,
+    "quiz_answer_ai": 0.85,
+    "flashcard_review": 0.7,
+    "recall_note": 0.5,
+}
 DIFFICULTY_WEIGHT = {"easy": 0.6, "medium": 1.0, "hard": 1.3}
 HALF_LIFE_DAYS = 30.0
 RECENCY_FLOOR = 0.25
@@ -160,6 +167,10 @@ def calculate(items: list[EvidenceItem], now: datetime) -> MasteryResult:
         "flashcard_lapses": max((i.lapses or 0 for i in cards), default=0),
         "weight_total": round(total_w, 3),
     }
+    recalls = [i for i in ordered if i.source_type == "recall_note"]
+    if recalls:  # only present when used, so explanations of other evidence are unchanged
+        facts["recall_notes"] = len(recalls)
+        facts["recall_average"] = _mean([i.value for i in recalls])
     explanation = {
         "version": CALCULATION_VERSION,
         "facts": facts,
@@ -198,6 +209,9 @@ def describe(name: str, result: MasteryResult) -> str:
     if f.get("flashcard_reviews"):
         k = f["flashcard_reviews"]
         parts.append(f"{k} flashcard review{'s' if k != 1 else ''}")
+    if f.get("recall_notes"):
+        k = f["recall_notes"]
+        parts.append(f"{k} recall check{'s' if k != 1 else ''}")
     basis = " and ".join(parts)
     if result.state == "INSUFFICIENT_EVIDENCE":
         return (
