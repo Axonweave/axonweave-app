@@ -8,6 +8,7 @@ from fastapi import APIRouter, Query
 
 from app.core.dependencies import ActiveUser, DbSession
 from app.learner_lab_adapters.diagnosis import diagnose_concept
+from app.learner_lab_adapters.hint_policy import hint_policy
 from app.learner_lab_adapters.revision_plan import (
     DEFAULT_BUDGET,
     MAX_BUDGET,
@@ -22,6 +23,9 @@ from app.learner_lab_adapters.schemas import (
     LearnerLabDeleteResponse,
     LearnerLabDiagnosisOut,
     LearnerLabDiagnosisResponse,
+    LearnerLabHintIn,
+    LearnerLabHintOut,
+    LearnerLabHintResponse,
     LearnerLabPlanOut,
     LearnerLabPlanResponse,
     LearnerLabProfileOut,
@@ -109,3 +113,12 @@ async def get_revision_plan(
     """What to revise in the minutes you have. Read-only: nothing is scheduled."""
     data = await revision_plan(db, current_user.id, subject_id, minutes)
     return LearnerLabPlanResponse(data=LearnerLabPlanOut(**data))
+
+
+@router.post("/hint-policy", response_model=LearnerLabHintResponse)
+async def post_hint_policy(
+    body: LearnerLabHintIn, current_user: ActiveUser, db: DbSession
+) -> LearnerLabHintResponse:
+    """How much help to give now. A pure decision: nothing is stored and no access is granted."""
+    data = await hint_policy(db, current_user.id, **body.model_dump())
+    return LearnerLabHintResponse(data=LearnerLabHintOut(**data))

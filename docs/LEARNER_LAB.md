@@ -57,9 +57,20 @@ after forgetting, 6 minutes per concept (lab default; the app has no per-concept
 practised concepts are offered. Read-only: it does not schedule anything or touch flashcard schedules.
 UI: "Short on time?" card at the top of the Revision Studio, hidden unless the lab is on.
 
+## B5: try first (hint policy)
+
+`POST /learner/hint-policy` takes the situation (attempts, seconds, hints given, exam mode, whether the
+learner demanded the answer, doubt popup, optional concept) and returns a level (ask to try, nudge,
+hint, worked step, full answer), a reason and a one-line instruction. Mastery comes from the caller's own
+concept state, habits from their own events; a concept that is not theirs is a 404. It is a pure
+decision: nothing is stored, and it never grants or withholds access (permissions stay in code). It is
+**not yet connected to the tutor prompt**: the tutor has no hint control and changing prompts is a
+separate, reviewed step. The lab's verdict used invented learner assumptions (I-21), so this needs a
+real pilot before it shapes what learners see.
+
 ## Not wired yet
 
-- Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server.
+- Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server and the B5 policy is not used by the tutor.
 - Browser sender for session start/end: the endpoint exists and is tested; no page calls it yet.
 
 ## Later steps

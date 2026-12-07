@@ -12,6 +12,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.knowledge import KnowledgeNode
+from app.models.learner import LearnerConceptState
 from app.models.learner_event import LearnerEvent
 from app.models.quiz import QuizAttemptAnswer
 from app.models.subject import Subject
@@ -131,3 +132,19 @@ class LearnerEventRepository:
             )
         ).scalar_one_or_none()
         return value or "UTC"
+
+    async def concept_mastery(
+        self, user_id: uuid.UUID, concept_id: uuid.UUID
+    ) -> tuple[float | None, float]:
+        """(mastery, confidence) of one of this user's concepts; (None, 0) when not assessed yet."""
+        row = (
+            await self._db.execute(
+                select(LearnerConceptState.mastery_estimate, LearnerConceptState.confidence).where(
+                    LearnerConceptState.user_id == user_id,
+                    LearnerConceptState.knowledge_node_id == concept_id,
+                )
+            )
+        ).first()
+        if row is None or row[0] is None:
+            return None, 0.0
+        return float(row[0]), float(row[1])

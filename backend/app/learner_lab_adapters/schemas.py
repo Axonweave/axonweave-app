@@ -148,3 +148,28 @@ class LearnerLabPlanOut(BaseModel):
 class LearnerLabPlanResponse(BaseModel):
     success: bool = True
     data: LearnerLabPlanOut
+
+
+class LearnerLabHintIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    concept_id: uuid.UUID | None = None
+    attempts_this_question: int = Field(default=0, ge=0, le=50)
+    seconds_since_question: float = Field(default=0, ge=0, le=86_400)
+    hints_already: int = Field(default=0, ge=0, le=MAX_HINTS)
+    is_exam_mode: bool = False
+    learner_asked_for_answer: bool = False
+    is_doubt_popup: bool = False
+
+
+class LearnerLabHintOut(BaseModel):
+    level: int
+    level_name: Literal["ask_to_try", "nudge", "hint", "worked_step", "full_answer"]
+    reason: str
+    allow_skip: bool
+    instruction: str
+
+
+class LearnerLabHintResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabHintOut

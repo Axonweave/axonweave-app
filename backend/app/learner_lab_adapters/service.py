@@ -18,8 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
 from app.core.rate_limit import get_rate_limiter
-from app.learner_lab.contracts import Event, Params
-from app.learner_lab.event_profile import build_profile_detailed, summarise_profile
+from app.learner_lab.contracts import Event, LearnerProfile, Params
+from app.learner_lab.event_profile import ProfileResult, build_profile_detailed, summarise_profile
 from app.learner_lab_adapters.errors import (
     LearnerEventsRateLimitedError,
     LearnerEventTargetNotFoundError,
@@ -151,6 +151,16 @@ class LearnerEventService:
         return [to_lab_event(r) for r in await self._repo.load(user_id, since, limit)]
 
     # profile ─────────────────────────────────────────────────────────────────
+
+    async def lab_profile(
+        self, user_id: uuid.UUID
+    ) -> tuple[LearnerProfile, ProfileResult | None, int]:
+        """The lab's profile, how it was built and how many events it used."""
+        now = datetime.now(UTC)
+        events = await self.load_events(user_id, now - timedelta(days=PROFILE_DAYS))
+        offset = _offset_minutes(await self._repo.timezone(user_id), now)
+        result = build_profile_detailed(str(user_id), events, now, Params(), offset)
+        return result.profile, result, len(events)
 
     async def profile(self, user_id: uuid.UUID) -> dict[str, Any]:
         self._require_lab()
