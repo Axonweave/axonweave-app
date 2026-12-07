@@ -89,6 +89,22 @@ unsubscribe. With no history the back-off and daily/weekly caps cannot be exerci
 minutes" in the text assumes half a minute per card. The lab's own result (I-33) leaned on invented
 annoyance assumptions, so this needs a real pilot before anything is sent.
 
+## B8: edge confidence (not built, on purpose)
+
+The lab's idea combines how confident the text is about a link with what *many learners'* behaviour says
+about it (do learners who know A do better on B?). Two reasons it is not connected:
+
+1. **Privacy and scoping.** It needs answers pooled across users. Every query in this app is scoped to
+   its owner, and pooling one learner's results into another's graph is a product and consent decision,
+   not an adapter detail. Inside one learner's own data the evidence is always "uninformative" (a single
+   learner), so an endpoint would return the text confidence unchanged and do nothing.
+2. **The lab says it is not ready.** Its simulation (I-40) was worse than the text-only baseline because
+   learner evidence is confounded by overall ability: it caught 0 of 46 wrong links. It needs rework
+   (control for ability) before it should touch real graphs.
+
+To revisit: decide whether and how aggregate, anonymised link evidence may be used, fix the confound in the
+lab, then build a review queue that only ever suggests (never deletes or hides) links.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server and the B5 policy is not used by the tutor.
