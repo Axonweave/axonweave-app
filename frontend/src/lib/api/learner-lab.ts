@@ -9,6 +9,8 @@ export type LearnerLabEvent = S["LearnerLabEventIn"];
 
 export type LearnerLabDiagnosis = S["LearnerLabDiagnosisOut"];
 
+export type LearnerLabPlan = S["LearnerLabPlanOut"];
+
 export const learnerLabApi = {
   settings: () => api.get<LearnerLabSettings>("/learner/settings").then((r) => r.data),
   setTracking: (trackingEnabled: boolean) =>
@@ -21,6 +23,12 @@ export const learnerLabApi = {
     api
       .get<LearnerLabDiagnosis>(
         `/learner/subjects/${encodeURIComponent(subjectId)}/concepts/${encodeURIComponent(conceptId)}/diagnosis`,
+      )
+      .then((r) => r.data),
+  revisionPlan: (subjectId: string, minutes: number) =>
+    api
+      .get<LearnerLabPlan>(
+        `/learner/subjects/${encodeURIComponent(subjectId)}/revision-plan?minutes=${minutes}`,
       )
       .then((r) => r.data),
   sendEvents: (events: LearnerLabEvent[]) =>

@@ -48,6 +48,15 @@ graph concept panel, hidden unless the lab is on, and the answer always carries 
 points, not a verdict" note. The lab's own verdict for this idea was a tie with its baseline on a weak
 test (I-03), so treat the ranking as a suggestion.
 
+## B4: revision budget
+
+`GET /learner/subjects/{subject_id}/revision-plan?minutes=N` (5 to 240) picks the concepts worth
+revising in N minutes, prerequisites first, using the lab's graph-aware selection. Inputs chosen in the
+adapter: importance = how many concepts list it as a prerequisite (0.3 to 1), predicted recall = mastery
+after forgetting, 6 minutes per concept (lab default; the app has no per-concept time yet), and only
+practised concepts are offered. Read-only: it does not schedule anything or touch flashcard schedules.
+UI: "Short on time?" card at the top of the Revision Studio, hidden unless the lab is on.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server.

@@ -128,3 +128,23 @@ class LearnerLabDiagnosisOut(BaseModel):
 class LearnerLabDiagnosisResponse(BaseModel):
     success: bool = True
     data: LearnerLabDiagnosisOut
+
+
+class LearnerLabPlanItemOut(BaseModel):
+    concept_id: str
+    name: str
+    minutes: float
+    predicted_recall: float
+    reason: str
+
+
+class LearnerLabPlanOut(BaseModel):
+    budget_minutes: int
+    total_minutes: float
+    practised_concepts: int
+    items: list[LearnerLabPlanItemOut]
+
+
+class LearnerLabPlanResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabPlanOut

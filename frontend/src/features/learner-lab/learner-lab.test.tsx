@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { StudyTrackingCard } from "./study-tracking-card";
 import { WhyStuck } from "./why-stuck";
+import { RevisionPlanCard } from "./revision-plan-card";
 
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
@@ -11,6 +12,7 @@ const api = vi.hoisted(() => ({
   profile: vi.fn(),
   deleteAll: vi.fn(),
   diagnosis: vi.fn(),
+  revisionPlan: vi.fn(),
 }));
 vi.mock("@/lib/api/learner-lab", () => ({ learnerLabApi: api }));
 
@@ -76,5 +78,45 @@ describe("WhyStuck", () => {
     expect(await screen.findByText("Fractions")).toBeInTheDocument();
     expect(screen.getByText(/Fractions → Percent/)).toBeInTheDocument();
     expect(screen.getByText(/possible starting points/)).toBeInTheDocument();
+  });
+});
+
+describe("RevisionPlanCard", () => {
+  it("is hidden when the feature is off", async () => {
+    api.settings.mockResolvedValue(off);
+    const { container } = render(<RevisionPlanCard subjectId="s" />);
+    await waitFor(() => expect(api.settings).toHaveBeenCalled());
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("asks for the chosen minutes and lists the plan", async () => {
+    api.settings.mockResolvedValue(on);
+    api.revisionPlan.mockResolvedValue({
+      budget_minutes: 30,
+      total_minutes: 12,
+      practised_concepts: 2,
+      items: [
+        { concept_id: "a", name: "Fractions", minutes: 6, predicted_recall: 0.4, reason: "" },
+      ],
+    });
+    render(<RevisionPlanCard subjectId="s" />);
+    fireEvent.change(await screen.findByLabelText("I have"), { target: { value: "30" } });
+    fireEvent.click(screen.getByRole("button", { name: /plan my revision/i }));
+    expect(await screen.findByText("Fractions")).toBeInTheDocument();
+    expect(api.revisionPlan).toHaveBeenCalledWith("s", 30);
+    expect(screen.getByText(/nothing is scheduled/i)).toBeInTheDocument();
+  });
+
+  it("says so when there is nothing to revise", async () => {
+    api.settings.mockResolvedValue(on);
+    api.revisionPlan.mockResolvedValue({
+      budget_minutes: 20,
+      total_minutes: 0,
+      practised_concepts: 0,
+      items: [],
+    });
+    render(<RevisionPlanCard subjectId="s" />);
+    fireEvent.click(await screen.findByRole("button", { name: /plan my revision/i }));
+    expect(await screen.findByText(/nothing to revise yet/i)).toBeInTheDocument();
   });
 });

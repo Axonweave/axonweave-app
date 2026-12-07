@@ -4,10 +4,16 @@ availability check answers 404."""
 
 import uuid
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 from app.core.dependencies import ActiveUser, DbSession
 from app.learner_lab_adapters.diagnosis import diagnose_concept
+from app.learner_lab_adapters.revision_plan import (
+    DEFAULT_BUDGET,
+    MAX_BUDGET,
+    MIN_BUDGET,
+    revision_plan,
+)
 from app.learner_lab_adapters.schemas import (
     LearnerLabBatchIn,
     LearnerLabBatchOut,
@@ -16,6 +22,8 @@ from app.learner_lab_adapters.schemas import (
     LearnerLabDeleteResponse,
     LearnerLabDiagnosisOut,
     LearnerLabDiagnosisResponse,
+    LearnerLabPlanOut,
+    LearnerLabPlanResponse,
     LearnerLabProfileOut,
     LearnerLabProfileResponse,
     LearnerLabSettingsIn,
@@ -89,3 +97,15 @@ async def get_diagnosis(
     """Earlier concepts most likely behind a struggle with this one. Possibilities, not findings."""
     data = await diagnose_concept(db, current_user.id, subject_id, concept_id)
     return LearnerLabDiagnosisResponse(data=LearnerLabDiagnosisOut(**data))
+
+
+@router.get("/subjects/{subject_id}/revision-plan", response_model=LearnerLabPlanResponse)
+async def get_revision_plan(
+    subject_id: uuid.UUID,
+    current_user: ActiveUser,
+    db: DbSession,
+    minutes: int = Query(default=DEFAULT_BUDGET, ge=MIN_BUDGET, le=MAX_BUDGET),
+) -> LearnerLabPlanResponse:
+    """What to revise in the minutes you have. Read-only: nothing is scheduled."""
+    data = await revision_plan(db, current_user.id, subject_id, minutes)
+    return LearnerLabPlanResponse(data=LearnerLabPlanOut(**data))

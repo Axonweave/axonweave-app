@@ -4389,6 +4389,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/learner/subjects/{subject_id}/revision-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Revision Plan
+         * @description What to revise in the minutes you have. Read-only: nothing is scheduled.
+         */
+        get: operations["get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6802,6 +6822,39 @@ export interface components {
              * @default 0
              */
             hints_used: number;
+        };
+        /** LearnerLabPlanItemOut */
+        LearnerLabPlanItemOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Minutes */
+            minutes: number;
+            /** Predicted Recall */
+            predicted_recall: number;
+            /** Reason */
+            reason: string;
+        };
+        /** LearnerLabPlanOut */
+        LearnerLabPlanOut: {
+            /** Budget Minutes */
+            budget_minutes: number;
+            /** Total Minutes */
+            total_minutes: number;
+            /** Practised Concepts */
+            practised_concepts: number;
+            /** Items */
+            items: components["schemas"]["LearnerLabPlanItemOut"][];
+        };
+        /** LearnerLabPlanResponse */
+        LearnerLabPlanResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabPlanOut"];
         };
         /** LearnerLabProfileOut */
         LearnerLabProfileOut: {
@@ -22675,6 +22728,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerLabDiagnosisResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabPlanResponse"];
                 };
             };
             /** @description Validation Error */
