@@ -7,12 +7,15 @@ import uuid
 from fastapi import APIRouter
 
 from app.core.dependencies import ActiveUser, DbSession
+from app.learner_lab_adapters.diagnosis import diagnose_concept
 from app.learner_lab_adapters.schemas import (
     LearnerLabBatchIn,
     LearnerLabBatchOut,
     LearnerLabBatchResponse,
     LearnerLabDeleteOut,
     LearnerLabDeleteResponse,
+    LearnerLabDiagnosisOut,
+    LearnerLabDiagnosisResponse,
     LearnerLabProfileOut,
     LearnerLabProfileResponse,
     LearnerLabSettingsIn,
@@ -74,3 +77,15 @@ async def get_mastery_shadow(
     """Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it."""
     data = await shadow_mastery(db, current_user.id, subject_id)
     return LearnerLabShadowResponse(data=LearnerLabShadowOut(**data))
+
+
+@router.get(
+    "/subjects/{subject_id}/concepts/{concept_id}/diagnosis",
+    response_model=LearnerLabDiagnosisResponse,
+)
+async def get_diagnosis(
+    subject_id: uuid.UUID, concept_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> LearnerLabDiagnosisResponse:
+    """Earlier concepts most likely behind a struggle with this one. Possibilities, not findings."""
+    data = await diagnose_concept(db, current_user.id, subject_id, concept_id)
+    return LearnerLabDiagnosisResponse(data=LearnerLabDiagnosisOut(**data))

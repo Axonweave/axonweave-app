@@ -108,3 +108,23 @@ class LearnerLabShadowOut(BaseModel):
 class LearnerLabShadowResponse(BaseModel):
     success: bool = True
     data: LearnerLabShadowOut
+
+
+class LearnerLabSuspectOut(BaseModel):
+    concept_id: str
+    name: str
+    suspicion: float
+    path: list[str]
+    reason: str
+
+
+class LearnerLabDiagnosisOut(BaseModel):
+    concept_id: str
+    name: str
+    note: str
+    suspects: list[LearnerLabSuspectOut]
+
+
+class LearnerLabDiagnosisResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabDiagnosisOut

@@ -39,6 +39,15 @@ needs a comparison on real data first (the lab's own verdict is a small gain on 
 loading is in `learner_lab_adapters/graph.py`; stability uses the lab default because the app does not
 store a per-learner forgetting speed yet.
 
+## B3: root-cause diagnosis
+
+`GET /learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis` ranks up to three earlier concepts
+(by prerequisite links) most likely behind a struggle, with the path and a plain reason. A concept that
+is not in the caller's subject is a 404. The UI is a "Why might I be stuck?" button in the knowledge
+graph concept panel, hidden unless the lab is on, and the answer always carries a "possible starting
+points, not a verdict" note. The lab's own verdict for this idea was a tie with its baseline on a weak
+test (I-03), so treat the ranking as a suggestion.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server.

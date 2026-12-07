@@ -4349,6 +4349,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/learner/subjects/{subject_id}/mastery-shadow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Mastery Shadow
+         * @description Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it.
+         */
+        get: operations["get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Diagnosis
+         * @description Earlier concepts most likely behind a struggle with this one. Possibilities, not findings.
+         */
+        get: operations["get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6719,6 +6759,26 @@ export interface components {
             success: boolean;
             data: components["schemas"]["LearnerLabDeleteOut"];
         };
+        /** LearnerLabDiagnosisOut */
+        LearnerLabDiagnosisOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string;
+            /** Suspects */
+            suspects: components["schemas"]["LearnerLabSuspectOut"][];
+        };
+        /** LearnerLabDiagnosisResponse */
+        LearnerLabDiagnosisResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabDiagnosisOut"];
+        };
         /** LearnerLabEventIn */
         LearnerLabEventIn: {
             /**
@@ -6793,6 +6853,61 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["LearnerLabSettingsOut"];
+        };
+        /** LearnerLabShadowOut */
+        LearnerLabShadowOut: {
+            /**
+             * Mode
+             * @constant
+             */
+            mode: "shadow";
+            /** Concepts */
+            concepts: number;
+            /** Moved By Ten Points */
+            moved_by_ten_points: number;
+            /** Rows */
+            rows: components["schemas"]["LearnerLabShadowRowOut"][];
+        };
+        /** LearnerLabShadowResponse */
+        LearnerLabShadowResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabShadowOut"];
+        };
+        /** LearnerLabShadowRowOut */
+        LearnerLabShadowRowOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Current Mastery */
+            current_mastery: number;
+            /** Shadow Mastery */
+            shadow_mastery: number;
+            /** Difference */
+            difference: number;
+            /** Evidence Count */
+            evidence_count: number;
+            /** Prerequisite Lift */
+            prerequisite_lift: number;
+            /** Forgetting Drop */
+            forgetting_drop: number;
+        };
+        /** LearnerLabSuspectOut */
+        LearnerLabSuspectOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Suspicion */
+            suspicion: number;
+            /** Path */
+            path: string[];
+            /** Reason */
+            reason: string;
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {
@@ -22493,6 +22608,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerLabDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabShadowResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabDiagnosisResponse"];
                 };
             };
             /** @description Validation Error */

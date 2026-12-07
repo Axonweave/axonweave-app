@@ -7,6 +7,8 @@ export type LearnerLabSettings = S["LearnerLabSettingsOut"];
 export type LearnerLabProfile = S["LearnerLabProfileOut"];
 export type LearnerLabEvent = S["LearnerLabEventIn"];
 
+export type LearnerLabDiagnosis = S["LearnerLabDiagnosisOut"];
+
 export const learnerLabApi = {
   settings: () => api.get<LearnerLabSettings>("/learner/settings").then((r) => r.data),
   setTracking: (trackingEnabled: boolean) =>
@@ -15,6 +17,12 @@ export const learnerLabApi = {
       .then((r) => r.data),
   profile: () => api.get<LearnerLabProfile>("/learner/profile").then((r) => r.data),
   deleteAll: () => api.delete<{ deleted: number }>("/learner/events").then((r) => r.data),
+  diagnosis: (subjectId: string, conceptId: string) =>
+    api
+      .get<LearnerLabDiagnosis>(
+        `/learner/subjects/${encodeURIComponent(subjectId)}/concepts/${encodeURIComponent(conceptId)}/diagnosis`,
+      )
+      .then((r) => r.data),
   sendEvents: (events: LearnerLabEvent[]) =>
     api.post<{ recorded: number }>("/learner/events/batch", { events }).then((r) => r.data),
 };

@@ -67,7 +67,11 @@ export function StudyTrackingCard() {
       toast({ title: "Your study history was deleted" });
       await load();
     } catch {
-      toast({ title: "Error", description: "Could not delete your history.", variant: "destructive" });
+      toast({
+        title: "Error",
+        description: "Could not delete your history.",
+        variant: "destructive",
+      });
     } finally {
       setBusy(false);
     }
@@ -79,7 +83,7 @@ export function StudyTrackingCard() {
         <h2 id="study-tracking-title" className="text-base font-semibold">
           Learn from how I study
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           When this is on, Axonweave remembers when you answer, recall or ask for help, and how long
           it takes, never what you typed. It uses this to describe your study habits. It is off
           until you turn it on, and you can delete everything at any time.
