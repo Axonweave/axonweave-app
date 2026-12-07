@@ -78,6 +78,17 @@ personal and rough, not calibrated across people. Topics with fewer than 3 answe
 UI yet: the numbers are relative and need a design that does not read as a grade. Quiz recording (B1)
 is covered end to end in `tests/study/test_learner_lab_quiz.py`.
 
+## B7: reminder preview
+
+`GET /learner/nudge-preview` shows what the lab's reminder scheduler would decide right now: from the
+caller's due flashcards and their own study habit (recorded events) it says whether a reminder would go
+out, why or why not, when it would look again, and the plain message text. **Nothing is ever sent**
+(`sends_anything` is always false): the app has no reminder delivery, no reminder opt-in and no record of
+past reminders, and sending email or push to learners needs its own decision on consent, channel and
+unsubscribe. With no history the back-off and daily/weekly caps cannot be exercised yet. The "about N
+minutes" in the text assumes half a minute per card. The lab's own result (I-33) leaned on invented
+annoyance assumptions, so this needs a real pilot before anything is sent.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server and the B5 policy is not used by the tutor.

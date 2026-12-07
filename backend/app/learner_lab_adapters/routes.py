@@ -10,6 +10,7 @@ from app.core.dependencies import ActiveUser, DbSession
 from app.learner_lab_adapters.ability import topic_abilities
 from app.learner_lab_adapters.diagnosis import diagnose_concept
 from app.learner_lab_adapters.hint_policy import hint_policy
+from app.learner_lab_adapters.nudge_preview import nudge_preview
 from app.learner_lab_adapters.revision_plan import (
     DEFAULT_BUDGET,
     MAX_BUDGET,
@@ -29,6 +30,8 @@ from app.learner_lab_adapters.schemas import (
     LearnerLabHintIn,
     LearnerLabHintOut,
     LearnerLabHintResponse,
+    LearnerLabNudgeOut,
+    LearnerLabNudgeResponse,
     LearnerLabPlanOut,
     LearnerLabPlanResponse,
     LearnerLabProfileOut,
@@ -132,3 +135,10 @@ async def get_ability(current_user: ActiveUser, db: DbSession) -> LearnerLabAbil
     """A rough rating per quiz topic from the caller's own graded answers. Never a grade."""
     data = await topic_abilities(db, current_user.id)
     return LearnerLabAbilityResponse(data=LearnerLabAbilityOut(**data))
+
+
+@router.get("/nudge-preview", response_model=LearnerLabNudgeResponse)
+async def get_nudge_preview(current_user: ActiveUser, db: DbSession) -> LearnerLabNudgeResponse:
+    """What the reminder scheduler would decide now. A preview: nothing is ever sent."""
+    data = await nudge_preview(db, current_user.id)
+    return LearnerLabNudgeResponse(data=LearnerLabNudgeOut(**data))

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -191,3 +192,19 @@ class LearnerLabAbilityOut(BaseModel):
 class LearnerLabAbilityResponse(BaseModel):
     success: bool = True
     data: LearnerLabAbilityOut
+
+
+class LearnerLabNudgeOut(BaseModel):
+    sends_anything: Literal[False]
+    would_send_now: bool
+    reason: str
+    next_check_at: datetime | None
+    due_cards: int
+    usual_window_start_hour: int | None
+    events_used: int
+    message: str | None
+
+
+class LearnerLabNudgeResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabNudgeOut
