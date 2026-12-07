@@ -14,7 +14,6 @@ beforeEach(() => {
   pathname = "/dashboard";
 });
 
-
 describe("AppSidebar", () => {
   it("offers the real destinations with correct links", () => {
     render(<AppSidebar collapsed={false} onToggle={vi.fn()} />);
@@ -22,6 +21,7 @@ describe("AppSidebar", () => {
       Overview: "/dashboard",
       "AI Tutor": "/ai-tutor",
       Revision: "/revision",
+      "Revision Studio": "/revision-studio",
       Progress: "/progress",
       "Knowledge Graph": "/knowledge",
       "Learner Intelligence": "/insights",

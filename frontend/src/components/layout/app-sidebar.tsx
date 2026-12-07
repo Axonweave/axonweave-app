@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  Layers,
   Settings,
   HelpCircle,
   BrainCircuit,
@@ -51,6 +52,7 @@ const toolsNav: NavItem[] = [
     tone: "text-amber-600 dark:text-amber-400",
   },
   { label: "Revision", href: "/revision", icon: RotateCcw },
+  { label: "Revision Studio", href: "/revision-studio", icon: Layers },
   { label: "Progress", href: "/progress", icon: ClipboardCheck },
   { label: "Knowledge Graph", href: "/knowledge", icon: Network },
   { label: "Learner Intelligence", href: "/insights", icon: Gauge },
