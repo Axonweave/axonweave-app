@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Pencil, RefreshCw } from "lucide-react";
+import { ArrowRight, HelpCircle, Pencil, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CARD_H, CARD_W, computeBoard, edgePoints, readingOrder } from "./board-layout";
 import { STATE_META, StateTag } from "./state-meta";
+import { useRefetchOnFocus } from "./use-refetch-on-focus";
 
 export type StudioMode = "read" | "recall";
 const SYMMETRIC = new Set(["RELATED_TO", "CONTRASTS_WITH"]);
@@ -48,6 +49,10 @@ export function TopicBoard({
   const [busy, setBusy] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const layoutId = useId();
+  const whyId = useId();
+  const [why, setWhy] = useState(false);
+  const [rebuilding, setRebuilding] = useState(false);
+  useRefetchOnFocus(() => setTick((n) => n + 1));
 
   useEffect(() => {
     let cancelled = false;
@@ -128,7 +133,16 @@ export function TopicBoard({
     revealed,
     saved,
     busy,
-    onOpen: (id: string) => setSelected(id),
+    onOpen: (id: string) => {
+      setSelected(id);
+      const note = topic.notes.find((n) => n.id === id);
+      if (note?.is_new) {
+        studioApi
+          .markSeen(subjectId, id)
+          .then(patchNote)
+          .catch(() => undefined);
+      }
+    },
     onReveal: (id: string) => setRevealed((r) => new Set(r).add(id)),
     onRecall: recall,
   };
@@ -155,7 +169,16 @@ export function TopicBoard({
               : `${LAYOUT_LABELS[topic.layout_type]}: ${topic.layout_reason}`}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            aria-expanded={why}
+            aria-controls={whyId}
+            onClick={() => setWhy((w) => !w)}
+          >
+            <HelpCircle aria-hidden="true" /> Why this map?
+          </Button>
           <label htmlFor={layoutId} className="text-muted-foreground text-sm">
             Layout
           </label>
@@ -174,6 +197,60 @@ export function TopicBoard({
           </select>
         </div>
       </div>
+
+      {why ? (
+        <div
+          id={whyId}
+          role="region"
+          aria-label="Why this map"
+          className="border-border bg-card space-y-2 rounded-xl border p-4 text-sm"
+        >
+          <p>
+            <span className="font-medium">Layout:</span> {LAYOUT_LABELS[topic.computed_layout]}.{" "}
+            {topic.layout_reason}.
+            {topic.layout_override
+              ? ` You chose ${LAYOUT_LABELS[topic.layout_override]} instead.`
+              : ""}
+          </p>
+          <div>
+            <p className="font-medium">Where the notes came from</p>
+            <ul className="text-muted-foreground list-disc pl-5">
+              {topic.source_counts.map((s) => (
+                <li key={s.document_name}>
+                  {s.document_name}: {s.notes} {s.notes === 1 ? "note" : "notes"}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-muted-foreground">
+            Last updated {new Date(topic.updated_at).toLocaleString()}.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={rebuilding}
+              onClick={async () => {
+                setRebuilding(true);
+                try {
+                  await studioApi.refresh(subjectId);
+                  setTick((n) => n + 1);
+                  onResult();
+                } catch {
+                  setError("Could not rebuild this topic.");
+                } finally {
+                  setRebuilding(false);
+                }
+              }}
+            >
+              <RefreshCw aria-hidden="true" /> {rebuilding ? "Rebuilding…" : "Rebuild this topic"}
+            </Button>
+            <span className="text-muted-foreground text-xs">
+              Re-reads your knowledge graph; only changed topics are regenerated.
+            </span>
+          </div>
+        </div>
+      ) : null}
 
       {error ? (
         <p role="alert" className="text-destructive text-sm">
@@ -377,7 +454,14 @@ function NoteCard({
         className="focus-visible:ring-ring/50 rounded text-left focus-visible:ring-3 focus-visible:outline-none"
       >
         <span className="text-foreground block text-sm font-semibold">{note.title}</span>
-        <StateTag state={note.state} />
+        <span className="flex items-center gap-2">
+          <StateTag state={note.state} />
+          {note.is_new ? (
+            <span className="bg-info/15 text-info rounded-full px-1.5 py-0.5 text-[10px] font-semibold">
+              New
+            </span>
+          ) : null}
+        </span>
       </button>
       {hidden ? (
         <Button

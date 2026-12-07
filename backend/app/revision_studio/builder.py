@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 
 import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -268,6 +269,13 @@ class StudioBuilder:
 
     @staticmethod
     def _apply(note: RevisionNote, draft: NoteDraft, generation_hash: str) -> None:
+        if (note.title, note.body, note.source_chunk_id, note.source_quote) != (
+            draft.title,
+            draft.body,
+            draft.chunk_id,
+            draft.quote,
+        ):
+            note.content_updated_at = datetime.now(UTC)  # a real change: the learner sees "New"
         note.title = draft.title
         note.body = draft.body
         note.body_source = "generated"

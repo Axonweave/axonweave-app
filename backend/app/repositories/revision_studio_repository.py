@@ -9,13 +9,14 @@ from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import case, delete, select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.document import Document
 from app.models.document_chunk import DocumentChunk
 from app.models.knowledge import KnowledgeEdge, KnowledgeEvidence, KnowledgeNode
 from app.models.learner import LearnerConceptState
-from app.models.revision_studio import RevisionNote, RevisionTopic
+from app.models.revision_studio import RevisionNote, RevisionStudioVisit, RevisionTopic
 from app.models.subject import Subject
 from app.models.workspace import Workspace
 
@@ -269,6 +270,34 @@ class RevisionStudioRepository:
                     RevisionNote.user_id == user_id, RevisionNote.id.in_(note_ids)
                 )
             )
+
+    # visits ──────────────────────────────────────────────────────────────────
+
+    async def visit(self, user_id: uuid.UUID, subject_id: uuid.UUID) -> RevisionStudioVisit | None:
+        return (
+            await self._db.execute(
+                select(RevisionStudioVisit).where(
+                    RevisionStudioVisit.user_id == user_id,
+                    RevisionStudioVisit.subject_id == subject_id,
+                )
+            )
+        ).scalar_one_or_none()
+
+    async def touch_visit(self, user_id: uuid.UUID, subject_id: uuid.UUID) -> None:
+        """Record that the learner looked at the studio now (first visit creates the row)."""
+        now = datetime.now(UTC)
+        stmt = pg_insert(RevisionStudioVisit).values(
+            id=uuid.uuid4(),
+            user_id=user_id,
+            subject_id=subject_id,
+            first_visit_at=now,
+            last_visit_at=now,
+        )
+        await self._db.execute(
+            stmt.on_conflict_do_update(
+                constraint="uq_revision_visits_user_subject", set_={"last_visit_at": now}
+            )
+        )
 
     async def flush(self) -> None:
         await self._db.flush()

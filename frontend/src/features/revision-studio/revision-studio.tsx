@@ -1,8 +1,8 @@
 "use client";
 
-import { Play, RefreshCw } from "lucide-react";
+import { Play, RefreshCw, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorDisplay } from "@/components/ui/error-display";
@@ -11,31 +11,39 @@ import { studioApi, type StudioOverview } from "@/lib/api/revision-studio";
 import { cn } from "@/lib/utils";
 import { OverviewMap } from "./overview-map";
 import { Recap } from "./recap";
-import { need } from "./state-meta";
+import { SessionRunner } from "./session-runner";
 import { TopicBoard, type StudioMode } from "./topic-board";
+import { useRefetchOnFocus } from "./use-refetch-on-focus";
 
 const POLL_MS = 6000;
 const MAX_POLLS = 12;
+const VISIT_DELAY_MS = 3000;
 
 /** The Revision Studio of one subject: topic map, topic boards, recall mode and recaps. */
 export function RevisionStudio({
   subjectId,
   graphHref,
+  revisionHref,
 }: {
   subjectId: string;
   /** Where the learner generates the knowledge graph the studio is built from. */
   graphHref: string;
+  /** Where flashcards and quizzes live (suggested after a session). */
+  revisionHref: string;
 }) {
   const [overview, setOverview] = useState<StudioOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [mode, setMode] = useState<StudioMode>("read");
-  const [session, setSession] = useState<{ queue: string[]; index: number } | null>(null);
-  const [finished, setFinished] = useState(false);
+  const [guided, setGuided] = useState(false);
   const [building, setBuilding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // "New since you last visited" is read from the first load and kept until dismissed
+  const [fresh, setFresh] = useState<{ count: number; topicId: string | null } | null>(null);
+  const seenFirstLoad = useRef(false);
   const reload = useCallback(() => setTick((n) => n + 1), []);
+  useRefetchOnFocus(reload);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,6 +53,12 @@ export function RevisionStudio({
         if (cancelled) return;
         setOverview(o);
         setError(null);
+        if (!seenFirstLoad.current) {
+          seenFirstLoad.current = true;
+          if (o.new_since_visit > 0) {
+            setFresh({ count: o.new_since_visit, topicId: o.first_new_topic_id });
+          }
+        }
       })
       .catch(() => {
         if (!cancelled) setError("Could not load the Revision Studio.");
@@ -53,6 +67,16 @@ export function RevisionStudio({
       cancelled = true;
     };
   }, [subjectId, tick]);
+
+  // Looking at the studio for a moment counts as a visit; later "new" counts start from here.
+  const built = overview?.built ?? false;
+  useEffect(() => {
+    if (!built) return;
+    const id = window.setTimeout(() => {
+      studioApi.visit(subjectId).catch(() => undefined);
+    }, VISIT_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, [built, subjectId]);
 
   // While a worker is still writing notes, check back a few times
   const updating = overview?.updating ?? false;
@@ -72,9 +96,7 @@ export function RevisionStudio({
     setNotice(null);
     try {
       const r = await studioApi.refresh(subjectId);
-      if (r.topics === 0) {
-        setNotice("There are no concepts in this subject’s knowledge graph yet.");
-      }
+      if (r.topics === 0) setNotice("There are no concepts in this subject’s knowledge graph yet.");
       reload();
     } catch {
       setNotice("Could not build the Revision Studio. Try again in a moment.");
@@ -84,39 +106,8 @@ export function RevisionStudio({
   };
 
   const open = (topicId: string) => {
+    setGuided(false);
     setSelected(topicId);
-    setFinished(false);
-  };
-
-  const startSession = () => {
-    if (!overview) return;
-    const queue = [...overview.topics]
-      .filter((t) => need(t.mastery) > 0)
-      .sort((a, b) => need(b.mastery) - need(a.mastery))
-      .map((t) => t.id);
-    if (queue.length === 0) {
-      setNotice("Nothing needs review right now.");
-      return;
-    }
-    setNotice(null);
-    setMode("recall");
-    setSession({ queue, index: 0 });
-    setSelected(queue[0]);
-    setFinished(false);
-  };
-
-  const nextInSession = () => {
-    if (!session) return;
-    const index = session.index + 1;
-    if (index >= session.queue.length) {
-      setSession(null);
-      setSelected(null);
-      setFinished(true);
-      reload();
-      return;
-    }
-    setSession({ ...session, index });
-    setSelected(session.queue[index]);
   };
 
   if (error && !overview) {
@@ -158,6 +149,35 @@ export function RevisionStudio({
 
   return (
     <div className="space-y-6">
+      {fresh ? (
+        <div
+          role="status"
+          className="border-info/40 bg-info/10 text-foreground flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm"
+        >
+          <span className="flex items-center gap-2">
+            <Sparkles className="text-info h-4 w-4" aria-hidden="true" />
+            {fresh.count} new {fresh.count === 1 ? "note" : "notes"} since you last visited
+          </span>
+          <span className="flex items-center gap-2">
+            {fresh.topicId ? (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  open(fresh.topicId!);
+                  setFresh(null);
+                }}
+              >
+                Show me
+              </Button>
+            ) : null}
+            <Button size="sm" variant="ghost" onClick={() => setFresh(null)}>
+              Dismiss
+            </Button>
+          </span>
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-foreground text-sm font-medium">
@@ -180,7 +200,15 @@ export function RevisionStudio({
           <Button variant="outline" size="sm" onClick={() => void build()} disabled={building}>
             <RefreshCw aria-hidden="true" /> {building ? "Refreshing…" : "Refresh"}
           </Button>
-          <Button size="sm" onClick={startSession}>
+          <Button
+            size="sm"
+            onClick={() => {
+              setGuided(true);
+              setSelected(null);
+              setNotice(null);
+            }}
+            disabled={guided}
+          >
             <Play aria-hidden="true" /> Revise weakest first
           </Button>
         </div>
@@ -191,18 +219,20 @@ export function RevisionStudio({
           {notice}
         </p>
       ) : null}
-      {finished ? (
-        <p
-          role="status"
-          className="border-success/50 bg-success/10 text-foreground rounded-lg border px-3 py-2 text-sm"
-        >
-          Session finished. The colours below are updated with your answers.
-        </p>
-      ) : null}
 
       <OverviewMap overview={overview} selectedId={selected} onOpen={open} />
 
-      {selected ? (
+      {guided ? (
+        <SessionRunner
+          subjectId={subjectId}
+          revisionHref={revisionHref}
+          onOpenTopic={open}
+          onExit={() => setGuided(false)}
+          onResult={reload}
+        />
+      ) : null}
+
+      {selected && !guided ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div
@@ -227,28 +257,9 @@ export function RevisionStudio({
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2">
-              {session ? (
-                <>
-                  <span className="text-muted-foreground text-sm" role="status">
-                    Topic {session.index + 1} of {session.queue.length}
-                  </span>
-                  <Button size="sm" onClick={nextInSession}>
-                    {session.index + 1 >= session.queue.length ? "Finish" : "Next topic"}
-                  </Button>
-                </>
-              ) : null}
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setSelected(null);
-                  setSession(null);
-                }}
-              >
-                Close topic
-              </Button>
-            </div>
+            <Button size="sm" variant="ghost" onClick={() => setSelected(null)}>
+              Close topic
+            </Button>
           </div>
           <TopicBoard
             subjectId={subjectId}

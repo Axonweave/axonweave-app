@@ -79,6 +79,9 @@ class StudioOverviewOut(BaseModel):
     links: list[StudioTopicLinkOut]
     needs_review: int
     note_count: int
+    new_since_visit: int
+    first_new_topic_id: uuid.UUID | None
+    last_visit_at: datetime | None
 
 
 class StudioOverviewResponse(BaseModel):
@@ -107,6 +110,7 @@ class StudioNoteOut(BaseModel):
     state: StudioStateLiteral
     mastery_state: str
     mastery_estimate: float | None
+    is_new: bool
 
 
 class StudioEdgeOut(BaseModel):
@@ -117,6 +121,11 @@ class StudioEdgeOut(BaseModel):
     label: str
     confidence: float | None
     source_quote: str | None
+
+
+class StudioSourceCountOut(BaseModel):
+    document_name: str
+    notes: int
 
 
 class StudioSubTopicOut(BaseModel):
@@ -137,6 +146,7 @@ class StudioTopicDetailOut(BaseModel):
     layout_override: LayoutLiteral | None
     status: Literal["fresh", "stale"]
     updated_at: datetime
+    source_counts: list[StudioSourceCountOut]
     notes: list[StudioNoteOut]
     edges: list[StudioEdgeOut]
     sub_topics: list[StudioSubTopicOut]
@@ -175,3 +185,25 @@ class StudioRefreshOut(BaseModel):
 class StudioRefreshResponse(BaseModel):
     success: bool = True
     data: StudioRefreshOut
+
+
+class StudioSessionItemOut(BaseModel):
+    note: StudioNoteOut
+    topic_id: uuid.UUID
+    topic_title: str
+    reason: Literal["prerequisite", "weak"]
+
+
+class StudioSessionOut(BaseModel):
+    minutes: int
+    total_needing_review: int
+    items: list[StudioSessionItemOut]
+
+
+class StudioSessionResponse(BaseModel):
+    success: bool = True
+    data: StudioSessionOut
+
+
+class StudioVisitResponse(BaseModel):
+    success: bool = True

@@ -4208,6 +4208,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/subjects/{subject_id}/revision-studio/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Visit
+         * @description The learner looked at the studio: "new since you last visited" counts restart from now.
+         */
+        post: operations["record_visit_api_v1_subjects__subject_id__revision_studio_visit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/notes/{note_id}/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark Note Seen */
+        post: operations["mark_note_seen_api_v1_subjects__subject_id__revision_studio_notes__note_id__seen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Session
+         * @description A guided revision session: about ten minutes of the notes that need review most.
+         */
+        get: operations["get_session_api_v1_subjects__subject_id__revision_studio_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -10335,6 +10392,8 @@ export interface components {
             mastery_state: string;
             /** Mastery Estimate */
             mastery_estimate: number | null;
+            /** Is New */
+            is_new: boolean;
         };
         /** StudioNotePatch */
         StudioNotePatch: {
@@ -10383,6 +10442,12 @@ export interface components {
             needs_review: number;
             /** Note Count */
             note_count: number;
+            /** New Since Visit */
+            new_since_visit: number;
+            /** First New Topic Id */
+            first_new_topic_id: string | null;
+            /** Last Visit At */
+            last_visit_at: string | null;
         };
         /** StudioOverviewResponse */
         StudioOverviewResponse: {
@@ -10442,6 +10507,47 @@ export interface components {
             success: boolean;
             data: components["schemas"]["StudioRefreshOut"];
         };
+        /** StudioSessionItemOut */
+        StudioSessionItemOut: {
+            note: components["schemas"]["StudioNoteOut"];
+            /**
+             * Topic Id
+             * Format: uuid
+             */
+            topic_id: string;
+            /** Topic Title */
+            topic_title: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "prerequisite" | "weak";
+        };
+        /** StudioSessionOut */
+        StudioSessionOut: {
+            /** Minutes */
+            minutes: number;
+            /** Total Needing Review */
+            total_needing_review: number;
+            /** Items */
+            items: components["schemas"]["StudioSessionItemOut"][];
+        };
+        /** StudioSessionResponse */
+        StudioSessionResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioSessionOut"];
+        };
+        /** StudioSourceCountOut */
+        StudioSourceCountOut: {
+            /** Document Name */
+            document_name: string;
+            /** Notes */
+            notes: number;
+        };
         /** StudioSubTopicOut */
         StudioSubTopicOut: {
             /**
@@ -10496,6 +10602,8 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+            /** Source Counts */
+            source_counts: components["schemas"]["StudioSourceCountOut"][];
             /** Notes */
             notes: components["schemas"]["StudioNoteOut"][];
             /** Edges */
@@ -10561,6 +10669,14 @@ export interface components {
             /** Note Count */
             note_count: number;
             mastery: components["schemas"]["StudioMasterySummaryOut"];
+        };
+        /** StudioVisitResponse */
+        StudioVisitResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
         };
         /** StudyMaterialOut */
         StudyMaterialOut: {
@@ -21922,6 +22038,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StudioRecallResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_visit_api_v1_subjects__subject_id__revision_studio_visit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioVisitResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_note_seen_api_v1_subjects__subject_id__revision_studio_notes__note_id__seen_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioNoteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_session_api_v1_subjects__subject_id__revision_studio_session_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioSessionResponse"];
                 };
             };
             /** @description Validation Error */

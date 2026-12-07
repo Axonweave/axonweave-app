@@ -21,9 +21,13 @@ from app.modules.revision_studio.schemas import (
     StudioRecallResponse,
     StudioRefreshOut,
     StudioRefreshResponse,
+    StudioSessionItemOut,
+    StudioSessionOut,
+    StudioSessionResponse,
     StudioTopicDetailOut,
     StudioTopicDetailResponse,
     StudioTopicPatch,
+    StudioVisitResponse,
 )
 from app.revision_studio.dispatch import RebuildDispatcher, get_rebuild_dispatcher
 from app.revision_studio.service import NoteView, RevisionStudioService
@@ -58,6 +62,7 @@ def note_out(view: NoteView) -> StudioNoteOut:
         state=view.state,  # type: ignore[arg-type]
         mastery_state=view.mastery_state,
         mastery_estimate=view.mastery_estimate,
+        is_new=view.is_new,
     )
 
 
@@ -142,5 +147,48 @@ async def recall_note(
                 "topic_id": data["topic_id"],
                 "mastery": data["mastery"],
             }
+        )
+    )
+
+
+@router.post("/visit", response_model=StudioVisitResponse)
+async def record_visit(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession, dispatcher: Dispatcher
+) -> StudioVisitResponse:
+    """The learner looked at the studio: "new since you last visited" counts restart from now."""
+    await _service(db, dispatcher).visit(current_user.id, subject_id)
+    return StudioVisitResponse()
+
+
+@router.post("/notes/{note_id}/seen", response_model=StudioNoteResponse)
+async def mark_note_seen(
+    subject_id: uuid.UUID,
+    note_id: uuid.UUID,
+    current_user: ActiveUser,
+    db: DbSession,
+    dispatcher: Dispatcher,
+) -> StudioNoteResponse:
+    view = await _service(db, dispatcher).mark_seen(current_user.id, subject_id, note_id)
+    return StudioNoteResponse(data=note_out(view))
+
+
+@router.get("/session", response_model=StudioSessionResponse)
+async def get_session(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession, dispatcher: Dispatcher
+) -> StudioSessionResponse:
+    """A guided revision session: about ten minutes of the notes that need review most."""
+    data = await _service(db, dispatcher).session(current_user.id, subject_id)
+    items = [
+        StudioSessionItemOut(
+            note=note_out(i["note"]),
+            topic_id=i["topic_id"],
+            topic_title=i["topic_title"],
+            reason=i["reason"],
+        )
+        for i in data["items"]
+    ]
+    return StudioSessionResponse(
+        data=StudioSessionOut(
+            minutes=data["minutes"], total_needing_review=data["total_needing_review"], items=items
         )
     )

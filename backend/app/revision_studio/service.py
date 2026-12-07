@@ -10,6 +10,7 @@ from __future__ import annotations
 import uuid
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,7 +28,9 @@ from app.revision_studio.errors import (
     StudioSubjectNotFoundError,
     StudioTopicNotFoundError,
 )
+from app.revision_studio.layout import Link, flow_order
 from app.revision_studio.notes import clean_line
+from app.revision_studio.session import SESSION_MINUTES, Candidate, plan_session
 from app.revision_studio.states import NEEDS_REVIEW, note_state, summarise
 
 REFRESH_LIMIT = 6
@@ -54,6 +57,24 @@ class NoteView:
     mastery_state: str
     mastery_estimate: float | None
     source: tuple[uuid.UUID, str, int | None, int | None] | None = None
+    is_new: bool = False
+
+
+def is_new(note: RevisionNote, baseline: datetime | None) -> bool:
+    """A note is "New" when its wording changed after the learner first opened the studio and they
+    have not opened it since. Before the first visit nothing is new (everything is)."""
+    if baseline is None or note.content_updated_at <= baseline:
+        return False
+    return note.seen_at is None or note.seen_at < note.content_updated_at
+
+
+def _source_counts(views: list[NoteView]) -> list[dict[str, Any]]:
+    """How many of a topic's notes came from each document (for "Why this map?")."""
+    counts: dict[str, int] = {}
+    for v in views:
+        name = v.source[1] if v.source else "Not linked to a document"
+        counts[name] = counts.get(name, 0) + 1
+    return [{"document_name": k, "notes": n} for k, n in sorted(counts.items())]
 
 
 def effective_layout(topic: RevisionTopic) -> str:
@@ -79,8 +100,15 @@ class RevisionStudioService:
         return found[0]
 
     async def _views(
-        self, user_id: uuid.UUID, notes: list[RevisionNote], *, with_sources: bool = False
+        self,
+        user_id: uuid.UUID,
+        subject_id: uuid.UUID,
+        notes: list[RevisionNote],
+        *,
+        with_sources: bool = False,
     ) -> dict[uuid.UUID, NoteView]:
+        visit = await self._repo.visit(user_id, subject_id)
+        baseline = visit.first_visit_at if visit is not None else None
         states = await self._repo.states(user_id, [n.concept_id for n in notes])
         sources: dict[uuid.UUID, tuple[uuid.UUID, str, int | None, int | None]] = {}
         if with_sources:
@@ -96,6 +124,7 @@ class RevisionStudioService:
                 mastery_state=raw,
                 mastery_estimate=estimate,
                 source=sources.get(note.source_chunk_id) if note.source_chunk_id else None,
+                is_new=is_new(note, baseline),
             )
         return out
 
@@ -106,7 +135,7 @@ class RevisionStudioService:
         repo = self._repo
         topics = await repo.topics(user_id, subject_id)
         notes = await repo.notes(user_id, [t.id for t in topics])
-        views = await self._views(user_id, notes)
+        views = await self._views(user_id, subject_id, notes)
         concept_topic = {n.concept_id: n.topic_id for n in notes}
 
         by_topic: dict[uuid.UUID, list[NoteView]] = defaultdict(list)
@@ -139,6 +168,13 @@ class RevisionStudioService:
             if a is not None and b is not None and a != b:
                 pair_counts[(a, b)] += 1
         needs_review = sum(1 for v in views.values() if v.state in NEEDS_REVIEW)
+        visit = await repo.visit(user_id, subject_id)
+        fresh = [
+            v.note
+            for v in views.values()
+            if v.is_new and visit is not None and v.note.content_updated_at > visit.last_visit_at
+        ]
+        first_new = min(fresh, key=lambda n: n.content_updated_at).topic_id if fresh else None
         return {
             "subject_id": subject_id,
             "built": bool(topics),
@@ -153,6 +189,9 @@ class RevisionStudioService:
             ],
             "needs_review": needs_review,
             "note_count": len(notes),
+            "new_since_visit": len(fresh),
+            "first_new_topic_id": first_new,
+            "last_visit_at": visit.last_visit_at if visit is not None else None,
         }
 
     # topic ───────────────────────────────────────────────────────────────────
@@ -177,7 +216,7 @@ class RevisionStudioService:
     ) -> dict[str, Any]:
         repo = self._repo
         notes = await repo.notes(user_id, [topic.id])
-        views = await self._views(user_id, notes, with_sources=True)
+        views = await self._views(user_id, subject_id, notes, with_sources=True)
         note_of = {n.concept_id: n.id for n in notes}
         edge_rows = await repo.edges(user_id, list(note_of))
         children = [
@@ -199,6 +238,7 @@ class RevisionStudioService:
             "layout_override": topic.layout_override,
             "status": topic.status,
             "updated_at": topic.updated_at,
+            "source_counts": _source_counts(list(views.values())),
             "notes": [views[n.id] for n in notes],
             "edges": [
                 {
@@ -247,8 +287,9 @@ class RevisionStudioService:
         note, _ = found
         note.body = clean_line(body, 90)
         note.body_source = "user_edited"
+        note.seen_at = datetime.now(UTC)  # they just wrote it
         await self._db.commit()
-        return (await self._views(user_id, [note], with_sources=True))[note.id]
+        return (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
 
     async def recall(
         self, user_id: uuid.UUID, subject_id: uuid.UUID, note_id: uuid.UUID, got_it: bool
@@ -273,9 +314,9 @@ class RevisionStudioService:
             topic_label=topic.title,
             got_it=got_it,
         )
-        view = (await self._views(user_id, [note], with_sources=True))[note.id]
+        view = (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
         siblings = await self._repo.notes(user_id, [topic.id])
-        group = await self._views(user_id, siblings)
+        group = await self._views(user_id, subject_id, siblings)
         return {
             "note": view,
             "topic_id": topic.id,
@@ -312,4 +353,75 @@ class RevisionStudioService:
             "removed": result.removed,
             "stale": len(result.stale),
             "queued": queued,
+        }
+
+    # freshness ───────────────────────────────────────────────────────────────
+
+    async def visit(self, user_id: uuid.UUID, subject_id: uuid.UUID) -> None:
+        """The learner has looked at the studio: later "new since you last visited" counts start
+        from now. The first call also sets the baseline that decides what can ever be "New"."""
+        await self._require_subject(user_id, subject_id)
+        await self._repo.touch_visit(user_id, subject_id)
+        await self._db.commit()
+
+    async def mark_seen(
+        self, user_id: uuid.UUID, subject_id: uuid.UUID, note_id: uuid.UUID
+    ) -> NoteView:
+        await self._require_subject(user_id, subject_id)
+        found = await self._repo.note_with_topic(user_id, subject_id, note_id)
+        if found is None:
+            raise StudioNoteNotFoundError()
+        note, _ = found
+        note.seen_at = datetime.now(UTC)
+        await self._db.commit()
+        return (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
+
+    # guided session ──────────────────────────────────────────────────────────
+
+    async def session(self, user_id: uuid.UUID, subject_id: uuid.UUID) -> dict[str, Any]:
+        """About ten minutes of the notes that need review most, prerequisites first."""
+        await self._require_subject(user_id, subject_id)
+        repo = self._repo
+        topics = {t.id: t for t in await repo.topics(user_id, subject_id)}
+        notes = await repo.notes(user_id, list(topics))
+        views = await self._views(user_id, subject_id, notes, with_sources=True)
+        per_topic: dict[uuid.UUID, list[NoteView]] = defaultdict(list)
+        for v in views.values():
+            per_topic[v.note.topic_id].append(v)
+        need = {
+            tid: sum({"forgotten": 2, "shaky": 1}.get(v.state, 0) for v in group)
+            for tid, group in per_topic.items()
+        }
+        candidates = [
+            Candidate(
+                note_id=v.note.id,
+                topic_id=v.note.topic_id,
+                concept_id=v.note.concept_id,
+                state=v.state,
+                topic_need=need.get(v.note.topic_id, 0),
+                sort_order=v.note.sort_order,
+            )
+            for v in views.values()
+            if v.state in ("forgotten", "shaky")
+        ]
+        edges = await repo.edges(user_id, [n.concept_id for n in notes])
+        links = [Link(e.source_node_id, e.target_node_id, e.relationship_type) for e, _ in edges]
+        prerequisites = [
+            (a, b)
+            for a, b in flow_order(links)
+            if isinstance(a, uuid.UUID) and isinstance(b, uuid.UUID)
+        ]
+        plan = plan_session(candidates, prerequisites)
+        return {
+            "minutes": SESSION_MINUTES,
+            "total_needing_review": len(candidates),
+            "items": [
+                {
+                    "note": views[i.note_id],
+                    "topic_id": i.topic_id,
+                    "topic_title": topics[i.topic_id].title,
+                    "reason": i.reason,
+                }
+                for i in plan
+            ],
         }

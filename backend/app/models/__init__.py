@@ -56,7 +56,7 @@ from app.models.revision import (
     RevisionRecommendation,
     RevisionSession,
 )
-from app.models.revision_studio import RevisionNote, RevisionTopic
+from app.models.revision_studio import RevisionNote, RevisionStudioVisit, RevisionTopic
 from app.models.session_model import Session
 from app.models.storage_cleanup import StorageCleanup
 from app.models.study_export import StudyExport
@@ -71,6 +71,7 @@ from app.models.workspace import Workspace
 
 __all__ = [
     "RevisionNote",
+    "RevisionStudioVisit",
     "RevisionTopic",
     "KnowledgeConceptLink",
     "LearnerConceptState",

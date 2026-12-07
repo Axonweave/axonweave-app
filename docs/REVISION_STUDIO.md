@@ -117,3 +117,16 @@ level the tab explains that.
   queued (the overview is re-checked every 6 seconds, up to 12 times), and an error with retry.
 - **Colours**: green remembered, amber shaky, red forgotten, grey not tested, always with an icon and a word. Keyboard:
   every note and topic is a button reachable by Tab; Enter opens it.
+
+## Making it feel alive (Prompt 3)
+
+- **What changed** (D-154): notes changed after the learner first visited carry a "New" tag until opened. The overview
+  returns `new_since_visit`, `first_new_topic_id` and `last_visit_at`; `POST /visit` records a visit and
+  `POST /notes/{note_id}/seen` clears one tag. Tables: `revision_studio_visits`, and `content_updated_at` and `seen_at`
+  on `revision_notes` (migration `0030`).
+- **Guided session** (D-155): `GET /session` returns about ten minutes of notes, weakest topics first and a weak note's
+  weak prerequisites before it. The UI walks them in Recall style and ends with a summary of remembered, shaky and
+  forgotten notes and what to do next.
+- **Live colours** (D-156): refetch on focus and after every result; nothing is cached.
+- **Why this map?**: a panel on each topic with the layout reason, how many notes came from each document, the last
+  updated time and a "Rebuild this topic" action (it calls the refresh endpoint; only changed topics are regenerated).
