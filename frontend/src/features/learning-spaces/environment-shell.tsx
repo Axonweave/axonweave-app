@@ -397,9 +397,10 @@ function TabBar({ ctx, tab }: { ctx: LearningContext; tab: EnvironmentTab }) {
       className="bg-background/90 supports-[backdrop-filter]:bg-background/75 sticky -top-6 z-20 -mx-6 border-b px-6 backdrop-blur"
     >
       <ul className="-mb-px flex [scrollbar-width:none] gap-5 overflow-x-auto">
-        {ENVIRONMENT_TABS.map((t) => {
+        {/* The knowledge graph is part of revision: it lives inside the Revision Studio tab. */}
+        {ENVIRONMENT_TABS.filter((t) => t.id !== "graph").map((t) => {
           const Icon = TAB_ICONS[t.id];
-          const current = t.id === tab;
+          const current = t.id === tab || (t.id === "studio" && tab === "graph");
           return (
             <li key={t.id} className="shrink-0">
               <Link

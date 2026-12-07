@@ -116,30 +116,28 @@ function renderTool(
   const { subject } = space;
   switch (tool) {
     case "graph":
-      return (
-        <div className="space-y-3">
-          {applied.subjectId ? (
-            <p className="text-muted-foreground text-sm">
-              Want to revise this graph?{" "}
-              <Link
-                href={environmentHref(space.ctx, "studio")}
-                className="text-primary underline underline-offset-2"
-              >
-                Open the Revision Studio
-              </Link>
-            </p>
-          ) : null}
-          <KnowledgeExplorer
-            scope={{ workspaceId: applied.workspaceId, subjectId: applied.subjectId }}
-          />
-        </div>
-      );
     case "studio":
       return applied.subjectId ? (
-        <RevisionStudio
-          subjectId={applied.subjectId}
+        <RevisionArea
+          view={tool === "graph" ? "graph" : "boards"}
+          boardsHref={environmentHref(space.ctx, "studio")}
           graphHref={environmentHref(space.ctx, "graph")}
-          revisionHref={environmentHref(space.ctx, "revision")}
+        >
+          {tool === "graph" ? (
+            <KnowledgeExplorer
+              scope={{ workspaceId: applied.workspaceId, subjectId: applied.subjectId }}
+            />
+          ) : (
+            <RevisionStudio
+              subjectId={applied.subjectId}
+              graphHref={environmentHref(space.ctx, "graph")}
+              revisionHref={environmentHref(space.ctx, "revision")}
+            />
+          )}
+        </RevisionArea>
+      ) : tool === "graph" ? (
+        <KnowledgeExplorer
+          scope={{ workspaceId: applied.workspaceId, subjectId: applied.subjectId }}
         />
       ) : (
         <p className="text-muted-foreground text-sm">
@@ -182,4 +180,43 @@ function renderTool(
     default:
       return null;
   }
+}
+
+/** Revision Studio and the knowledge graph it is built from are one area with two views. */
+function RevisionArea({
+  view,
+  boardsHref,
+  graphHref,
+  children,
+}: {
+  view: "boards" | "graph";
+  boardsHref: string;
+  graphHref: string;
+  children: React.ReactNode;
+}) {
+  const items = [
+    { id: "boards", label: "Topic boards", href: boardsHref },
+    { id: "graph", label: "Knowledge graph", href: graphHref },
+  ] as const;
+  return (
+    <div className="space-y-4">
+      <nav aria-label="Revision views" className="border-border flex w-fit rounded-lg border p-0.5">
+        {items.map((it) => (
+          <Link
+            key={it.id}
+            href={it.href}
+            aria-current={view === it.id ? "page" : undefined}
+            className={
+              view === it.id
+                ? "bg-primary text-primary-foreground rounded-md px-3 py-1 text-sm"
+                : "text-muted-foreground hover:text-foreground rounded-md px-3 py-1 text-sm"
+            }
+          >
+            {it.label}
+          </Link>
+        ))}
+      </nav>
+      {children}
+    </div>
+  );
 }
