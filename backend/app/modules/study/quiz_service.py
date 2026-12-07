@@ -19,6 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.orchestration.runtime import AiRuntime
+from app.learner_lab_adapters.recorder import record_quiz_attempt
 from app.models.quiz import Quiz, QuizAttempt, QuizAttemptAnswer, QuizQuestion
 from app.models.study_material import StudyMaterial
 from app.models.user import User
@@ -249,6 +250,7 @@ class QuizService:
         except IntegrityError:  # the key belongs to another attempt of this user
             await self._db.rollback()
             raise IdempotencyKeyReusedError from None
+        await record_quiz_attempt(self._db, user.id, attempt.id)
         await self._evaluate(user, attempt, strict=False)
         return attempt
 

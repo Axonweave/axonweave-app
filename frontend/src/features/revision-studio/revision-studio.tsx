@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { OverviewMap } from "./overview-map";
 import { Recap } from "./recap";
 import { SessionRunner } from "./session-runner";
+import { RevisionPlanCard } from "@/features/learner-lab/revision-plan-card";
 import { TopicBoard, type StudioMode } from "./topic-board";
 import { useRefetchOnFocus } from "./use-refetch-on-focus";
 
@@ -219,6 +220,8 @@ export function RevisionStudio({
           {notice}
         </p>
       ) : null}
+
+      <RevisionPlanCard subjectId={subjectId} />
 
       <OverviewMap overview={overview} selectedId={selected} onOpen={open} />
 

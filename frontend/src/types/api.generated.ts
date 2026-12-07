@@ -4265,6 +4265,210 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/learner/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Settings View
+         * @description Whether study tracking exists on this server and whether this learner has allowed it.
+         */
+        get: operations["get_settings_view_api_v1_learner_settings_get"];
+        /**
+         * Put Settings
+         * @description The consent card and the "Learn from how I study" switch.
+         */
+        put: operations["put_settings_api_v1_learner_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/events/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Events
+         * @description Session marks from the browser. Stores nothing unless the learner has allowed tracking.
+         */
+        post: operations["record_events_api_v1_learner_events_batch_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Profile
+         * @description A plain-English summary of how this learner studies, from their own recorded events.
+         */
+        get: operations["get_profile_api_v1_learner_profile_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Events
+         * @description Hard-delete every study event of this learner.
+         */
+        delete: operations["delete_events_api_v1_learner_events_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/subjects/{subject_id}/mastery-shadow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Mastery Shadow
+         * @description Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it.
+         */
+        get: operations["get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Diagnosis
+         * @description Earlier concepts most likely behind a struggle with this one. Possibilities, not findings.
+         */
+        get: operations["get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/subjects/{subject_id}/revision-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Revision Plan
+         * @description What to revise in the minutes you have. Read-only: nothing is scheduled.
+         */
+        get: operations["get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/hint-policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Hint Policy
+         * @description How much help to give now. A pure decision: nothing is stored and no access is granted.
+         */
+        post: operations["post_hint_policy_api_v1_learner_hint_policy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/ability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Ability
+         * @description A rough rating per quiz topic from the caller's own graded answers. Never a grade.
+         */
+        get: operations["get_ability_api_v1_learner_ability_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learner/nudge-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Nudge Preview
+         * @description What the reminder scheduler would decide now. A preview: nothing is ever sent.
+         */
+        get: operations["get_nudge_preview_api_v1_learner_nudge_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6601,6 +6805,342 @@ export interface components {
             unassessed_important: components["schemas"]["LearnerGapConceptOut"][];
             /** Needs Revision */
             needs_revision: components["schemas"]["LearnerGapConceptOut"][];
+        };
+        /** LearnerLabAbilityOut */
+        LearnerLabAbilityOut: {
+            /** Baseline */
+            baseline: number;
+            /** Answers Used */
+            answers_used: number;
+            /** Topics */
+            topics: components["schemas"]["LearnerLabAbilityTopicOut"][];
+        };
+        /** LearnerLabAbilityResponse */
+        LearnerLabAbilityResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabAbilityOut"];
+        };
+        /** LearnerLabAbilityTopicOut */
+        LearnerLabAbilityTopicOut: {
+            /** Topic */
+            topic: string;
+            /** Rating */
+            rating: number;
+            /** Answers */
+            answers: number;
+            /** Chance On A Medium Question */
+            chance_on_a_medium_question: number;
+        };
+        /** LearnerLabBatchIn */
+        LearnerLabBatchIn: {
+            /** Events */
+            events: components["schemas"]["LearnerLabEventIn"][];
+        };
+        /** LearnerLabBatchOut */
+        LearnerLabBatchOut: {
+            /** Recorded */
+            recorded: number;
+        };
+        /** LearnerLabBatchResponse */
+        LearnerLabBatchResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabBatchOut"];
+        };
+        /** LearnerLabDeleteOut */
+        LearnerLabDeleteOut: {
+            /** Deleted */
+            deleted: number;
+        };
+        /** LearnerLabDeleteResponse */
+        LearnerLabDeleteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabDeleteOut"];
+        };
+        /** LearnerLabDiagnosisOut */
+        LearnerLabDiagnosisOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string;
+            /** Suspects */
+            suspects: components["schemas"]["LearnerLabSuspectOut"][];
+        };
+        /** LearnerLabDiagnosisResponse */
+        LearnerLabDiagnosisResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabDiagnosisOut"];
+        };
+        /** LearnerLabEventIn */
+        LearnerLabEventIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "session_start" | "session_end" | "revision_open" | "doubt" | "hint_request";
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup";
+            /** Subject Id */
+            subject_id?: string | null;
+            /** Concept Id */
+            concept_id?: string | null;
+            /** Latency Ms */
+            latency_ms?: number | null;
+            /**
+             * Hints Used
+             * @default 0
+             */
+            hints_used: number;
+        };
+        /** LearnerLabHintIn */
+        LearnerLabHintIn: {
+            /** Concept Id */
+            concept_id?: string | null;
+            /**
+             * Attempts This Question
+             * @default 0
+             */
+            attempts_this_question: number;
+            /**
+             * Seconds Since Question
+             * @default 0
+             */
+            seconds_since_question: number;
+            /**
+             * Hints Already
+             * @default 0
+             */
+            hints_already: number;
+            /**
+             * Is Exam Mode
+             * @default false
+             */
+            is_exam_mode: boolean;
+            /**
+             * Learner Asked For Answer
+             * @default false
+             */
+            learner_asked_for_answer: boolean;
+            /**
+             * Is Doubt Popup
+             * @default false
+             */
+            is_doubt_popup: boolean;
+        };
+        /** LearnerLabHintOut */
+        LearnerLabHintOut: {
+            /** Level */
+            level: number;
+            /**
+             * Level Name
+             * @enum {string}
+             */
+            level_name: "ask_to_try" | "nudge" | "hint" | "worked_step" | "full_answer";
+            /** Reason */
+            reason: string;
+            /** Allow Skip */
+            allow_skip: boolean;
+            /** Instruction */
+            instruction: string;
+        };
+        /** LearnerLabHintResponse */
+        LearnerLabHintResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabHintOut"];
+        };
+        /** LearnerLabNudgeOut */
+        LearnerLabNudgeOut: {
+            /**
+             * Sends Anything
+             * @constant
+             */
+            sends_anything: false;
+            /** Would Send Now */
+            would_send_now: boolean;
+            /** Reason */
+            reason: string;
+            /** Next Check At */
+            next_check_at: string | null;
+            /** Due Cards */
+            due_cards: number;
+            /** Usual Window Start Hour */
+            usual_window_start_hour: number | null;
+            /** Events Used */
+            events_used: number;
+            /** Message */
+            message: string | null;
+        };
+        /** LearnerLabNudgeResponse */
+        LearnerLabNudgeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabNudgeOut"];
+        };
+        /** LearnerLabPlanItemOut */
+        LearnerLabPlanItemOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Minutes */
+            minutes: number;
+            /** Predicted Recall */
+            predicted_recall: number;
+            /** Reason */
+            reason: string;
+        };
+        /** LearnerLabPlanOut */
+        LearnerLabPlanOut: {
+            /** Budget Minutes */
+            budget_minutes: number;
+            /** Total Minutes */
+            total_minutes: number;
+            /** Practised Concepts */
+            practised_concepts: number;
+            /** Items */
+            items: components["schemas"]["LearnerLabPlanItemOut"][];
+        };
+        /** LearnerLabPlanResponse */
+        LearnerLabPlanResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabPlanOut"];
+        };
+        /** LearnerLabProfileOut */
+        LearnerLabProfileOut: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Event Count */
+            event_count: number;
+            /** Summary */
+            summary: string;
+            /** Median Latency Ms */
+            median_latency_ms: number | null;
+            /** Hint Rate */
+            hint_rate: number | null;
+            /** Preferred Session Minutes */
+            preferred_session_minutes: number | null;
+            /** Forgetting Confidence */
+            forgetting_confidence: string | null;
+        };
+        /** LearnerLabProfileResponse */
+        LearnerLabProfileResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabProfileOut"];
+        };
+        /** LearnerLabSettingsIn */
+        LearnerLabSettingsIn: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+        };
+        /** LearnerLabSettingsOut */
+        LearnerLabSettingsOut: {
+            /** Available */
+            available: boolean;
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Decided */
+            decided: boolean;
+            /** Event Count */
+            event_count: number;
+        };
+        /** LearnerLabSettingsResponse */
+        LearnerLabSettingsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabSettingsOut"];
+        };
+        /** LearnerLabShadowOut */
+        LearnerLabShadowOut: {
+            /**
+             * Mode
+             * @constant
+             */
+            mode: "shadow";
+            /** Concepts */
+            concepts: number;
+            /** Moved By Ten Points */
+            moved_by_ten_points: number;
+            /** Rows */
+            rows: components["schemas"]["LearnerLabShadowRowOut"][];
+        };
+        /** LearnerLabShadowResponse */
+        LearnerLabShadowResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerLabShadowOut"];
+        };
+        /** LearnerLabShadowRowOut */
+        LearnerLabShadowRowOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Current Mastery */
+            current_mastery: number;
+            /** Shadow Mastery */
+            shadow_mastery: number;
+            /** Difference */
+            difference: number;
+            /** Evidence Count */
+            evidence_count: number;
+            /** Prerequisite Lift */
+            prerequisite_lift: number;
+            /** Forgetting Drop */
+            forgetting_drop: number;
+        };
+        /** LearnerLabSuspectOut */
+        LearnerLabSuspectOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Suspicion */
+            suspicion: number;
+            /** Path */
+            path: string[];
+            /** Reason */
+            reason: string;
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {
@@ -22138,6 +22678,368 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StudioSessionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_settings_view_api_v1_learner_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabSettingsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_settings_api_v1_learner_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerLabSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabSettingsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_events_api_v1_learner_events_batch_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerLabBatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabBatchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_profile_api_v1_learner_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_events_api_v1_learner_events_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabShadowResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabDiagnosisResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabPlanResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_hint_policy_api_v1_learner_hint_policy_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerLabHintIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabHintResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ability_api_v1_learner_ability_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabAbilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_nudge_preview_api_v1_learner_nudge_preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerLabNudgeResponse"];
                 };
             };
             /** @description Validation Error */

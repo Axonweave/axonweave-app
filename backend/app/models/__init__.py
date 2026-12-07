@@ -26,6 +26,7 @@ from app.models.learner import (
     LearnerMisconception,
     LearnerMisconceptionEvidence,
 )
+from app.models.learner_event import LearnerEvent
 from app.models.llm_provider import LLMModel, LLMModelPrice, LLMProvider
 from app.models.message import Message, MessageFeedback
 from app.models.message_citation import MessageCitation
@@ -71,6 +72,7 @@ from app.models.workspace import Workspace
 
 __all__ = [
     "RevisionNote",
+    "LearnerEvent",
     "RevisionStudioVisit",
     "RevisionTopic",
     "KnowledgeConceptLink",

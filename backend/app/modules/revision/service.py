@@ -26,6 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import Settings
 from app.core.localtime import day_bounds, day_start_utc, local_date, user_zone
 from app.core.rate_limit import get_rate_limiter
+from app.learner_lab_adapters.recorder import record_study_event
 from app.models.flashcard import Flashcard
 from app.models.revision import FlashcardReview, FlashcardScheduling, RevisionSession
 from app.models.study_material import StudyMaterial
@@ -317,6 +318,14 @@ class RevisionService:
             if winner is None:
                 raise
             return await self._duplicate(user, winner, card_id)
+        await record_study_event(
+            self._db,
+            user.id,
+            kind="recall",
+            source="flashcard",
+            correct=rating != "again",
+            latency_ms=response_time_ms,
+        )
         logger.info("flashcard_reviewed", card_id=str(card_id), rating=rating)
         return event, sched, False
 

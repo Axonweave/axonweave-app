@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ApiRequestError } from "@/lib/api/client";
 import { ConceptResearchSection } from "@/features/research/concept-research";
 import { EvidenceSource } from "./evidence-source";
+import { WhyStuck } from "@/features/learner-lab/why-stuck";
 import {
   NODE_TYPES,
   RELATIONSHIP_LABELS,
@@ -265,6 +266,8 @@ export function NodeDetailPanel({
       </AsyncSection>
 
       <ConceptResearchSection nodeId={nodeId} />
+
+      {node?.subject_id ? <WhyStuck subjectId={node.subject_id} nodeId={nodeId} /> : null}
 
       <ConfirmDialog
         open={confirmArchive}

@@ -181,3 +181,15 @@ def celery_eager() -> Generator[None, None, None]:
     finally:
         celery_app.conf.task_always_eager = False
         celery_app.conf.task_eager_propagates = False
+
+
+@pytest.fixture
+def lab_on(monkeypatch: pytest.MonkeyPatch) -> Generator[None, None, None]:
+    """Switch the Learner Lab on (it is off by default) for one test."""
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("LEARNER_LAB_ENABLED", "true")
+    get_settings.cache_clear()
+    yield
+    monkeypatch.undo()
+    get_settings.cache_clear()

@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import RateLimiter
 from app.knowledge.learner_evidence import LearnerEvidenceService
+from app.learner_lab_adapters.recorder import record_study_event
 from app.models.revision_studio import LAYOUT_TYPES, RevisionNote, RevisionTopic
 from app.repositories.learner_state_repository import LearnerStateRepository
 from app.repositories.revision_studio_repository import RevisionStudioRepository
@@ -313,6 +314,15 @@ class RevisionStudioService:
             note_id=note.id,
             topic_label=topic.title,
             got_it=got_it,
+        )
+        await record_study_event(
+            self._db,
+            user_id,
+            kind="recall",
+            source="revision_studio",
+            subject_id=subject_id,
+            concept_id=node.id,
+            correct=got_it,
         )
         view = (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
         siblings = await self._repo.notes(user_id, [topic.id])

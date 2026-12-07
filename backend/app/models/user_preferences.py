@@ -2,9 +2,10 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.sql import expression
 
 from app.database.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
@@ -37,6 +38,14 @@ class UserPreferences(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     preferred_language: Mapped[str] = mapped_column(String(10), nullable=False, default="en")
     # Set when the user acknowledges the AI data-handling notice (Phase 2).
     ai_notice_acknowledged_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # Learner Lab study tracking: off until the learner answers the one-time consent card.
+    study_tracking_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=expression.false()
+    )
+    study_tracking_decided_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
 
