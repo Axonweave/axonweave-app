@@ -7,6 +7,7 @@ import uuid
 from fastapi import APIRouter, Query
 
 from app.core.dependencies import ActiveUser, DbSession
+from app.learner_lab_adapters.ability import topic_abilities
 from app.learner_lab_adapters.diagnosis import diagnose_concept
 from app.learner_lab_adapters.hint_policy import hint_policy
 from app.learner_lab_adapters.revision_plan import (
@@ -16,6 +17,8 @@ from app.learner_lab_adapters.revision_plan import (
     revision_plan,
 )
 from app.learner_lab_adapters.schemas import (
+    LearnerLabAbilityOut,
+    LearnerLabAbilityResponse,
     LearnerLabBatchIn,
     LearnerLabBatchOut,
     LearnerLabBatchResponse,
@@ -122,3 +125,10 @@ async def post_hint_policy(
     """How much help to give now. A pure decision: nothing is stored and no access is granted."""
     data = await hint_policy(db, current_user.id, **body.model_dump())
     return LearnerLabHintResponse(data=LearnerLabHintOut(**data))
+
+
+@router.get("/ability", response_model=LearnerLabAbilityResponse)
+async def get_ability(current_user: ActiveUser, db: DbSession) -> LearnerLabAbilityResponse:
+    """A rough rating per quiz topic from the caller's own graded answers. Never a grade."""
+    data = await topic_abilities(db, current_user.id)
+    return LearnerLabAbilityResponse(data=LearnerLabAbilityOut(**data))

@@ -173,3 +173,21 @@ class LearnerLabHintOut(BaseModel):
 class LearnerLabHintResponse(BaseModel):
     success: bool = True
     data: LearnerLabHintOut
+
+
+class LearnerLabAbilityTopicOut(BaseModel):
+    topic: str
+    rating: int
+    answers: int
+    chance_on_a_medium_question: float
+
+
+class LearnerLabAbilityOut(BaseModel):
+    baseline: int
+    answers_used: int
+    topics: list[LearnerLabAbilityTopicOut]
+
+
+class LearnerLabAbilityResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabAbilityOut

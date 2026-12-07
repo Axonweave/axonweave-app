@@ -68,6 +68,16 @@ decision: nothing is stored, and it never grants or withholds access (permission
 separate, reviewed step. The lab's verdict used invented learner assumptions (I-21), so this needs a
 real pilot before it shapes what learners see.
 
+## B6: topic ratings (Elo)
+
+`GET /learner/ability` replays the caller's own graded quiz answers (questions that have a topic) in
+time order and returns a rating per topic (around 1000), how many answers it rests on and the chance of
+a medium question. Question difficulty starts from the generator's easy/medium/hard label and is
+adjusted only by this learner's answers: **other learners' answers are never read**, so ratings are
+personal and rough, not calibrated across people. Topics with fewer than 3 answers are not shown. No
+UI yet: the numbers are relative and need a design that does not read as a grade. Quiz recording (B1)
+is covered end to end in `tests/study/test_learner_lab_quiz.py`.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server and the B5 policy is not used by the tutor.

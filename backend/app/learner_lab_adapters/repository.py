@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.knowledge import KnowledgeNode
 from app.models.learner import LearnerConceptState
 from app.models.learner_event import LearnerEvent
-from app.models.quiz import QuizAttemptAnswer
+from app.models.quiz import QuizAttemptAnswer, QuizQuestion
 from app.models.subject import Subject
 from app.models.user_preferences import UserPreferences
 from app.models.user_profile import UserProfile
@@ -148,3 +148,33 @@ class LearnerEventRepository:
         if row is None or row[0] is None:
             return None, 0.0
         return float(row[0]), float(row[1])
+
+    async def graded_topic_answers(
+        self, user_id: uuid.UUID, limit: int
+    ) -> list[tuple[uuid.UUID, str, str, bool, datetime]]:
+        """This user's auto-graded quiz answers on questions that have a topic, oldest first:
+        (question id, topic, difficulty label, correct, answered at). Newest `limit` kept."""
+        rows = (
+            await self._db.execute(
+                select(
+                    QuizQuestion.id,
+                    QuizQuestion.topic,
+                    QuizQuestion.difficulty,
+                    QuizAttemptAnswer.is_correct,
+                    QuizAttemptAnswer.submitted_at,
+                )
+                .join(
+                    QuizQuestion,
+                    (QuizQuestion.id == QuizAttemptAnswer.question_id)
+                    & (QuizQuestion.user_id == QuizAttemptAnswer.user_id),
+                )
+                .where(
+                    QuizAttemptAnswer.user_id == user_id,
+                    QuizAttemptAnswer.is_correct.is_not(None),
+                    QuizQuestion.topic.is_not(None),
+                )
+                .order_by(QuizAttemptAnswer.submitted_at.desc(), QuizAttemptAnswer.id)
+                .limit(limit)
+            )
+        ).all()
+        return [(r[0], str(r[1]), str(r[2]), bool(r[3]), r[4]) for r in reversed(rows)]
