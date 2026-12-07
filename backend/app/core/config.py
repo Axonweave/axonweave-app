@@ -130,6 +130,8 @@ class Settings(BaseSettings):
     knowledge_extraction_version: str = "k1"
     knowledge_misconception_model: str = ""
     knowledge_misconception_version: str = "m1"
+    # Revision Studio one-line notes. Empty model = the default model.
+    revision_notes_model: str = ""
     # Research Studio paper analysis (Phase 7 M7.3). Empty model = the default model.
     research_analysis_model: str = ""
     research_analysis_version: str = "r1"

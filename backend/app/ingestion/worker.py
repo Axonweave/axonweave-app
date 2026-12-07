@@ -75,6 +75,7 @@ def create_celery_app(settings: Settings | None = None) -> Celery:
             "app.study.tasks",
             "app.knowledge.tasks",
             "app.research.analysis_tasks",
+            "app.revision_studio.tasks",
         ],
     )
     app.conf.update(

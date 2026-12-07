@@ -68,6 +68,7 @@ from app.repositories.ai_catalog_repository import AiCatalogRepository
 from app.repositories.ai_usage_repository import AiUsageRepository
 from app.repositories.knowledge_job_repository import KnowledgeJobRepository
 from app.repositories.knowledge_repository import KnowledgeRepository
+from app.revision_studio.refresh import notify_graph_changed
 from app.study.errors import NoSourcesError, SourceTooLargeError, StudyError
 from app.study.generators.base import OutputInvalid
 from app.study.prompting import build_user_turn, correction_turn
@@ -474,6 +475,8 @@ class _Run:
                 await db.rollback()
                 raise _Cancelled
             await db.commit()
+        # The graph is saved. Tell the Revision Studio (best effort; it never raises).
+        await notify_graph_changed(self._factory, placement.user_id, placement.subject_id)
 
     async def finish_unsuccessful(self, outcome: str, code: str) -> str:
         async with self._factory() as db:

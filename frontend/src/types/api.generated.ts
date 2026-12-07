@@ -4119,6 +4119,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/subjects/{subject_id}/revision-studio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Overview */
+        get: operations["get_overview_api_v1_subjects__subject_id__revision_studio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh
+         * @description Rebuild the topics now and queue note generation for the worker.
+         */
+        post: operations["refresh_api_v1_subjects__subject_id__revision_studio_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/topics/{topic_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Topic */
+        get: operations["get_topic_api_v1_subjects__subject_id__revision_studio_topics__topic_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Topic */
+        patch: operations["patch_topic_api_v1_subjects__subject_id__revision_studio_topics__topic_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/notes/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Note */
+        patch: operations["patch_note_api_v1_subjects__subject_id__revision_studio_notes__note_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/subjects/{subject_id}/revision-studio/notes/{note_id}/recall": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recall Note */
+        post: operations["recall_note_api_v1_subjects__subject_id__revision_studio_notes__note_id__recall_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -10166,6 +10255,312 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["StreakOut"];
+        };
+        /** StudioEdgeOut */
+        StudioEdgeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * From Note Id
+             * Format: uuid
+             */
+            from_note_id: string;
+            /**
+             * To Note Id
+             * Format: uuid
+             */
+            to_note_id: string;
+            /** Relation Type */
+            relation_type: string;
+            /** Label */
+            label: string;
+            /** Confidence */
+            confidence: number | null;
+            /** Source Quote */
+            source_quote: string | null;
+        };
+        /** StudioMasterySummaryOut */
+        StudioMasterySummaryOut: {
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Average */
+            average: number | null;
+            /** Needs Review */
+            needs_review: number;
+        };
+        /** StudioNoteOut */
+        StudioNoteOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Topic Id
+             * Format: uuid
+             */
+            topic_id: string;
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /**
+             * Body Source
+             * @enum {string}
+             */
+            body_source: "generated" | "user_edited";
+            /** Source Quote */
+            source_quote: string;
+            /** Source Chunk Id */
+            source_chunk_id: string | null;
+            source: components["schemas"]["StudioNoteSourceOut"] | null;
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "remembered" | "shaky" | "forgotten" | "not_tested";
+            /** Mastery State */
+            mastery_state: string;
+            /** Mastery Estimate */
+            mastery_estimate: number | null;
+        };
+        /** StudioNotePatch */
+        StudioNotePatch: {
+            /** Body */
+            body: string;
+        };
+        /** StudioNoteResponse */
+        StudioNoteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioNoteOut"];
+        };
+        /** StudioNoteSourceOut */
+        StudioNoteSourceOut: {
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Document Name */
+            document_name: string;
+            /** Page Number */
+            page_number: number | null;
+            /** Slide Number */
+            slide_number: number | null;
+        };
+        /** StudioOverviewOut */
+        StudioOverviewOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Built */
+            built: boolean;
+            /** Updating */
+            updating: boolean;
+            /** Topics */
+            topics: components["schemas"]["StudioTopicSummaryOut"][];
+            /** Links */
+            links: components["schemas"]["StudioTopicLinkOut"][];
+            /** Needs Review */
+            needs_review: number;
+            /** Note Count */
+            note_count: number;
+        };
+        /** StudioOverviewResponse */
+        StudioOverviewResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioOverviewOut"];
+        };
+        /** StudioRecallOut */
+        StudioRecallOut: {
+            note: components["schemas"]["StudioNoteOut"];
+            /**
+             * Topic Id
+             * Format: uuid
+             */
+            topic_id: string;
+            mastery: components["schemas"]["StudioMasterySummaryOut"];
+        };
+        /** StudioRecallRequest */
+        StudioRecallRequest: {
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "got_it" | "forgot";
+        };
+        /** StudioRecallResponse */
+        StudioRecallResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioRecallOut"];
+        };
+        /** StudioRefreshOut */
+        StudioRefreshOut: {
+            /** Topics */
+            topics: number;
+            /** Created */
+            created: number;
+            /** Removed */
+            removed: number;
+            /** Stale */
+            stale: number;
+            /** Queued */
+            queued: boolean;
+        };
+        /** StudioRefreshResponse */
+        StudioRefreshResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioRefreshOut"];
+        };
+        /** StudioSubTopicOut */
+        StudioSubTopicOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /** Note Count */
+            note_count: number;
+        };
+        /** StudioTopicDetailOut */
+        StudioTopicDetailOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Parent Topic Id */
+            parent_topic_id: string | null;
+            /**
+             * Layout Type
+             * @enum {string}
+             */
+            layout_type: "contrast" | "cycle" | "tree" | "flow" | "web" | "cluster";
+            /**
+             * Computed Layout
+             * @enum {string}
+             */
+            computed_layout: "contrast" | "cycle" | "tree" | "flow" | "web" | "cluster";
+            /** Layout Reason */
+            layout_reason: string;
+            /** Layout Override */
+            layout_override: ("contrast" | "cycle" | "tree" | "flow" | "web" | "cluster") | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "fresh" | "stale";
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Notes */
+            notes: components["schemas"]["StudioNoteOut"][];
+            /** Edges */
+            edges: components["schemas"]["StudioEdgeOut"][];
+            /** Sub Topics */
+            sub_topics: components["schemas"]["StudioSubTopicOut"][];
+            mastery: components["schemas"]["StudioMasterySummaryOut"];
+        };
+        /** StudioTopicDetailResponse */
+        StudioTopicDetailResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["StudioTopicDetailOut"];
+        };
+        /** StudioTopicLinkOut */
+        StudioTopicLinkOut: {
+            /**
+             * From Topic Id
+             * Format: uuid
+             */
+            from_topic_id: string;
+            /**
+             * To Topic Id
+             * Format: uuid
+             */
+            to_topic_id: string;
+            /** Count */
+            count: number;
+        };
+        /** StudioTopicPatch */
+        StudioTopicPatch: {
+            /** Layout Override */
+            layout_override: ("contrast" | "cycle" | "tree" | "flow" | "web" | "cluster") | null;
+        };
+        /** StudioTopicSummaryOut */
+        StudioTopicSummaryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Chapter Id */
+            chapter_id: string | null;
+            /** Parent Topic Id */
+            parent_topic_id: string | null;
+            /**
+             * Layout Type
+             * @enum {string}
+             */
+            layout_type: "contrast" | "cycle" | "tree" | "flow" | "web" | "cluster";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "fresh" | "stale";
+            /** Note Count */
+            note_count: number;
+            mastery: components["schemas"]["StudioMasterySummaryOut"];
         };
         /** StudyMaterialOut */
         StudyMaterialOut: {
@@ -21313,6 +21708,220 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResearchDashboardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_overview_api_v1_subjects__subject_id__revision_studio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioOverviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_api_v1_subjects__subject_id__revision_studio_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioRefreshResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_topic_api_v1_subjects__subject_id__revision_studio_topics__topic_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                topic_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioTopicDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_topic_api_v1_subjects__subject_id__revision_studio_topics__topic_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                topic_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudioTopicPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioTopicDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_note_api_v1_subjects__subject_id__revision_studio_notes__note_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudioNotePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioNoteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recall_note_api_v1_subjects__subject_id__revision_studio_notes__note_id__recall_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudioRecallRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioRecallResponse"];
                 };
             };
             /** @description Validation Error */

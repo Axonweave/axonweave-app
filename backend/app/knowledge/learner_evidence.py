@@ -1,6 +1,7 @@
 """Learner evidence ingestion and concept mapping (Milestone 6.5, spec section 13).
 
-Evidence comes only from per-answer quiz results and per-card flashcard reviews: attempt-level
+Evidence comes only from per-answer quiz results, per-card flashcard reviews and Revision Studio
+recall checks (`record_recall`, D-151): attempt-level
 scores and analytics aggregates are never ingested, so one event is never counted twice (13.5). The
 canonical event id is `quiz_attempt_answers.id` or `flashcard_reviews.id`; ingestion is idempotent
 through partial unique indexes.
@@ -20,6 +21,7 @@ is defined and justified in the mastery engine (Milestone 6.6).
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -37,6 +39,7 @@ FLASHCARD_RATING_VALUE: dict[str, Decimal] = {
     "good": Decimal("0.850"),
     "easy": Decimal("1.000"),
 }
+RECALL_VALUE: dict[str, Decimal] = {"got_it": Decimal("1.000"), "forgot": Decimal("0.000")}
 SYNC_BATCH = 500
 REMAP_BATCH = 200
 
@@ -192,6 +195,41 @@ class LearnerEvidenceService:
             "remapped": remapped,
             "more": int(len(answers) >= SYNC_BATCH or len(reviews) >= SYNC_BATCH),
         }
+
+    # recall (Revision Studio) ─────────────────────────────────────────────────
+
+    async def record_recall(
+        self,
+        user_id: uuid.UUID,
+        *,
+        workspace_id: uuid.UUID,
+        node_id: uuid.UUID,
+        note_id: uuid.UUID,
+        topic_label: str,
+        got_it: bool,
+        occurred_at: datetime | None = None,
+    ) -> None:
+        """One "got it" / "forgot" on a Revision Studio note becomes one learner evidence row for
+        the note's concept (no mapping step: the note already belongs to exactly one concept), then
+        that concept's mastery is recalculated. Each press is its own event, so none is merged."""
+        await self._r.add_evidence(
+            [
+                {
+                    "user_id": user_id,
+                    "workspace_id": workspace_id,
+                    "knowledge_node_id": node_id,
+                    "source_type": "recall_note",
+                    "source_id": note_id,
+                    "source_event_id": uuid.uuid4(),
+                    "topic": topic_label[:120],
+                    "evidence_value": RECALL_VALUE["got_it" if got_it else "forgot"],
+                    "evidence_metadata": {"result": "got_it" if got_it else "forgot"},
+                    "occurred_at": occurred_at or datetime.now(UTC),
+                }
+            ]
+        )
+        await MasteryService(self._db).recalculate(user_id, [node_id])
+        await self._db.commit()
 
     # re-mapping ──────────────────────────────────────────────────────────────
 
