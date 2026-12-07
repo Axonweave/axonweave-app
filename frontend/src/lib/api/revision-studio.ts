@@ -11,6 +11,8 @@ export type StudioEdge = S["StudioEdgeOut"];
 export type StudioMastery = S["StudioMasterySummaryOut"];
 export type StudioRecall = S["StudioRecallOut"];
 export type StudioRefresh = S["StudioRefreshOut"];
+export type StudioSession = S["StudioSessionOut"];
+export type StudioSessionItem = S["StudioSessionItemOut"];
 export type StudioLayout = StudioTopic["layout_type"];
 export type StudioState = StudioNote["state"];
 export type RecallResult = "got_it" | "forgot";
@@ -43,6 +45,11 @@ export const studioApi = {
     api
       .post<StudioRecall>(`${base(subjectId)}/notes/${enc(noteId)}/recall`, { result })
       .then((r) => r.data),
+  visit: (subjectId: string) => api.post<unknown>(`${base(subjectId)}/visit`).then(() => undefined),
+  markSeen: (subjectId: string, noteId: string) =>
+    api.post<StudioNote>(`${base(subjectId)}/notes/${enc(noteId)}/seen`).then((r) => r.data),
+  session: (subjectId: string) =>
+    api.get<StudioSession>(`${base(subjectId)}/session`).then((r) => r.data),
   refresh: (subjectId: string) =>
     api.post<StudioRefresh>(`${base(subjectId)}/refresh`).then((r) => r.data),
 };

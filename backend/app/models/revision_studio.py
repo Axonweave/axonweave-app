@@ -7,15 +7,18 @@ composite foreign keys on `(id, user_id)`.
 """
 
 import uuid
+from datetime import datetime
 
 from sqlalchemy import (
     CheckConstraint,
+    DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
     Integer,
     String,
     UniqueConstraint,
+    func,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -118,3 +121,32 @@ class RevisionNote(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     source_chunk_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     source_quote: Mapped[str] = mapped_column(String(NOTE_QUOTE_MAX), nullable=False, default="")
     sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # When the wording or source last changed (not when the note merely moved or was re-checked).
+    content_updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    # When the learner last opened the note; "New" until this catches up with content_updated_at.
+    seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class RevisionStudioVisit(UUIDPrimaryKeyMixin, Base):
+    """When a learner first and last looked at one subject's studio, so "new since you last
+    visited" can be answered per learner. One row per (user, subject)."""
+
+    __tablename__ = "revision_studio_visits"
+    __table_args__ = (
+        UniqueConstraint("user_id", "subject_id", name="uq_revision_visits_user_subject"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    subject_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("subjects.id", ondelete="CASCADE"), nullable=False
+    )
+    first_visit_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    last_visit_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )

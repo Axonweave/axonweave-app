@@ -139,6 +139,7 @@ function renderTool(
         <RevisionStudio
           subjectId={applied.subjectId}
           graphHref={environmentHref(space.ctx, "graph")}
+          revisionHref={environmentHref(space.ctx, "revision")}
         />
       ) : (
         <p className="text-muted-foreground text-sm">
