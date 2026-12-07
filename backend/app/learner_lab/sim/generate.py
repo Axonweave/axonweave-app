@@ -38,6 +38,26 @@ PLANTED_SHARE = 0.4  # share of learners given one planted gap
 LOW_PREREQ_SKILL = 0.5  # prerequisite skill below this starts to drag a concept down
 
 
+# ── ASSUMPTIONS about how learners respond to help (invented, NOT evidence) ───────────────
+# Used only by try_first.simulate(). Levels are 0..4 = ask to try, nudge, hint, worked step, full
+# answer. They exist so the hint policy can be run end to end; they say nothing about real learners.
+# Assumption: a learner who tries first and then gets help learns more than one who is handed the
+# answer, and help makes the next attempt more likely to succeed.
+GAIN_AFTER_TRYING = (0.40, 0.40, 0.35, 0.28, 0.22)  # learning gain by help level, tried first
+GAIN_WITHOUT_TRYING = (0.12, 0.12, 0.10, 0.08, 0.05)  # learning gain by help level, did not try
+SUCCESS_BOOST_PER_LEVEL = 0.12  # extra chance of getting it right per help level
+MAX_SUCCESS = 0.95  # best chance of a correct attempt
+GAVE_UP_PROBABILITY = 0.6  # chance a stuck learner with no help at all abandons the question
+GAIN_AFTER_GIVING_UP_THEN_ASKING = 0.22  # gain for a stuck learner who finally asks for the answer
+SECONDS_PER_ATTEMPT = 20.0  # time a failed attempt takes
+
+
+def attempt_success_probability(skill: float, help_level: int) -> float:
+    """Assumed chance of a correct attempt for a learner of true `skill` at a help level."""
+    base = GUESS_RATE + (1.0 - GUESS_RATE - SLIP_RATE) * skill
+    return min(MAX_SUCCESS, base + SUCCESS_BOOST_PER_LEVEL * help_level)
+
+
 @dataclass(frozen=True)
 class SimConcept:
     concept_id: str
