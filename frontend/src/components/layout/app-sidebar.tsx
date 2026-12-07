@@ -13,8 +13,6 @@ import {
   FlaskConical,
   WandSparkles,
   ClipboardCheck,
-  RotateCcw,
-  Network,
   Gauge,
   ChevronDown,
   ChevronLeft,
@@ -33,6 +31,8 @@ interface NavItem {
   disabled?: boolean;
   /** Colour of the icon while the item is not the current page. */
   tone?: string;
+  /** Other pages that belong to this item, so it stays highlighted on them. */
+  alsoActive?: string[];
 }
 
 const homeNav: NavItem[] = [
@@ -51,10 +51,14 @@ const toolsNav: NavItem[] = [
     icon: WandSparkles,
     tone: "text-amber-600 dark:text-amber-400",
   },
-  { label: "Revision", href: "/revision", icon: RotateCcw },
-  { label: "Revision Studio", href: "/revision-studio", icon: Layers },
+  {
+    // Revision is done here: topic boards, flashcard reviews and the knowledge graph in one place
+    label: "Revision Studio",
+    href: "/revision-studio",
+    icon: Layers,
+    alsoActive: ["/revision", "/knowledge"],
+  },
   { label: "Progress", href: "/progress", icon: ClipboardCheck },
-  { label: "Knowledge Graph", href: "/knowledge", icon: Network },
   { label: "Learner Intelligence", href: "/insights", icon: Gauge },
 ];
 
@@ -82,6 +86,10 @@ const underPath = (pathname: string, base: string) =>
  * Rooms and their subject pages are highlighted in the room list at the top of the sidebar, so
  * "My Workspace" lights up only on the workspaces list itself and "Subjects" only on /subjects.
  */
+const itemActive = (pathname: string, item: NavItem) =>
+  !item.disabled &&
+  (isNavActive(pathname, item.href) || (item.alsoActive ?? []).some((b) => underPath(pathname, b)));
+
 export function isNavActive(pathname: string, href: string): boolean {
   if (href === "#") return false;
   if (href === "/workspaces") return pathname === "/workspaces";
@@ -143,7 +151,7 @@ export function AppSidebar({ collapsed, onToggle, className }: AppSidebarProps) 
 
   const group = (id: GroupId, label: string, items: NavItem[], extra?: React.ReactNode) => {
     // a group holding the page you are on is always open, so the highlight is never hidden
-    const holdsActive = items.some((i) => !i.disabled && isNavActive(pathname, i.href));
+    const holdsActive = items.some((i) => itemActive(pathname, i));
     return (
       <NavGroup
         id={id}
@@ -292,7 +300,7 @@ function NavSection({
   return (
     <ul className="space-y-0.5">
       {items.map((item) => {
-        const active = !item.disabled && isNavActive(pathname, item.href);
+        const active = itemActive(pathname, item);
         const Icon = item.icon;
         return (
           <li key={item.href + item.label}>

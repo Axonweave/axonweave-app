@@ -46,6 +46,12 @@ export function StudioFolderPicker() {
   const folders = rooms.data ?? [];
   return (
     <div className="space-y-4">
+      <p className="text-muted-foreground text-sm">
+        Looking for flashcards due today?{" "}
+        <Link href="/revision" className="text-primary underline underline-offset-2">
+          Open flashcard reviews
+        </Link>
+      </p>
       {list.length > 1 ? (
         <label className="flex items-center gap-2 text-sm">
           Workspace

@@ -20,10 +20,8 @@ describe("AppSidebar", () => {
     const expected: Record<string, string> = {
       Overview: "/dashboard",
       "AI Tutor": "/ai-tutor",
-      Revision: "/revision",
       "Revision Studio": "/revision-studio",
       Progress: "/progress",
-      "Knowledge Graph": "/knowledge",
       "Learner Intelligence": "/insights",
       "Research Lab": "/research",
       Settings: "/settings",
@@ -45,7 +43,10 @@ describe("AppSidebar", () => {
   it("marks only the current section as active", () => {
     pathname = "/revision";
     render(<AppSidebar collapsed={false} onToggle={vi.fn()} />);
-    expect(screen.getByRole("link", { name: "Revision" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Revision Studio" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(screen.getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "Progress" })).not.toHaveAttribute("aria-current");
   });
@@ -67,7 +68,7 @@ describe("AppSidebar", () => {
   ])("inside a workspace or folder (%s) the workspace list carries the highlight", (path) => {
     pathname = path;
     render(<AppSidebar collapsed={false} onToggle={vi.fn()} />);
-    for (const label of ["Overview", "AI Tutor", "Revision", "Research Lab"]) {
+    for (const label of ["Overview", "AI Tutor", "Revision Studio", "Research Lab"]) {
       expect(screen.getByRole("link", { name: label })).not.toHaveAttribute("aria-current");
     }
   });
@@ -75,7 +76,15 @@ describe("AppSidebar", () => {
   it("does not treat look-alike prefixes as active", () => {
     pathname = "/revision-archive";
     render(<AppSidebar collapsed={false} onToggle={vi.fn()} />);
-    expect(screen.getByRole("link", { name: "Revision" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Revision Studio" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("has one revision entry: no separate Revision or Knowledge Graph links", () => {
+    render(<AppSidebar collapsed={false} onToggle={vi.fn()} />);
+    expect(screen.queryByRole("link", { name: "Revision" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Knowledge Graph" })).not.toBeInTheDocument();
   });
 
   it("collapses to icons only and the toggle announces its state", async () => {
