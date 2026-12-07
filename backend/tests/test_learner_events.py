@@ -3,10 +3,8 @@ and the rule that the pure lab never imports the app."""
 
 import ast
 import uuid
-from collections.abc import Iterator
 from pathlib import Path
 
-import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -20,15 +18,6 @@ from app.models.workspace import Workspace
 from tests.conftest import _make_session, _make_user
 
 SESSION_MARK = {"kind": "session_start", "source": "tutor"}
-
-
-@pytest.fixture
-def lab_on(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    monkeypatch.setenv("LEARNER_LAB_ENABLED", "true")
-    get_settings.cache_clear()
-    yield
-    monkeypatch.undo()
-    get_settings.cache_clear()
 
 
 async def _learner(db: AsyncSession, email: str) -> tuple[User, dict[str, object]]:

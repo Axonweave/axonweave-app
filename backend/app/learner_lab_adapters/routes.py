@@ -2,6 +2,8 @@
 the app's CSRF protection (D-04). While `LEARNER_LAB_ENABLED` is off, everything except the
 availability check answers 404."""
 
+import uuid
+
 from fastapi import APIRouter
 
 from app.core.dependencies import ActiveUser, DbSession
@@ -16,8 +18,11 @@ from app.learner_lab_adapters.schemas import (
     LearnerLabSettingsIn,
     LearnerLabSettingsOut,
     LearnerLabSettingsResponse,
+    LearnerLabShadowOut,
+    LearnerLabShadowResponse,
 )
 from app.learner_lab_adapters.service import ClientEvent, LearnerEventService
+from app.learner_lab_adapters.shadow_mastery import shadow_mastery
 
 router = APIRouter(prefix="/learner", tags=["learner"])
 
@@ -60,3 +65,12 @@ async def delete_events(current_user: ActiveUser, db: DbSession) -> LearnerLabDe
     """Hard-delete every study event of this learner."""
     deleted = await LearnerEventService(db).delete_all(current_user.id)
     return LearnerLabDeleteResponse(data=LearnerLabDeleteOut(deleted=deleted))
+
+
+@router.get("/subjects/{subject_id}/mastery-shadow", response_model=LearnerLabShadowResponse)
+async def get_mastery_shadow(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> LearnerLabShadowResponse:
+    """Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it."""
+    data = await shadow_mastery(db, current_user.id, subject_id)
+    return LearnerLabShadowResponse(data=LearnerLabShadowOut(**data))

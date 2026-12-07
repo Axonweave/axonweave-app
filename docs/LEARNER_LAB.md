@@ -29,6 +29,16 @@ endpoint except `GET /learner/settings` answers 404. `GET /learner/settings` ret
   events (last 90 days, newest 5000).
 - `DELETE /learner/events`: hard-deletes all of the caller's events.
 
+## B2: shadow mastery (rb-2)
+
+`GET /learner/subjects/{subject_id}/mastery-shadow` runs the lab's prerequisite-aware mastery over a
+subject's concepts, links and the app's own mastery estimates (`learner_concept_states`) and returns both
+numbers side by side with the prerequisite lift and forgetting drop. **Shadow mode:** it only reads. No
+learner-facing screen, schedule or recommendation uses it, and nothing is stored. Switching the app over
+needs a comparison on real data first (the lab's own verdict is a small gain on fake data). Shared graph
+loading is in `learner_lab_adapters/graph.py`; stability uses the lab default because the app does not
+store a per-learner forgetting speed yet.
+
 ## Not wired yet
 
 - Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server.

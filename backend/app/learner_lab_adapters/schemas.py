@@ -85,3 +85,26 @@ class LearnerLabDeleteOut(BaseModel):
 class LearnerLabDeleteResponse(BaseModel):
     success: bool = True
     data: LearnerLabDeleteOut
+
+
+class LearnerLabShadowRowOut(BaseModel):
+    concept_id: str
+    name: str
+    current_mastery: float
+    shadow_mastery: float
+    difference: float
+    evidence_count: int
+    prerequisite_lift: float
+    forgetting_drop: float
+
+
+class LearnerLabShadowOut(BaseModel):
+    mode: Literal["shadow"]
+    concepts: int
+    moved_by_ten_points: int
+    rows: list[LearnerLabShadowRowOut]
+
+
+class LearnerLabShadowResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabShadowOut
