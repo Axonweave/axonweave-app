@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthContext } from "@/contexts/auth-context";
+import { StudyTrackingCard } from "@/features/learner-lab/study-tracking-card";
 import { PreferencesForm } from "@/features/study/preferences-form";
 import { profileApi } from "@/lib/api/profile";
 import { ApiRequestError } from "@/lib/api/client";
@@ -527,6 +528,11 @@ export default function SettingsPage() {
         {tab === "appearance" && <AppearanceTab />}
         {tab === "learning" && <LearningTab />}
         {tab === "study" && <PreferencesForm />}
+        {tab === "learning" && (
+          <div className="mt-6 empty:hidden">
+            <StudyTrackingCard />
+          </div>
+        )}
         {tab === "security" && <SecurityTab />}
         {tab === "sessions" && <SessionsTab />}
         {tab === "account" && <AccountTab />}

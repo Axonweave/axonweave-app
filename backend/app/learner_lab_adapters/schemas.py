@@ -1,0 +1,87 @@
+"""Request and response shapes for the Learner Lab endpoints. Schema names are prefixed
+`LearnerLab` so they never collide with other modules in the generated OpenAPI types."""
+
+from __future__ import annotations
+
+import uuid
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.models.learner_event import LEARNER_EVENT_SOURCES, MAX_HINTS, MAX_LATENCY_MS
+
+# What the browser may report. Answers and recalls come only from the server, where the result is
+# known, so a browser cannot invent them.
+ClientKind = Literal["session_start", "session_end", "revision_open", "doubt", "hint_request"]
+EventSource = Literal["quiz", "flashcard", "tutor", "revision_studio", "doubt_popup"]
+assert set(EventSource.__args__) == set(LEARNER_EVENT_SOURCES)  # type: ignore[attr-defined]
+
+MAX_BATCH = 50
+
+
+class LearnerLabEventIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: ClientKind
+    source: EventSource
+    subject_id: uuid.UUID | None = None
+    concept_id: uuid.UUID | None = None
+    latency_ms: int | None = Field(default=None, ge=0, le=MAX_LATENCY_MS)
+    hints_used: int = Field(default=0, ge=0, le=MAX_HINTS)
+
+
+class LearnerLabBatchIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    events: list[LearnerLabEventIn] = Field(min_length=1, max_length=MAX_BATCH)
+
+
+class LearnerLabBatchOut(BaseModel):
+    recorded: int
+
+
+class LearnerLabBatchResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabBatchOut
+
+
+class LearnerLabSettingsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tracking_enabled: bool
+
+
+class LearnerLabSettingsOut(BaseModel):
+    available: bool
+    tracking_enabled: bool
+    decided: bool  # the learner has answered the one-time consent card
+    event_count: int
+
+
+class LearnerLabSettingsResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabSettingsOut
+
+
+class LearnerLabProfileOut(BaseModel):
+    tracking_enabled: bool
+    event_count: int
+    summary: str
+    median_latency_ms: int | None
+    hint_rate: float | None
+    preferred_session_minutes: int | None
+    forgetting_confidence: str | None
+
+
+class LearnerLabProfileResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabProfileOut
+
+
+class LearnerLabDeleteOut(BaseModel):
+    deleted: int
+
+
+class LearnerLabDeleteResponse(BaseModel):
+    success: bool = True
+    data: LearnerLabDeleteOut

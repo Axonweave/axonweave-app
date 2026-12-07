@@ -13,6 +13,7 @@ from app.ai.orchestration.runtime import AiRuntime, Runtime, SessionFactory
 from app.ai.orchestration.service import AiService, GenerationResult, Prepared
 from app.ai.orchestration.streaming import SSE_HEADERS, StreamRunner, doubt_events
 from app.core.dependencies import ActiveUser, DbSession
+from app.learner_lab_adapters.recorder import record_study_event
 from app.models.user import User
 from app.modules.ai.schemas import (
     AiStatusOut,
@@ -308,6 +309,7 @@ async def clear_doubt(
         quick_action=data.quick_action,
         history=[(t.role, t.content) for t in data.history],
     )
+    await record_study_event(db, current_user.id, kind="doubt", source="doubt_popup")
     return StreamingResponse(
         doubt_events(runtime, factory, prepared, started),
         media_type="text/event-stream",

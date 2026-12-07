@@ -1,0 +1,41 @@
+# Learner Lab in the app (Stage B)
+
+The isolated lab (`backend/app/learner_lab/`, see its README) holds pure learner-intelligence ideas
+tested on fake data. Stage B connects them to the real app one at a time, behind one switch. The lab
+never imports the app; everything that touches the database or API lives in
+`backend/app/learner_lab_adapters/`.
+
+## Switch
+
+`LEARNER_LAB_ENABLED` (default `false`). While off: nothing is recorded, and every `/api/v1/learner/*`
+endpoint except `GET /learner/settings` answers 404. `GET /learner/settings` returns
+`available: false`, so the UI hides the card. Add `LEARNER_LAB_ENABLED=false` to `.env.example`
+(placeholder only). `LEARNER_EVENTS_BATCH_PER_MINUTE_PER_USER` (default 20) limits the batch endpoint.
+
+## B1: event log
+
+- Table `learner_events` (migration 0031): kind, source, correct, latency, difficulty, hints, optional
+  subject and concept. **No free text**: no questions, answers or prompts are stored.
+- Consent: `user_preferences.study_tracking_enabled` (default false) and `study_tracking_decided_at`.
+  Nothing is recorded until the learner turns on **Settings > Learning > Learn from how I study**.
+- Server hooks (`recorder.py`, never raise, run after the main commit): quiz submit (one `answer` per
+  auto-graded question), flashcard review (`recall`), Revision Studio recall (`recall`), doubt popup
+  (`doubt`).
+- Browser marks: `POST /learner/events/batch` accepts only `session_start`, `session_end`,
+  `revision_open`, `doubt`, `hint_request` (answers and recalls come from the server, so they cannot be
+  invented). Up to 50 per call, unknown fields refused, rate limited, subject/concept must be the
+  caller's (else 404).
+- `GET /learner/profile`: plain-English summary built by the lab's `event_profile` from the caller's own
+  events (last 90 days, newest 5000).
+- `DELETE /learner/events`: hard-deletes all of the caller's events.
+
+## Not wired yet
+
+- Tutor hint requests: the tutor has no hint control yet, so no `hint_request` is recorded by the server.
+- Browser sender for session start/end: the endpoint exists and is tested; no page calls it yet.
+
+## Later steps
+
+B2 mastery rb-2 in shadow mode, B3 root-cause diagnosis, B4 revision budget, B5 tutor try-first, B6 Elo,
+B7 nudges, B8 edge confidence. Known weak lab modules (forgetting estimate, diagnosis test, edge
+confidence confound) need rework before B2/B3/B8.

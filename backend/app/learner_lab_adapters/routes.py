@@ -1,0 +1,62 @@
+"""Learner Lab endpoints (Stage B1). Every route needs an active session and writes are covered by
+the app's CSRF protection (D-04). While `LEARNER_LAB_ENABLED` is off, everything except the
+availability check answers 404."""
+
+from fastapi import APIRouter
+
+from app.core.dependencies import ActiveUser, DbSession
+from app.learner_lab_adapters.schemas import (
+    LearnerLabBatchIn,
+    LearnerLabBatchOut,
+    LearnerLabBatchResponse,
+    LearnerLabDeleteOut,
+    LearnerLabDeleteResponse,
+    LearnerLabProfileOut,
+    LearnerLabProfileResponse,
+    LearnerLabSettingsIn,
+    LearnerLabSettingsOut,
+    LearnerLabSettingsResponse,
+)
+from app.learner_lab_adapters.service import ClientEvent, LearnerEventService
+
+router = APIRouter(prefix="/learner", tags=["learner"])
+
+
+@router.get("/settings", response_model=LearnerLabSettingsResponse)
+async def get_settings_view(current_user: ActiveUser, db: DbSession) -> LearnerLabSettingsResponse:
+    """Whether study tracking exists on this server and whether this learner has allowed it."""
+    data = await LearnerEventService(db).settings_view(current_user.id)
+    return LearnerLabSettingsResponse(data=LearnerLabSettingsOut(**data))
+
+
+@router.put("/settings", response_model=LearnerLabSettingsResponse)
+async def put_settings(
+    body: LearnerLabSettingsIn, current_user: ActiveUser, db: DbSession
+) -> LearnerLabSettingsResponse:
+    """The consent card and the "Learn from how I study" switch."""
+    data = await LearnerEventService(db).set_tracking(current_user.id, body.tracking_enabled)
+    return LearnerLabSettingsResponse(data=LearnerLabSettingsOut(**data))
+
+
+@router.post("/events/batch", response_model=LearnerLabBatchResponse)
+async def record_events(
+    body: LearnerLabBatchIn, current_user: ActiveUser, db: DbSession
+) -> LearnerLabBatchResponse:
+    """Session marks from the browser. Stores nothing unless the learner has allowed tracking."""
+    events = [ClientEvent(**e.model_dump()) for e in body.events]
+    recorded = await LearnerEventService(db).record_batch(current_user.id, events)
+    return LearnerLabBatchResponse(data=LearnerLabBatchOut(recorded=recorded))
+
+
+@router.get("/profile", response_model=LearnerLabProfileResponse)
+async def get_profile(current_user: ActiveUser, db: DbSession) -> LearnerLabProfileResponse:
+    """A plain-English summary of how this learner studies, from their own recorded events."""
+    data = await LearnerEventService(db).profile(current_user.id)
+    return LearnerLabProfileResponse(data=LearnerLabProfileOut(**data))
+
+
+@router.delete("/events", response_model=LearnerLabDeleteResponse)
+async def delete_events(current_user: ActiveUser, db: DbSession) -> LearnerLabDeleteResponse:
+    """Hard-delete every study event of this learner."""
+    deleted = await LearnerEventService(db).delete_all(current_user.id)
+    return LearnerLabDeleteResponse(data=LearnerLabDeleteOut(deleted=deleted))
