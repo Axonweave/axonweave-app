@@ -286,5 +286,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.hint_ladder": {
+    "enabled": false,
+    "description": "Staged hints in the tutor: nudge, stronger hint, worked step, then the answer.",
+    "risk": "Changes how much help the tutor gives per turn; skip is always allowed.",
+    "requires": [
+      "tutor_policy.try_first"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -2,4 +2,8 @@
 
 from app.intelligence.shared.manifest import Manifest
 
-MANIFEST = Manifest(name="tutor_policy", version="1.0.0", flags=("tutor_policy.try_first",))
+MANIFEST = Manifest(
+    name="tutor_policy",
+    version="1.0.0",
+    flags=("tutor_policy.try_first", "tutor_policy.hint_ladder"),
+)

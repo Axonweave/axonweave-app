@@ -8,10 +8,13 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.intelligence.flags import is_enabled
+from app.intelligence.learner_lab.core.try_first import Decision, HintLevel, render_instruction
 from app.intelligence.learner_lab.data.repository import LearnerEventRepository
 from app.intelligence.learner_lab.service.hint_policy import hint_policy
 from app.intelligence.learner_model.service.errors import OnboardingInvalidError
 from app.intelligence.shared.clock import now_utc
+from app.intelligence.tutor_policy.core.hint_ladder import ladder_level
 from app.intelligence.tutor_policy.core.try_first_link import (
     DEFAULT_MODE,
     demands_answer,
@@ -64,12 +67,21 @@ async def instruction(
         is_doubt_popup=False,
     )
     level = int(decision["level"])
+    text = str(decision["instruction"])
+    if is_enabled("tutor_policy.hint_ladder", str(user_id)):
+        levels = [
+            int(r.meta["level"]) for r in recent if r.kind == KIND and r.meta and "level" in r.meta
+        ]
+        step = ladder_level(levels)
+        if step is not None and step > level:
+            level = step
+            text = render_instruction(Decision(HintLevel(level), "ladder", True))
     await record_usage_event(
         db, user_id, UsageEvent(kind=KIND, source="tutor", meta={"level": level})
     )
     if not should_apply(mode, level):
         return None
-    return str(decision["instruction"])
+    return text
 
 
 async def state(db: AsyncSession, user_id: uuid.UUID) -> dict[str, Any]:
