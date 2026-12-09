@@ -218,5 +218,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.personal_review_timing": {
+    "enabled": false,
+    "description": "Schedules flashcard reviews with a target retention fitted to the learner's own history.",
+    "risk": "Changes review dates; falls back to the default below 60 on-time reviews and moves the target at most 5 points.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

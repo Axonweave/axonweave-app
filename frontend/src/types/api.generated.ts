@@ -4910,6 +4910,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/review-timing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Review Timing
+         * @description The review target retention fitted to this learner, and what it rests on.
+         */
+        get: operations["get_review_timing_api_v1_intelligence_practice_review_timing_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -8953,6 +8973,28 @@ export interface components {
             folder_id?: string | null;
             /** Chapter Id */
             chapter_id?: string | null;
+        };
+        /** PracticeTimingOut */
+        PracticeTimingOut: {
+            /** Default Retention */
+            default_retention: number;
+            /** Retention */
+            retention: number;
+            /** Basis */
+            basis: string;
+            /** Reviews */
+            reviews: number;
+            /** Observed */
+            observed: number | null;
+        };
+        /** PracticeTimingResponse */
+        PracticeTimingResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeTimingOut"];
         };
         /**
          * PreferencesIn
@@ -24827,6 +24869,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_review_timing_api_v1_intelligence_practice_review_timing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTimingResponse"];
                 };
             };
             /** @description Validation Error */

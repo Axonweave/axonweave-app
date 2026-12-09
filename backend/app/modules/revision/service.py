@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import uuid
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -26,7 +27,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import Settings
 from app.core.localtime import day_bounds, day_start_utc, local_date, user_zone
 from app.core.rate_limit import get_rate_limiter
+from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.service.recorder import record_study_event
+from app.intelligence.practice.service.personal_review_timing import fit_for
 from app.models.flashcard import Flashcard
 from app.models.revision import FlashcardReview, FlashcardScheduling, RevisionSession
 from app.models.study_material import StudyMaterial
@@ -271,8 +274,15 @@ class RevisionService:
         previous = state_of(sched)
         if previous.last_review is not None and now < previous.last_review:
             now = previous.last_review  # clock skew: never review "before" the last review
+        scheduler = self._scheduler
+        if is_enabled("practice.personal_review_timing", str(user.id)):
+            fit = await fit_for(self._db, user.id, self.retention)
+            if fit.basis == "history":  # otherwise the default schedule, unchanged
+                scheduler = FsrsScheduler(
+                    replace(self._scheduler.config, desired_retention=fit.retention)
+                )
         try:
-            outcome = self._scheduler.review(
+            outcome = scheduler.review(
                 previous, Rating(rating), now, response_time_ms=response_time_ms
             )
         except SchedulerError:
