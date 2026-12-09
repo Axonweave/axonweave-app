@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
+import { ReadinessCard } from "@/features/intelligence/planning/readiness-card";
 import { EffortPoints } from "@/features/intelligence/practice/effort-points";
 import { GentleStreak } from "@/features/intelligence/practice/gentle-streak";
 import { InsightCards } from "@/features/intelligence/learner-model/insight-cards";
@@ -24,6 +25,7 @@ export default function DashboardPage() {
       <QuickActions onCreateWorkspace={() => setCreateOpen(true)} />
       <div key={version} className="space-y-8">
         <StatsStrip />
+        <ReadinessCard />
         <GentleStreak />
         <EffortPoints />
         <InsightCards />

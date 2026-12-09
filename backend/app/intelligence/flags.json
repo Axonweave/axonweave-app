@@ -383,5 +383,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "planning.readiness_forecast": {
+    "enabled": false,
+    "description": "Forecasts readiness on exam day as a range and sets a daily target.",
+    "risk": "Display only; a prediction from a few signals, shown as a range.",
+    "requires": [
+      "learner_model.onboarding"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -4910,6 +4910,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/planning/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Forecast
+         * @description Forecast readiness on exam day, as a range, for each subject with a future exam date.
+         */
+        get: operations["get_forecast_api_v1_intelligence_planning_forecast_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/practice/review-timing": {
         parameters: {
             query?: never;
@@ -9223,6 +9243,49 @@ export interface components {
             folder_id?: string | null;
             /** Chapter Id */
             chapter_id?: string | null;
+        };
+        /** PlanningForecastOut */
+        PlanningForecastOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject */
+            subject: string;
+            /**
+             * Exam Date
+             * Format: date
+             */
+            exam_date: string;
+            /** Days Left */
+            days_left: number;
+            /** Topics */
+            topics: number;
+            /** Practised */
+            practised: number;
+            /** Ready Low */
+            ready_low: number;
+            /** Ready High */
+            ready_high: number;
+            /** Topics To Fix */
+            topics_to_fix: number;
+            /** Target Topics Per Day */
+            target_topics_per_day: number;
+            /** Target Minutes Per Day */
+            target_minutes_per_day: number;
+            /** Feasible */
+            feasible: boolean;
+        };
+        /** PlanningForecastResponse */
+        PlanningForecastResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PlanningForecastOut"][];
         };
         /** PracticeConceptMixOut */
         PracticeConceptMixOut: {
@@ -25443,6 +25506,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_forecast_api_v1_intelligence_planning_forecast_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningForecastResponse"];
                 };
             };
             /** @description Validation Error */
