@@ -46,6 +46,9 @@ export function WhyStuck({ subjectId, nodeId }: { subjectId: string; nodeId: str
                   <span className="text-muted-foreground block text-xs">
                     {s.path.join(" → ")}. {s.reason}
                   </span>
+                  {s.why ? (
+                    <span className="text-muted-foreground block text-xs">{s.why}</span>
+                  ) : null}
                 </li>
               ))}
             </ol>

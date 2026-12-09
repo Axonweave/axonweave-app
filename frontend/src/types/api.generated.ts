@@ -7090,6 +7090,8 @@ export interface components {
             predicted_recall: number;
             /** Reason */
             reason: string;
+            /** Why */
+            why?: string | null;
         };
         /** LearnerLabPlanOut */
         LearnerLabPlanOut: {
@@ -7216,6 +7218,8 @@ export interface components {
             path: string[];
             /** Reason */
             reason: string;
+            /** Why */
+            why?: string | null;
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {

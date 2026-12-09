@@ -74,6 +74,9 @@ export function RevisionPlanCard({ subjectId }: { subjectId: string }) {
                     about {Math.round(i.minutes)} min · you would recall it{" "}
                     {Math.round(i.predicted_recall * 100)}% today
                   </span>
+                  {i.why ? (
+                    <span className="text-muted-foreground block text-xs">{i.why}</span>
+                  ) : null}
                 </li>
               ))}
             </ol>

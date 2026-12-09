@@ -17,8 +17,15 @@ from app.intelligence.learner_lab.service.errors import (
     LearnerEventTargetNotFoundError,
 )
 from app.intelligence.learner_lab.service.graph import load_subject_graph
+from app.intelligence.shared.explain import why_for
 
 TOP_K = 3
+
+
+def _days_since(last_seen: datetime | None, now: datetime) -> int | None:
+    return None if last_seen is None else max(0, (now - last_seen).days)
+
+
 NOTE = "These are possible starting points to check. They are not a verdict on why you are stuck."
 
 
@@ -30,7 +37,8 @@ async def diagnose_concept(
     target = str(concept_id)
     if target not in graph.names:  # not in this learner's subject: same answer as missing
         raise LearnerEventTargetNotFoundError
-    suspects = diagnose(target, graph.current, graph.edges, datetime.now(UTC), params, TOP_K)
+    now = datetime.now(UTC)
+    suspects = diagnose(target, graph.current, graph.edges, now, params, TOP_K)
     return {
         "concept_id": target,
         "name": graph.names[target],
@@ -42,6 +50,15 @@ async def diagnose_concept(
                 "suspicion": round(s.suspicion, 3),
                 "path": [graph.names[c] for c in s.path],
                 "reason": s.reason,
+                "why": why_for(
+                    str(user_id),
+                    "weak_prerequisite",
+                    {
+                        "name": graph.names[s.concept_id],
+                        "mastery": graph.current[s.concept_id].mastery,
+                        "days": _days_since(graph.current[s.concept_id].last_seen, now),
+                    },
+                ),
             }
             for s in suspects
             if s.concept_id in graph.names

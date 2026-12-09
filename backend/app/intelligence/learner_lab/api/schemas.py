@@ -121,6 +121,7 @@ class LearnerLabSuspectOut(BaseModel):
     suspicion: float
     path: list[str]
     reason: str
+    why: str | None = None  # 'Suggested because ...' while trust.explain_why is on
 
 
 class LearnerLabDiagnosisOut(BaseModel):
@@ -141,6 +142,7 @@ class LearnerLabPlanItemOut(BaseModel):
     minutes: float
     predicted_recall: float
     reason: str
+    why: str | None = None
 
 
 class LearnerLabPlanOut(BaseModel):

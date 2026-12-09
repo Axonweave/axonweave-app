@@ -76,5 +76,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "trust.explain_why": {
+    "enabled": false,
+    "description": "Adds a one-line 'Suggested because ...' reason to suggestions.",
+    "risk": "Low: wording only, built from the algorithm's own inputs.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

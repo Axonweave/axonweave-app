@@ -21,6 +21,7 @@ from app.intelligence.learner_lab.core.contracts import Params
 from app.intelligence.learner_lab.core.mastery_rb2 import BACKWARD_RELATIONS, FORWARD_RELATIONS, rb2
 from app.intelligence.learner_lab.core.revision_budget import RevisionConcept, select
 from app.intelligence.learner_lab.service.graph import load_subject_graph
+from app.intelligence.shared.explain import why_for
 
 MIN_BUDGET = 5
 MAX_BUDGET = 240
@@ -78,6 +79,15 @@ async def revision_plan(
                 "minutes": round(p.minutes, 1),
                 "predicted_recall": round(remembered[p.concept_id].mastery, 3),
                 "reason": p.reason,
+                "why": why_for(
+                    str(user_id),
+                    "revision_pick",
+                    {
+                        "name": graph.names[p.concept_id],
+                        "recall": remembered[p.concept_id].mastery,
+                        "dependents": deps.get(p.concept_id, 0),
+                    },
+                ),
             }
             for p in chosen.picks
         ],
