@@ -4530,6 +4530,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/enactment-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Enactment Check
+         * @description Should the app offer a short recall now? Recorded, so at most once per session.
+         */
+        post: operations["post_enactment_check_api_v1_intelligence_usage_signals_enactment_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/trust/privacy": {
         parameters: {
             query?: never;
@@ -12090,6 +12110,24 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["RecordedOut"];
+        };
+        /** UsageSignalsEnactmentOut */
+        UsageSignalsEnactmentOut: {
+            /** Offer */
+            offer: boolean;
+            /** Reason */
+            reason: string;
+            /** Questions Available */
+            questions_available: boolean;
+        };
+        /** UsageSignalsEnactmentResponse */
+        UsageSignalsEnactmentResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsEnactmentOut"];
         };
         /** UsageSignalsEventIn */
         UsageSignalsEventIn: {
@@ -23547,6 +23585,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsShakyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_enactment_check_api_v1_intelligence_usage_signals_enactment_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsEnactmentResponse"];
                 };
             };
             /** @description Validation Error */

@@ -20,6 +20,9 @@ for _signal in (
     Signal(
         "usage.doubt_use", "That you used the doubt popup and which quick action", "usage_signals"
     ),
+    Signal(
+        "usage.enactment", "When the app offered you a short recall after reading", "usage_signals"
+    ),
     Signal("usage.study_mode", "Which study mode you pick", "usage_signals"),
 ):
     register_signal(_signal)

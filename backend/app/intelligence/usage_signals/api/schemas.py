@@ -86,3 +86,14 @@ class UsageSignalsShakyOut(BaseModel):
 class UsageSignalsShakyResponse(BaseModel):
     success: bool = True
     data: UsageSignalsShakyOut
+
+
+class UsageSignalsEnactmentOut(BaseModel):
+    offer: bool
+    reason: str
+    questions_available: bool
+
+
+class UsageSignalsEnactmentResponse(BaseModel):
+    success: bool = True
+    data: UsageSignalsEnactmentOut

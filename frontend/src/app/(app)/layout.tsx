@@ -9,6 +9,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { LoadingPage } from "@/components/ui/loading";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/features/learning-spaces/command-palette";
+import { EnactmentOffer } from "@/features/intelligence/usage-signals/enactment-offer";
 import { IntelligenceProvider } from "@/features/intelligence/shared/intelligence-provider";
 
 function AppShell({ children }: { children: React.ReactNode }) {
@@ -48,6 +49,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
       <Toaster />
       <CommandPalette />
       <IntelligenceProvider />
+      <EnactmentOffer />
     </div>
   );
 }

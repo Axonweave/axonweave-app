@@ -5,5 +5,9 @@ from app.intelligence.shared.manifest import Manifest
 MANIFEST = Manifest(
     name="usage_signals",
     version="1.0.0",
-    flags=("usage_signals.events", "usage_signals.response_time"),
+    flags=(
+        "usage_signals.events",
+        "usage_signals.response_time",
+        "usage_signals.enactment_gap",
+    ),
 )

@@ -21,3 +21,10 @@ export type UsageShaky = S["UsageSignalsShakyOut"];
 export const responseTimeApi = {
   shaky: () => api.get<UsageShaky>("/intelligence/usage_signals/response-time").then((r) => r.data),
 };
+
+export type EnactmentCheck = S["UsageSignalsEnactmentOut"];
+
+export const enactmentApi = {
+  check: () =>
+    api.post<EnactmentCheck>("/intelligence/usage_signals/enactment-check", {}).then((r) => r.data),
+};

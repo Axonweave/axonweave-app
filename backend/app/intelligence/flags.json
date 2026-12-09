@@ -112,5 +112,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.enactment_gap": {
+    "enabled": false,
+    "description": "Offers a short recall when the learner has only read explanations.",
+    "risk": "Low: one gentle offer per session.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

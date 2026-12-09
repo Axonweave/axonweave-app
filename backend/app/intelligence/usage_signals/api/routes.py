@@ -11,12 +11,15 @@ from app.intelligence.shared.signals import all_signals, kinds_for_signal
 from app.intelligence.usage_signals.api.schemas import (
     UsageSignalsBatchIn,
     UsageSignalsBatchResponse,
+    UsageSignalsEnactmentOut,
+    UsageSignalsEnactmentResponse,
     UsageSignalsListOut,
     UsageSignalsListResponse,
     UsageSignalsShakyOut,
     UsageSignalsShakyResponse,
     UsageSignalsSignalOut,
 )
+from app.intelligence.usage_signals.service import enactment
 from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
 from app.intelligence.usage_signals.service.response_time import shaky_concepts
 
@@ -65,4 +68,18 @@ async def get_response_time(current_user: ActiveUser, db: DbSession) -> UsageSig
     """Concepts the learner answers correctly but slowly, compared with their own usual pace."""
     return UsageSignalsShakyResponse(
         data=UsageSignalsShakyOut(**await shaky_concepts(db, current_user.id))
+    )
+
+
+@router.post(
+    "/enactment-check",
+    response_model=UsageSignalsEnactmentResponse,
+    dependencies=[Depends(require_flag("usage_signals.enactment_gap"))],
+)
+async def post_enactment_check(
+    current_user: ActiveUser, db: DbSession
+) -> UsageSignalsEnactmentResponse:
+    """Should the app offer a short recall now? Recorded, so at most once per session."""
+    return UsageSignalsEnactmentResponse(
+        data=UsageSignalsEnactmentOut(**await enactment.check(db, current_user.id))
     )
