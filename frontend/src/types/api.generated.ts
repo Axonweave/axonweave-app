@@ -4510,6 +4510,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/response-time": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Response Time
+         * @description Concepts the learner answers correctly but slowly, compared with their own usual pace.
+         */
+        get: operations["get_response_time_api_v1_intelligence_usage_signals_response_time_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/trust/privacy": {
         parameters: {
             query?: never;
@@ -12116,6 +12136,22 @@ export interface components {
             success: boolean;
             data: components["schemas"]["UsageSignalsListOut"];
         };
+        /** UsageSignalsShakyOut */
+        UsageSignalsShakyOut: {
+            /** Evidence Weight */
+            evidence_weight: number;
+            /** Concepts */
+            concepts: components["schemas"]["UsageSignalsTimingOut"][];
+        };
+        /** UsageSignalsShakyResponse */
+        UsageSignalsShakyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsShakyOut"];
+        };
         /** UsageSignalsSignalOut */
         UsageSignalsSignalOut: {
             /** Key */
@@ -12128,6 +12164,25 @@ export interface components {
             on: boolean;
             /** Kinds */
             kinds: string[];
+        };
+        /** UsageSignalsTimingOut */
+        UsageSignalsTimingOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Answers */
+            answers: number;
+            /** Median Ms */
+            median_ms: number;
+            /** Slow Correct */
+            slow_correct: number;
+            /** Correct */
+            correct: number;
+            /** Shaky */
+            shaky: boolean;
+            /** Basis */
+            basis: string;
         };
         /** UsageSummaryOut */
         UsageSummaryOut: {
@@ -23461,6 +23516,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_response_time_api_v1_intelligence_usage_signals_response_time_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsShakyResponse"];
                 };
             };
             /** @description Validation Error */

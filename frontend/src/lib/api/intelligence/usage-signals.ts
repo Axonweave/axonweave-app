@@ -15,3 +15,9 @@ export const usageSignalsApi = {
       .post<{ recorded: number }>("/intelligence/usage_signals/events", { events }, { keepalive })
       .then((r) => r.data),
 };
+
+export type UsageShaky = S["UsageSignalsShakyOut"];
+
+export const responseTimeApi = {
+  shaky: () => api.get<UsageShaky>("/intelligence/usage_signals/response-time").then((r) => r.data),
+};

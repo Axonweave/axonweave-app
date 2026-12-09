@@ -65,3 +65,24 @@ class UsageSignalsListOut(BaseModel):
 class UsageSignalsListResponse(BaseModel):
     success: bool = True
     data: UsageSignalsListOut
+
+
+class UsageSignalsTimingOut(BaseModel):
+    concept_id: str
+    name: str
+    answers: int
+    median_ms: int
+    slow_correct: int
+    correct: int
+    shaky: bool
+    basis: str  # "concept" or "overall"
+
+
+class UsageSignalsShakyOut(BaseModel):
+    evidence_weight: float  # how lightly mastery should count this
+    concepts: list[UsageSignalsTimingOut]
+
+
+class UsageSignalsShakyResponse(BaseModel):
+    success: bool = True
+    data: UsageSignalsShakyOut

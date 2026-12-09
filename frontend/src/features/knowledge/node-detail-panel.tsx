@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ApiRequestError } from "@/lib/api/client";
 import { ConceptResearchSection } from "@/features/research/concept-research";
 import { EvidenceSource } from "./evidence-source";
+import { ShakyBadge } from "@/features/intelligence/usage-signals/shaky-badge";
 import { WhyStuck } from "@/features/intelligence/learner-lab/why-stuck";
 import {
   NODE_TYPES,
@@ -267,6 +268,7 @@ export function NodeDetailPanel({
 
       <ConceptResearchSection nodeId={nodeId} />
 
+      <ShakyBadge conceptId={nodeId} />
       {node?.subject_id ? <WhyStuck subjectId={node.subject_id} nodeId={nodeId} /> : null}
 
       <ConfirmDialog

@@ -13,15 +13,15 @@ from app.intelligence.usage_signals.api.schemas import (
     UsageSignalsBatchResponse,
     UsageSignalsListOut,
     UsageSignalsListResponse,
+    UsageSignalsShakyOut,
+    UsageSignalsShakyResponse,
     UsageSignalsSignalOut,
 )
 from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
+from app.intelligence.usage_signals.service.response_time import shaky_concepts
 
-router = APIRouter(
-    prefix="/usage_signals",
-    tags=["usage_signals"],
-    dependencies=[Depends(require_flag("usage_signals.events"))],
-)
+_events = [Depends(require_flag("usage_signals.events"))]
+router = APIRouter(prefix="/usage_signals", tags=["usage_signals"], dependencies=_events)
 
 
 @router.post("/events", response_model=UsageSignalsBatchResponse)
@@ -53,4 +53,16 @@ async def get_signals(current_user: ActiveUser, db: DbSession) -> UsageSignalsLi
                 for s in all_signals()
             ],
         )
+    )
+
+
+@router.get(
+    "/response-time",
+    response_model=UsageSignalsShakyResponse,
+    dependencies=[Depends(require_flag("usage_signals.response_time"))],
+)
+async def get_response_time(current_user: ActiveUser, db: DbSession) -> UsageSignalsShakyResponse:
+    """Concepts the learner answers correctly but slowly, compared with their own usual pace."""
+    return UsageSignalsShakyResponse(
+        data=UsageSignalsShakyOut(**await shaky_concepts(db, current_user.id))
     )

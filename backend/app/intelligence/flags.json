@@ -102,5 +102,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.response_time": {
+    "enabled": false,
+    "description": "Marks concepts answered correctly but much slower than usual as shaky.",
+    "risk": "Low: read-only view of the learner's own answers.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
