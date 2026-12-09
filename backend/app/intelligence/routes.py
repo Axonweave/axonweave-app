@@ -10,11 +10,13 @@ from app.core.dependencies import ActiveUser
 from app.intelligence.flags import enabled_keys
 from app.intelligence.learner_lab import signals as _lab_signals  # noqa: F401
 from app.intelligence.learner_lab.api.routes import router as learner_lab_router
+from app.intelligence.trust.api.routes import router as trust_router
 from app.intelligence.usage_signals.api.routes import router as usage_signals_router
 
 router = APIRouter(prefix="/intelligence")
 router.include_router(learner_lab_router)
 router.include_router(usage_signals_router)
+router.include_router(trust_router)
 
 
 class FlagsOut(BaseModel):

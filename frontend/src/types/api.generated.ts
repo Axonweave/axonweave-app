@@ -4510,6 +4510,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/trust/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Privacy
+         * @description Every signal the app can record, whether it is on, and how much has been recorded.
+         */
+        get: operations["get_privacy_api_v1_intelligence_trust_privacy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/privacy/signals/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Signal
+         * @description Switch one signal on or off. A switched-off signal records nothing.
+         */
+        put: operations["put_signal_api_v1_intelligence_trust_privacy_signals__key__put"];
+        post?: never;
+        /**
+         * Delete Signal
+         * @description Delete what was recorded under one signal.
+         */
+        delete: operations["delete_signal_api_v1_intelligence_trust_privacy_signals__key__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -5605,6 +5649,11 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["DeleteOut"];
+        };
+        /** DeletedOut */
+        DeletedOut: {
+            /** Deleted */
+            deleted: number;
         };
         /** DetectOut */
         DetectOut: {
@@ -11627,6 +11676,49 @@ export interface components {
             correct: number;
             /** Percentage */
             percentage: number | null;
+        };
+        /** TrustDeleteResponse */
+        TrustDeleteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["DeletedOut"];
+        };
+        /** TrustPrivacyOut */
+        TrustPrivacyOut: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Total Recorded */
+            total_recorded: number;
+            /** Signals */
+            signals: components["schemas"]["TrustSignalOut"][];
+        };
+        /** TrustPrivacyResponse */
+        TrustPrivacyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustPrivacyOut"];
+        };
+        /** TrustSignalOut */
+        TrustSignalOut: {
+            /** Key */
+            key: string;
+            /** Description */
+            description: string;
+            /** On */
+            on: boolean;
+            /** Recorded */
+            recorded: number;
+        };
+        /** TrustSignalSwitchIn */
+        TrustSignalSwitchIn: {
+            /** On */
+            on: boolean;
         };
         /** UpcomingDayOut */
         UpcomingDayOut: {
@@ -23262,6 +23354,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_privacy_api_v1_intelligence_trust_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustPrivacyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_signal_api_v1_intelligence_trust_privacy_signals__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustSignalSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustPrivacyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_signal_api_v1_intelligence_trust_privacy_signals__key__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustDeleteResponse"];
                 };
             };
             /** @description Validation Error */

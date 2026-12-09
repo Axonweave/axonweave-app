@@ -84,5 +84,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "trust.privacy_dashboard": {
+    "enabled": false,
+    "description": "A settings page listing every recorded signal with a switch, a count and a delete button.",
+    "risk": "Low: it only gives the learner control.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
