@@ -13,5 +13,6 @@ MANIFEST = Manifest(
         "tutor_policy.restraint_gate",
         "tutor_policy.reading_level",
         "tutor_policy.language_mix",
+        "tutor_policy.aware_retrieval",
     ),
 )

@@ -346,5 +346,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.aware_retrieval": {
+    "enabled": false,
+    "description": "Scoped tutor answers list first the passages covering concepts the learner is weak on.",
+    "risk": "Reorders retrieved passages only; nothing is added or removed; reads the learner's own mastery.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
