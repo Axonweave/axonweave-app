@@ -60,3 +60,15 @@ class LearnerModelCalibrationOut(BaseModel):
 class LearnerModelCalibrationResponse(BaseModel):
     success: bool = True
     data: LearnerModelCalibrationOut
+
+
+class LearnerModelStrengthOut(BaseModel):
+    concept_id: str
+    name: str
+    answers: int  # unsure or guess answers
+    correct: int
+
+
+class LearnerModelStrengthsResponse(BaseModel):
+    success: bool = True
+    data: list[LearnerModelStrengthOut]

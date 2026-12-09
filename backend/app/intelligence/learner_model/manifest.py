@@ -5,5 +5,9 @@ from app.intelligence.shared.manifest import Manifest
 MANIFEST = Manifest(
     name="learner_model",
     version="1.0.0",
-    flags=("learner_model.onboarding", "learner_model.calibration"),
+    flags=(
+        "learner_model.onboarding",
+        "learner_model.calibration",
+        "learner_model.hidden_strength",
+    ),
 )

@@ -162,5 +162,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.hidden_strength": {
+    "enabled": false,
+    "description": "Shows concepts the learner feels unsure about but usually gets right.",
+    "risk": "Low: read-only, from the learner's own confidence taps.",
+    "requires": [
+      "learner_model.calibration"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

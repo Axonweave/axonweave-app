@@ -13,8 +13,10 @@ from app.intelligence.learner_model.api.schemas import (
     LearnerModelOnboardingIn,
     LearnerModelOnboardingOut,
     LearnerModelOnboardingResponse,
+    LearnerModelStrengthOut,
+    LearnerModelStrengthsResponse,
 )
-from app.intelligence.learner_model.service import calibration, onboarding
+from app.intelligence.learner_model.service import calibration, hidden_strength, onboarding
 
 router = APIRouter(prefix="/learner_model", tags=["learner_model"])
 _onboarding = [Depends(require_flag("learner_model.onboarding"))]
@@ -70,3 +72,16 @@ async def get_calibration(
     return LearnerModelCalibrationResponse(
         data=LearnerModelCalibrationOut(**await calibration.view(db, current_user.id))
     )
+
+
+@router.get(
+    "/hidden-strengths",
+    response_model=LearnerModelStrengthsResponse,
+    dependencies=[Depends(require_flag("learner_model.hidden_strength"))],
+)
+async def get_hidden_strengths(
+    current_user: ActiveUser, db: DbSession
+) -> LearnerModelStrengthsResponse:
+    """Concepts the learner feels unsure about but usually answers correctly."""
+    rows = await hidden_strength.view(db, current_user.id)
+    return LearnerModelStrengthsResponse(data=[LearnerModelStrengthOut(**r) for r in rows])

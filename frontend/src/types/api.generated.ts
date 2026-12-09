@@ -4746,6 +4746,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/hidden-strengths": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Hidden Strengths
+         * @description Concepts the learner feels unsure about but usually answers correctly.
+         */
+        get: operations["get_hidden_strengths_api_v1_intelligence_learner_model_hidden_strengths_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7544,6 +7564,27 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["LearnerModelOnboardingOut"];
+        };
+        /** LearnerModelStrengthOut */
+        LearnerModelStrengthOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Answers */
+            answers: number;
+            /** Correct */
+            correct: number;
+        };
+        /** LearnerModelStrengthsResponse */
+        LearnerModelStrengthsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelStrengthOut"][];
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {
@@ -24233,6 +24274,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelCalibrationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_hidden_strengths_api_v1_intelligence_learner_model_hidden_strengths_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelStrengthsResponse"];
                 };
             };
             /** @description Validation Error */

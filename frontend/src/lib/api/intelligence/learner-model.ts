@@ -29,3 +29,10 @@ export type Calibration = components["schemas"]["LearnerModelCalibrationOut"];
 export const calibrationApi = {
   view: () => api.get<Calibration>("/intelligence/learner_model/calibration").then((r) => r.data),
 };
+
+export type HiddenStrength = components["schemas"]["LearnerModelStrengthOut"];
+
+export const hiddenStrengthApi = {
+  list: () =>
+    api.get<HiddenStrength[]>("/intelligence/learner_model/hidden-strengths").then((r) => r.data),
+};
