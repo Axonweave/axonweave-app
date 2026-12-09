@@ -8,8 +8,10 @@ from pydantic import BaseModel
 
 from app.core.dependencies import ActiveUser
 from app.intelligence.flags import enabled_keys
+from app.intelligence.learner_lab.api.routes import router as learner_lab_router
 
 router = APIRouter(prefix="/intelligence")
+router.include_router(learner_lab_router)
 
 
 class FlagsOut(BaseModel):

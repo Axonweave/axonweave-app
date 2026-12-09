@@ -4265,7 +4265,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/settings": {
+    "/api/v1/intelligence/learner_lab/settings": {
         parameters: {
             query?: never;
             header?: never;
@@ -4276,12 +4276,12 @@ export interface paths {
          * Get Settings View
          * @description Whether study tracking exists on this server and whether this learner has allowed it.
          */
-        get: operations["get_settings_view_api_v1_learner_settings_get"];
+        get: operations["get_settings_view_api_v1_intelligence_learner_lab_settings_get"];
         /**
          * Put Settings
          * @description The consent card and the "Learn from how I study" switch.
          */
-        put: operations["put_settings_api_v1_learner_settings_put"];
+        put: operations["put_settings_api_v1_intelligence_learner_lab_settings_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4289,7 +4289,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/events/batch": {
+    "/api/v1/intelligence/learner_lab/events/batch": {
         parameters: {
             query?: never;
             header?: never;
@@ -4302,14 +4302,14 @@ export interface paths {
          * Record Events
          * @description Session marks from the browser. Stores nothing unless the learner has allowed tracking.
          */
-        post: operations["record_events_api_v1_learner_events_batch_post"];
+        post: operations["record_events_api_v1_intelligence_learner_lab_events_batch_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/profile": {
+    "/api/v1/intelligence/learner_lab/profile": {
         parameters: {
             query?: never;
             header?: never;
@@ -4320,7 +4320,7 @@ export interface paths {
          * Get Profile
          * @description A plain-English summary of how this learner studies, from their own recorded events.
          */
-        get: operations["get_profile_api_v1_learner_profile_get"];
+        get: operations["get_profile_api_v1_intelligence_learner_lab_profile_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4329,7 +4329,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/events": {
+    "/api/v1/intelligence/learner_lab/events": {
         parameters: {
             query?: never;
             header?: never;
@@ -4343,13 +4343,13 @@ export interface paths {
          * Delete Events
          * @description Hard-delete every study event of this learner.
          */
-        delete: operations["delete_events_api_v1_learner_events_delete"];
+        delete: operations["delete_events_api_v1_intelligence_learner_lab_events_delete"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/mastery-shadow": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/mastery-shadow": {
         parameters: {
             query?: never;
             header?: never;
@@ -4360,7 +4360,7 @@ export interface paths {
          * Get Mastery Shadow
          * @description Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it.
          */
-        get: operations["get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get"];
+        get: operations["get_mastery_shadow_api_v1_intelligence_learner_lab_subjects__subject_id__mastery_shadow_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4369,7 +4369,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
         parameters: {
             query?: never;
             header?: never;
@@ -4380,7 +4380,7 @@ export interface paths {
          * Get Diagnosis
          * @description Earlier concepts most likely behind a struggle with this one. Possibilities, not findings.
          */
-        get: operations["get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get"];
+        get: operations["get_diagnosis_api_v1_intelligence_learner_lab_subjects__subject_id__concepts__concept_id__diagnosis_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4389,7 +4389,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/revision-plan": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/revision-plan": {
         parameters: {
             query?: never;
             header?: never;
@@ -4400,7 +4400,7 @@ export interface paths {
          * Get Revision Plan
          * @description What to revise in the minutes you have. Read-only: nothing is scheduled.
          */
-        get: operations["get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get"];
+        get: operations["get_revision_plan_api_v1_intelligence_learner_lab_subjects__subject_id__revision_plan_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4409,7 +4409,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/hint-policy": {
+    "/api/v1/intelligence/learner_lab/hint-policy": {
         parameters: {
             query?: never;
             header?: never;
@@ -4422,14 +4422,14 @@ export interface paths {
          * Post Hint Policy
          * @description How much help to give now. A pure decision: nothing is stored and no access is granted.
          */
-        post: operations["post_hint_policy_api_v1_learner_hint_policy_post"];
+        post: operations["post_hint_policy_api_v1_intelligence_learner_lab_hint_policy_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/ability": {
+    "/api/v1/intelligence/learner_lab/ability": {
         parameters: {
             query?: never;
             header?: never;
@@ -4440,7 +4440,7 @@ export interface paths {
          * Get Ability
          * @description A rough rating per quiz topic from the caller's own graded answers. Never a grade.
          */
-        get: operations["get_ability_api_v1_learner_ability_get"];
+        get: operations["get_ability_api_v1_intelligence_learner_lab_ability_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4449,7 +4449,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/nudge-preview": {
+    "/api/v1/intelligence/learner_lab/nudge-preview": {
         parameters: {
             query?: never;
             header?: never;
@@ -4460,7 +4460,27 @@ export interface paths {
          * Get Nudge Preview
          * @description What the reminder scheduler would decide now. A preview: nothing is ever sent.
          */
-        get: operations["get_nudge_preview_api_v1_learner_nudge_preview_get"];
+        get: operations["get_nudge_preview_api_v1_intelligence_learner_lab_nudge_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Flags
+         * @description The feature flags that are on for the current learner.
+         */
+        get: operations["get_flags_api_v1_intelligence_flags_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6208,6 +6228,20 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["FeedbackOut"];
+        };
+        /** FlagsOut */
+        FlagsOut: {
+            /** Enabled */
+            enabled: string[];
+        };
+        /** FlagsResponse */
+        FlagsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FlagsOut"];
         };
         /** FlashcardListResponse */
         FlashcardListResponse: {
@@ -22691,7 +22725,7 @@ export interface operations {
             };
         };
     };
-    get_settings_view_api_v1_learner_settings_get: {
+    get_settings_view_api_v1_intelligence_learner_lab_settings_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22722,7 +22756,7 @@ export interface operations {
             };
         };
     };
-    put_settings_api_v1_learner_settings_put: {
+    put_settings_api_v1_intelligence_learner_lab_settings_put: {
         parameters: {
             query?: never;
             header?: never;
@@ -22757,7 +22791,7 @@ export interface operations {
             };
         };
     };
-    record_events_api_v1_learner_events_batch_post: {
+    record_events_api_v1_intelligence_learner_lab_events_batch_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -22792,7 +22826,7 @@ export interface operations {
             };
         };
     };
-    get_profile_api_v1_learner_profile_get: {
+    get_profile_api_v1_intelligence_learner_lab_profile_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22823,7 +22857,7 @@ export interface operations {
             };
         };
     };
-    delete_events_api_v1_learner_events_delete: {
+    delete_events_api_v1_intelligence_learner_lab_events_delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -22854,7 +22888,7 @@ export interface operations {
             };
         };
     };
-    get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get: {
+    get_mastery_shadow_api_v1_intelligence_learner_lab_subjects__subject_id__mastery_shadow_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22887,7 +22921,7 @@ export interface operations {
             };
         };
     };
-    get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get: {
+    get_diagnosis_api_v1_intelligence_learner_lab_subjects__subject_id__concepts__concept_id__diagnosis_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22921,7 +22955,7 @@ export interface operations {
             };
         };
     };
-    get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get: {
+    get_revision_plan_api_v1_intelligence_learner_lab_subjects__subject_id__revision_plan_get: {
         parameters: {
             query?: {
                 minutes?: number;
@@ -22956,7 +22990,7 @@ export interface operations {
             };
         };
     };
-    post_hint_policy_api_v1_learner_hint_policy_post: {
+    post_hint_policy_api_v1_intelligence_learner_lab_hint_policy_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -22991,7 +23025,7 @@ export interface operations {
             };
         };
     };
-    get_ability_api_v1_learner_ability_get: {
+    get_ability_api_v1_intelligence_learner_lab_ability_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -23022,7 +23056,7 @@ export interface operations {
             };
         };
     };
-    get_nudge_preview_api_v1_learner_nudge_preview_get: {
+    get_nudge_preview_api_v1_intelligence_learner_lab_nudge_preview_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -23040,6 +23074,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerLabNudgeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_flags_api_v1_intelligence_flags_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagsResponse"];
                 };
             };
             /** @description Validation Error */

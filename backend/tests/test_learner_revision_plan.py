@@ -12,7 +12,7 @@ NOW = datetime.now(UTC)
 
 
 def url(subject_id: uuid.UUID, minutes: int | str | None = None) -> str:
-    base = f"/api/v1/learner/subjects/{subject_id}/revision-plan"
+    base = f"/api/v1/intelligence/learner_lab/subjects/{subject_id}/revision-plan"
     return base if minutes is None else f"{base}?minutes={minutes}"
 
 

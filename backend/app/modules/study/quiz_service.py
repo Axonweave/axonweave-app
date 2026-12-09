@@ -19,7 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.orchestration.runtime import AiRuntime
-from app.learner_lab_adapters.recorder import record_quiz_attempt
+from app.intelligence.learner_lab.service.recorder import record_quiz_attempt
 from app.models.quiz import Quiz, QuizAttempt, QuizAttemptAnswer, QuizQuestion
 from app.models.study_material import StudyMaterial
 from app.models.user import User

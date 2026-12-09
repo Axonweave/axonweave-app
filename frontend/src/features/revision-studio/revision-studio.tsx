@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { OverviewMap } from "./overview-map";
 import { Recap } from "./recap";
 import { SessionRunner } from "./session-runner";
-import { RevisionPlanCard } from "@/features/learner-lab/revision-plan-card";
+import { RevisionPlanCard } from "@/features/intelligence/learner-lab/revision-plan-card";
 import { TopicBoard, type StudioMode } from "./topic-board";
 import { useRefetchOnFocus } from "./use-refetch-on-focus";
 

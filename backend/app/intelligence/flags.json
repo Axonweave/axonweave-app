@@ -1,1 +1,70 @@
-{}
+{
+  "learner_lab.event_log": {
+    "enabled": false,
+    "description": "Records study events (never free text) behind a consent switch and builds the learner profile.",
+    "risk": "Stores behaviour data; consent is separate and off by default.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.shadow_mastery": {
+    "enabled": false,
+    "description": "Prerequisite-aware mastery computed beside the app's own estimate; read-only.",
+    "risk": "Low: nothing learner-facing uses it.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.diagnosis": {
+    "enabled": false,
+    "description": "Ranks earlier concepts that may explain why the learner is stuck.",
+    "risk": "Low: shown as possibilities, not findings.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.elo_ratings": {
+    "enabled": false,
+    "description": "Per-topic rating from the learner's own quiz answers.",
+    "risk": "Low: relative numbers, backend only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.hint_policy": {
+    "enabled": false,
+    "description": "Decides how much help the tutor should give now.",
+    "risk": "Medium: wording shapes the tutor; rests on invented learner assumptions.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.revision_plan": {
+    "enabled": false,
+    "description": "Picks what to revise in the minutes the learner has.",
+    "risk": "Low: read-only suggestion.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.nudge_preview": {
+    "enabled": false,
+    "description": "Previews what the reminder scheduler would decide; sends nothing.",
+    "risk": "Low: preview only.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.edge_confidence": {
+    "enabled": false,
+    "description": "Adjusts graph-link confidence from learner outcomes. Parked: not built into the app.",
+    "risk": "High: needs a pooling decision.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  }
+}

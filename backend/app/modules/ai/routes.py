@@ -13,7 +13,7 @@ from app.ai.orchestration.runtime import AiRuntime, Runtime, SessionFactory
 from app.ai.orchestration.service import AiService, GenerationResult, Prepared
 from app.ai.orchestration.streaming import SSE_HEADERS, StreamRunner, doubt_events
 from app.core.dependencies import ActiveUser, DbSession
-from app.learner_lab_adapters.recorder import record_study_event
+from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.models.user import User
 from app.modules.ai.schemas import (
     AiStatusOut,

@@ -16,8 +16,8 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import RateLimiter
+from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.knowledge.learner_evidence import LearnerEvidenceService
-from app.learner_lab_adapters.recorder import record_study_event
 from app.models.revision_studio import LAYOUT_TYPES, RevisionNote, RevisionTopic
 from app.repositories.learner_state_repository import LearnerStateRepository
 from app.repositories.revision_studio_repository import RevisionStudioRepository

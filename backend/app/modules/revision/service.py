@@ -26,7 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import Settings
 from app.core.localtime import day_bounds, day_start_utc, local_date, user_zone
 from app.core.rate_limit import get_rate_limiter
-from app.learner_lab_adapters.recorder import record_study_event
+from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.models.flashcard import Flashcard
 from app.models.revision import FlashcardReview, FlashcardScheduling, RevisionSession
 from app.models.study_material import StudyMaterial

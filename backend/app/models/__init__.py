@@ -1,4 +1,5 @@
 # Import all models so Alembic autogenerate sees the full metadata.
+from app.intelligence.learner_lab.data.models import LearnerEvent
 from app.models.activity_log import ActivityLog
 from app.models.ai_usage_record import AiUsageRecord
 from app.models.chapter import Chapter
@@ -26,7 +27,6 @@ from app.models.learner import (
     LearnerMisconception,
     LearnerMisconceptionEvidence,
 )
-from app.models.learner_event import LearnerEvent
 from app.models.llm_provider import LLMModel, LLMModelPrice, LLMProvider
 from app.models.message import Message, MessageFeedback
 from app.models.message_citation import MessageCitation
