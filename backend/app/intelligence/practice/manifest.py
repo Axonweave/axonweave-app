@@ -12,5 +12,6 @@ MANIFEST = Manifest(
         "practice.sleep_spacing",
         "practice.thinking_ratio",
         "practice.streak_recovery",
+        "practice.effort_rewards",
     ),
 )

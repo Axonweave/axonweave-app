@@ -266,5 +266,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.effort_rewards": {
+    "enabled": false,
+    "description": "Points for recall attempts and spaced reviews only; none for rereading or time spent.",
+    "risk": "Low: display only, with a daily cap.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

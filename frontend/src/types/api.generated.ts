@@ -5010,6 +5010,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/effort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Effort
+         * @description Points for recall attempts and spaced reviews today and this week. Time spent earns none.
+         */
+        get: operations["get_effort_api_v1_intelligence_practice_effort_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -9066,6 +9086,28 @@ export interface components {
             depth: number;
             /** Mode */
             mode: string;
+        };
+        /** PracticeEffortOut */
+        PracticeEffortOut: {
+            /** Today */
+            today: number;
+            /** Cap */
+            cap: number;
+            /** Capped */
+            capped: boolean;
+            /** Week */
+            week: number;
+            /** Spaced Today */
+            spaced_today: number;
+        };
+        /** PracticeEffortResponse */
+        PracticeEffortResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeEffortOut"];
         };
         /** PracticeFadeIn */
         PracticeFadeIn: {
@@ -25215,6 +25257,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeStreakResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_effort_api_v1_intelligence_practice_effort_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeEffortResponse"];
                 };
             };
             /** @description Validation Error */

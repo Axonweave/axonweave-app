@@ -77,3 +77,16 @@ class PracticeStreakOut(BaseModel):
 class PracticeStreakResponse(BaseModel):
     success: bool = True
     data: PracticeStreakOut
+
+
+class PracticeEffortOut(BaseModel):
+    today: float
+    cap: float
+    capped: bool
+    week: float
+    spaced_today: int
+
+
+class PracticeEffortResponse(BaseModel):
+    success: bool = True
+    data: PracticeEffortOut

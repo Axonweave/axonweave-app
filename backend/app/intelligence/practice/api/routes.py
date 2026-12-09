@@ -9,6 +9,8 @@ from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.practice.api.schemas import (
     PracticeConceptMixOut,
+    PracticeEffortOut,
+    PracticeEffortResponse,
     PracticeFadeIn,
     PracticeFadeOut,
     PracticeFadeResponse,
@@ -21,6 +23,7 @@ from app.intelligence.practice.api.schemas import (
     PracticeTimingResponse,
 )
 from app.intelligence.practice.service import (
+    effort_rewards,
     fading,
     interleaving,
     personal_review_timing,
@@ -91,4 +94,16 @@ async def get_streak(current_user: ActiveUser, db: DbSession) -> PracticeStreakR
     """Today's gentle goal: it shrinks after missed days and never shames."""
     return PracticeStreakResponse(
         data=PracticeStreakOut(**await streak_recovery.view(db, current_user))
+    )
+
+
+@router.get(
+    "/effort",
+    response_model=PracticeEffortResponse,
+    dependencies=[Depends(require_flag("practice.effort_rewards"))],
+)
+async def get_effort(current_user: ActiveUser, db: DbSession) -> PracticeEffortResponse:
+    """Points for recall attempts and spaced reviews today and this week. Time spent earns none."""
+    return PracticeEffortResponse(
+        data=PracticeEffortOut(**await effort_rewards.view(db, current_user.id))
     )
