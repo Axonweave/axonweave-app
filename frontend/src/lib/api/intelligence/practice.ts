@@ -38,3 +38,9 @@ export const thinkingRatioApi = {
       )
       .then((r) => r.data),
 };
+
+export type GentleStreak = components["schemas"]["PracticeStreakOut"];
+
+export const streakApi = {
+  get: () => api.get<GentleStreak>("/intelligence/practice/streak").then((r) => r.data),
+};

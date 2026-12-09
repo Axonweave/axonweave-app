@@ -258,5 +258,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.streak_recovery": {
+    "enabled": false,
+    "description": "A calmer streak: missed days shrink the daily goal instead of shaming the learner.",
+    "risk": "Low: wording and a goal number only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -10,5 +10,7 @@ MANIFEST = Manifest(
         "practice.fading",
         "practice.interleaving",
         "practice.sleep_spacing",
+        "practice.thinking_ratio",
+        "practice.streak_recovery",
     ),
 )

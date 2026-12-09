@@ -15,6 +15,8 @@ from app.intelligence.practice.api.schemas import (
     PracticeMixResponse,
     PracticeRatioOut,
     PracticeRatioResponse,
+    PracticeStreakOut,
+    PracticeStreakResponse,
     PracticeTimingOut,
     PracticeTimingResponse,
 )
@@ -22,6 +24,7 @@ from app.intelligence.practice.service import (
     fading,
     interleaving,
     personal_review_timing,
+    streak_recovery,
     thinking_ratio,
 )
 
@@ -77,3 +80,15 @@ async def get_thinking_ratio(
     """Who wrote how much in a tutor conversation (counts only). Not the learner's: 404."""
     data = await thinking_ratio.view(db, current_user.id, conversation_id)
     return PracticeRatioResponse(data=PracticeRatioOut(**data))
+
+
+@router.get(
+    "/streak",
+    response_model=PracticeStreakResponse,
+    dependencies=[Depends(require_flag("practice.streak_recovery"))],
+)
+async def get_streak(current_user: ActiveUser, db: DbSession) -> PracticeStreakResponse:
+    """Today's gentle goal: it shrinks after missed days and never shames."""
+    return PracticeStreakResponse(
+        data=PracticeStreakOut(**await streak_recovery.view(db, current_user))
+    )

@@ -4990,6 +4990,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/streak": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Streak
+         * @description Today's gentle goal: it shrinks after missed days and never shames.
+         */
+        get: operations["get_streak_api_v1_intelligence_practice_streak_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -9114,6 +9134,28 @@ export interface components {
             text: string;
             /** Hidden */
             hidden: boolean;
+        };
+        /** PracticeStreakOut */
+        PracticeStreakOut: {
+            /** Goal */
+            goal: number;
+            /** State */
+            state: string;
+            /** Message */
+            message: string;
+            /** Days Since Active */
+            days_since_active: number | null;
+            /** Rhythm Days */
+            rhythm_days: number;
+        };
+        /** PracticeStreakResponse */
+        PracticeStreakResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeStreakOut"];
         };
         /** PracticeTimingOut */
         PracticeTimingOut: {
@@ -25142,6 +25184,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeRatioResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_streak_api_v1_intelligence_practice_streak_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeStreakResponse"];
                 };
             };
             /** @description Validation Error */

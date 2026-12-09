@@ -64,3 +64,16 @@ class PracticeRatioOut(BaseModel):
 class PracticeRatioResponse(BaseModel):
     success: bool = True
     data: PracticeRatioOut
+
+
+class PracticeStreakOut(BaseModel):
+    goal: int  # today's goal, in reviews
+    state: str  # "new", "on_track", "short_break" or "long_break"
+    message: str
+    days_since_active: int | None
+    rhythm_days: int
+
+
+class PracticeStreakResponse(BaseModel):
+    success: bool = True
+    data: PracticeStreakOut
