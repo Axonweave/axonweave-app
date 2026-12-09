@@ -42,3 +42,10 @@ export const repairApi = {
   styles: () =>
     api.get<RepairStyles>("/intelligence/usage_signals/repair-styles").then((r) => r.data),
 };
+
+export type MyDoubt = S["UsageSignalsDoubtOut"];
+
+export const doubtedApi = {
+  mine: () =>
+    api.get<MyDoubt[]>("/intelligence/usage_signals/doubted-passages").then((r) => r.data),
+};

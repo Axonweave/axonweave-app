@@ -4590,6 +4590,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/doubted-passages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Doubts
+         * @description "My doubts": the learner's newest doubted passages.
+         */
+        get: operations["get_my_doubts_api_v1_intelligence_usage_signals_doubted_passages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/doubted-passages/messages/{message_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Message Doubts
+         * @description Doubted ranges of one answer, for the underline. Only the owner's; empty otherwise.
+         */
+        get: operations["get_message_doubts_api_v1_intelligence_usage_signals_doubted_passages_messages__message_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/trust/privacy": {
         parameters: {
             query?: never;
@@ -12171,6 +12211,35 @@ export interface components {
             success: boolean;
             data: components["schemas"]["RecordedOut"];
         };
+        /** UsageSignalsDoubtOut */
+        UsageSignalsDoubtOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /** Snippet */
+            snippet: string;
+        };
+        /** UsageSignalsDoubtsResponse */
+        UsageSignalsDoubtsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["UsageSignalsDoubtOut"][];
+        };
         /** UsageSignalsEnactmentOut */
         UsageSignalsEnactmentOut: {
             /** Offer */
@@ -12233,6 +12302,23 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["UsageSignalsListOut"];
+        };
+        /** UsageSignalsRangeOut */
+        UsageSignalsRangeOut: {
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
+        /** UsageSignalsRangesResponse */
+        UsageSignalsRangesResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["UsageSignalsRangeOut"][];
         };
         /** UsageSignalsRepairOut */
         UsageSignalsRepairOut: {
@@ -23767,6 +23853,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsRepairResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_doubts_api_v1_intelligence_usage_signals_doubted_passages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsDoubtsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_message_doubts_api_v1_intelligence_usage_signals_doubted_passages_messages__message_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                message_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsRangesResponse"];
                 };
             };
             /** @description Validation Error */

@@ -7,7 +7,11 @@ time (see each module's `signals.py`); nothing is recorded under an unregistered
 
 from __future__ import annotations
 
+import uuid
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 @dataclass(frozen=True)
@@ -48,3 +52,17 @@ def known_kinds() -> frozenset[str]:
 
 def kinds_for_signal(signal_key: str) -> list[str]:
     return sorted(k for k, key in _KIND_SIGNAL.items() if key == signal_key)
+
+
+# Modules that keep rows outside the event table register a cleaner so "delete this signal's data"
+# in the privacy dashboard removes those rows too. A cleaner returns how many rows it deleted.
+Cleaner = Callable[[AsyncSession, uuid.UUID], Awaitable[int]]
+_CLEANERS: dict[str, Cleaner] = {}
+
+
+def register_cleaner(signal_key: str, cleaner: Cleaner) -> None:
+    _CLEANERS[signal_key] = cleaner
+
+
+def cleaner_for(signal_key: str) -> Cleaner | None:
+    return _CLEANERS.get(signal_key)

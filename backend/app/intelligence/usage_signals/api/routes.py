@@ -1,6 +1,8 @@
 """usage_signals endpoints, under /api/v1/intelligence/usage_signals. Behind the
 `usage_signals.events` flag (404 while off)."""
 
+import uuid
+
 from fastapi import APIRouter, Depends
 
 from app.core.dependencies import ActiveUser, DbSession
@@ -13,17 +15,21 @@ from app.intelligence.usage_signals.api.schemas import (
     UsageSignalsAttentionResponse,
     UsageSignalsBatchIn,
     UsageSignalsBatchResponse,
+    UsageSignalsDoubtOut,
+    UsageSignalsDoubtsResponse,
     UsageSignalsEnactmentOut,
     UsageSignalsEnactmentResponse,
     UsageSignalsListOut,
     UsageSignalsListResponse,
+    UsageSignalsRangeOut,
+    UsageSignalsRangesResponse,
     UsageSignalsRepairOut,
     UsageSignalsRepairResponse,
     UsageSignalsShakyOut,
     UsageSignalsShakyResponse,
     UsageSignalsSignalOut,
 )
-from app.intelligence.usage_signals.service import attention, enactment, repair
+from app.intelligence.usage_signals.service import attention, doubted, enactment, repair
 from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
 from app.intelligence.usage_signals.service.response_time import shaky_concepts
 
@@ -111,3 +117,26 @@ async def get_repair_styles(current_user: ActiveUser, db: DbSession) -> UsageSig
     return UsageSignalsRepairResponse(
         data=UsageSignalsRepairOut(**await repair.styles(db, current_user.id))
     )
+
+
+_doubted = [Depends(require_flag("usage_signals.doubted_passages"))]
+
+
+@router.get("/doubted-passages", response_model=UsageSignalsDoubtsResponse, dependencies=_doubted)
+async def get_my_doubts(current_user: ActiveUser, db: DbSession) -> UsageSignalsDoubtsResponse:
+    """ "My doubts": the learner's newest doubted passages."""
+    rows = await doubted.my_doubts(db, current_user.id)
+    return UsageSignalsDoubtsResponse(data=[UsageSignalsDoubtOut(**r) for r in rows])
+
+
+@router.get(
+    "/doubted-passages/messages/{message_id}",
+    response_model=UsageSignalsRangesResponse,
+    dependencies=_doubted,
+)
+async def get_message_doubts(
+    message_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> UsageSignalsRangesResponse:
+    """Doubted ranges of one answer, for the underline. Only the owner's; empty otherwise."""
+    rows = await doubted.for_message(db, current_user.id, message_id)
+    return UsageSignalsRangesResponse(data=[UsageSignalsRangeOut(**r) for r in rows])

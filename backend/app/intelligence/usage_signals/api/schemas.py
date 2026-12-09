@@ -127,3 +127,26 @@ class UsageSignalsRepairOut(BaseModel):
 class UsageSignalsRepairResponse(BaseModel):
     success: bool = True
     data: UsageSignalsRepairOut
+
+
+class UsageSignalsRangeOut(BaseModel):
+    start: int
+    end: int
+
+
+class UsageSignalsRangesResponse(BaseModel):
+    success: bool = True
+    data: list[UsageSignalsRangeOut]
+
+
+class UsageSignalsDoubtOut(BaseModel):
+    message_id: uuid.UUID
+    conversation_id: uuid.UUID
+    start: int
+    end: int
+    snippet: str  # read from the answer at request time, not stored
+
+
+class UsageSignalsDoubtsResponse(BaseModel):
+    success: bool = True
+    data: list[UsageSignalsDoubtOut]

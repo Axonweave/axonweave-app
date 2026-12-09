@@ -15,6 +15,7 @@ from app.ai.orchestration.streaming import SSE_HEADERS, StreamRunner, doubt_even
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.service.recorder import record_study_event
+from app.intelligence.usage_signals.service.doubted import record as record_doubted
 from app.intelligence.usage_signals.service.repair import note_follow_up
 from app.models.user import User
 from app.modules.ai.schemas import (
@@ -324,6 +325,9 @@ async def clear_doubt(
         question=data.question,
         quick_action=data.quick_action,
         history=[(t.role, t.content) for t in data.history],
+    )
+    await record_doubted(
+        db, current_user.id, data.message_id, prepared.message.content, data.selected_text
     )
     if data.history and is_enabled("usage_signals.repair_signal", str(current_user.id)):
         await note_follow_up(db, current_user.id)

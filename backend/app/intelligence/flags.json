@@ -142,5 +142,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.doubted_passages": {
+    "enabled": false,
+    "description": "Remembers which passages of a tutor answer the learner doubted and underlines them.",
+    "risk": "Low: stores character positions only.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

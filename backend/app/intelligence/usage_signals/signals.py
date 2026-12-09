@@ -28,6 +28,11 @@ for _signal in (
         "That you asked again after an explanation, and which style it was",
         "usage_signals",
     ),
+    Signal(
+        "usage.doubted_passages",
+        "Which part of an answer you doubted (positions only, never the words)",
+        "usage_signals",
+    ),
     Signal("usage.study_mode", "Which study mode you pick", "usage_signals"),
 ):
     register_signal(_signal)

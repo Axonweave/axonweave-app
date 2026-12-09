@@ -11,5 +11,6 @@ MANIFEST = Manifest(
         "usage_signals.enactment_gap",
         "usage_signals.attention_chunking",
         "usage_signals.repair_signal",
+        "usage_signals.doubted_passages",
     ),
 )

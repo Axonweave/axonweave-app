@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.intelligence.learner_lab.service.errors import LearnerEventTargetNotFoundError
 from app.intelligence.shared.consent import get_consent
-from app.intelligence.shared.signals import all_signals, kinds_for_signal
+from app.intelligence.shared.signals import all_signals, cleaner_for, kinds_for_signal
 from app.intelligence.trust.core.privacy_dashboard import summarise
 from app.intelligence.trust.data.repository import PrivacyRepository
 from app.intelligence.usage_signals import signals as _registry  # noqa: F401  (fills the registry)
@@ -49,5 +49,8 @@ async def delete_signal_data(db: AsyncSession, user_id: uuid.UUID, key: str) -> 
     if not _known(key):
         raise LearnerEventTargetNotFoundError
     deleted = await PrivacyRepository(db).delete_kinds(user_id, kinds_for_signal(key))
+    cleaner = cleaner_for(key)
+    if cleaner is not None:
+        deleted += await cleaner(db, user_id)
     await db.commit()
     return deleted
