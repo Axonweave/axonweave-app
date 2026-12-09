@@ -414,5 +414,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "planning.calendar": {
+    "enabled": false,
+    "description": "Suggests study slots in the learner's free time from an uploaded .ics file; only busy blocks are stored.",
+    "risk": "Stores busy/free times only; titles, places and attendees are never read.",
+    "requires": [
+      "planning.multi_subject"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

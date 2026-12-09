@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
 import { ExamWeekBanner } from "@/features/intelligence/planning/exam-week-banner";
+import { CalendarSlots } from "@/features/intelligence/planning/calendar-slots";
 import { WeekPlan } from "@/features/intelligence/planning/week-plan";
 import { ReadinessCard } from "@/features/intelligence/planning/readiness-card";
 import { EffortPoints } from "@/features/intelligence/practice/effort-points";
@@ -30,6 +31,7 @@ export default function DashboardPage() {
         <ExamWeekBanner />
         <ReadinessCard />
         <WeekPlan />
+        <CalendarSlots />
         <GentleStreak />
         <EffortPoints />
         <InsightCards />

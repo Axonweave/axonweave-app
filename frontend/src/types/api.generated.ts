@@ -4970,6 +4970,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/planning/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Calendar
+         * @description Replace the learner's calendar with the busy times in an uploaded .ics file.
+         */
+        put: operations["put_calendar_api_v1_intelligence_planning_calendar_put"];
+        post?: never;
+        /**
+         * Delete Calendar
+         * @description Forget the stored calendar blocks.
+         */
+        delete: operations["delete_calendar_api_v1_intelligence_planning_calendar_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/calendar/slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Slots
+         * @description Suggested study slots in the next week that avoid the busy times.
+         */
+        get: operations["get_slots_api_v1_intelligence_planning_calendar_slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/practice/review-timing": {
         parameters: {
             query?: never;
@@ -9284,6 +9328,29 @@ export interface components {
             /** Chapter Id */
             chapter_id?: string | null;
         };
+        /** PlanningCalendarIn */
+        PlanningCalendarIn: {
+            /** Ics */
+            ics: string;
+        };
+        /** PlanningCalendarOut */
+        PlanningCalendarOut: {
+            /** Blocks */
+            blocks: number;
+            /** Ignored Recurring */
+            ignored_recurring: number;
+            /** Ignored All Day */
+            ignored_all_day: number;
+        };
+        /** PlanningCalendarResponse */
+        PlanningCalendarResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningCalendarOut"];
+        };
         /** PlanningExamWeekOut */
         PlanningExamWeekOut: {
             /** Active */
@@ -9368,6 +9435,37 @@ export interface components {
             topics: number;
             /** Days Left */
             days_left: number;
+        };
+        /** PlanningSlotOut */
+        PlanningSlotOut: {
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Fit */
+            fit: number;
+        };
+        /** PlanningSlotsOut */
+        PlanningSlotsOut: {
+            /** Has Calendar */
+            has_calendar: boolean;
+            /** Slots */
+            slots: components["schemas"]["PlanningSlotOut"][];
+        };
+        /** PlanningSlotsResponse */
+        PlanningSlotsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningSlotsOut"];
         };
         /** PlanningWeekOut */
         PlanningWeekOut: {
@@ -25701,6 +25799,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanningWeekResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_calendar_api_v1_intelligence_planning_calendar_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanningCalendarIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningCalendarResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_calendar_api_v1_intelligence_planning_calendar_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_slots_api_v1_intelligence_planning_calendar_slots_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningSlotsResponse"];
                 };
             };
             /** @description Validation Error */

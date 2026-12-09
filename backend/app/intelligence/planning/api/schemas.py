@@ -1,9 +1,9 @@
 """Shapes of the planning endpoints (names prefixed `Planning`)."""
 
 import uuid
-from datetime import date
+from datetime import date, datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PlanningForecastOut(BaseModel):
@@ -58,3 +58,36 @@ class PlanningWeekOut(BaseModel):
 class PlanningWeekResponse(BaseModel):
     success: bool = True
     data: PlanningWeekOut
+
+
+class PlanningCalendarIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ics: str = Field(min_length=20, max_length=300_000)
+
+
+class PlanningCalendarOut(BaseModel):
+    blocks: int
+    ignored_recurring: int  # repeating events are not expanded
+    ignored_all_day: int
+
+
+class PlanningCalendarResponse(BaseModel):
+    success: bool = True
+    data: PlanningCalendarOut
+
+
+class PlanningSlotOut(BaseModel):
+    starts_at: datetime
+    ends_at: datetime
+    fit: float  # 0..1: how much of it is in your usual study time
+
+
+class PlanningSlotsOut(BaseModel):
+    has_calendar: bool
+    slots: list[PlanningSlotOut]
+
+
+class PlanningSlotsResponse(BaseModel):
+    success: bool = True
+    data: PlanningSlotsOut

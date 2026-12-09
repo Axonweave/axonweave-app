@@ -8,10 +8,12 @@ from app.intelligence.learner_model.data.models import (
     MisconceptionCluster,
     SubjectExam,
 )
+from app.intelligence.planning.data.models import CalendarBlock
 from app.intelligence.tutor_policy.data.models import DoubtCheck, TutorSettings
 from app.intelligence.usage_signals.data.models import DoubtedPassage
 
 __all__ = [
+    "CalendarBlock",
     "DoubtedPassage",
     "InsightDismissal",
     "LearnerEvent",
