@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
+  doubtCardApi,
   doubtCheckApi,
+  type CardSet,
   type DoubtCheck,
   type DoubtCheckResult,
 } from "@/lib/api/intelligence/tutor-policy";
@@ -14,10 +16,12 @@ import { useFlags } from "../shared/use-flags";
 export function DoubtActions({
   messageId,
   text,
+  explanation,
   disabled,
 }: {
   messageId: string;
   text: string;
+  explanation: string;
   disabled: boolean;
 }) {
   const { isOn } = useFlags();
@@ -25,8 +29,38 @@ export function DoubtActions({
   const [result, setResult] = useState<DoubtCheckResult | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "none">("idle");
+  const cardOn = isOn("tutor_policy.doubt_to_card");
+  const [sets, setSets] = useState<CardSet[]>([]);
+  const [setId, setSetId] = useState("");
+  const [cardMsg, setCardMsg] = useState<string | null>(null);
 
-  if (!isOn("tutor_policy.doubt_followup")) return null;
+  useEffect(() => {
+    if (!cardOn) return;
+    let live = true;
+    doubtCardApi
+      .sets()
+      .then((r) => {
+        if (!live) return;
+        setSets(r);
+        setSetId((cur) => cur || r[0]?.id || "");
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [cardOn]);
+
+  if (!isOn("tutor_policy.doubt_followup") && !cardOn) return null;
+
+  async function makeCard() {
+    setCardMsg(null);
+    try {
+      await doubtCardApi.make({ messageId, setId, passage: text, explanation });
+      setCardMsg("Card added to your set.");
+    } catch {
+      setCardMsg("Could not add the card (it may already exist, or the set is full).");
+    }
+  }
 
   async function start() {
     setState("busy");
@@ -53,7 +87,48 @@ export function DoubtActions({
 
   return (
     <div className="space-y-2">
-      {!check ? (
+      {cardOn ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {sets.length > 0 ? (
+            <>
+              <label htmlFor="doubt-card-set" className="sr-only">
+                Flashcard set
+              </label>
+              <select
+                id="doubt-card-set"
+                className="border-input bg-background max-w-48 rounded-md border px-2 py-1 text-sm"
+                value={setId}
+                onChange={(e) => setSetId(e.target.value)}
+              >
+                {sets.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.title}
+                  </option>
+                ))}
+              </select>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={disabled || !setId}
+                onClick={() => void makeCard()}
+              >
+                Make a card
+              </Button>
+            </>
+          ) : (
+            <p className="text-muted-foreground text-xs">
+              Make a flashcard set first to save cards from doubts.
+            </p>
+          )}
+          {cardMsg ? (
+            <p role="status" className="text-xs">
+              {cardMsg}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      {!isOn("tutor_policy.doubt_followup") ? null : !check ? (
         <Button
           type="button"
           size="sm"

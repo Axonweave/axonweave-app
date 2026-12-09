@@ -71,3 +71,32 @@ class TutorPolicyCheckAnswerOut(BaseModel):
 class TutorPolicyCheckAnswerResponse(BaseModel):
     success: bool = True
     data: TutorPolicyCheckAnswerOut
+
+
+class TutorPolicySetOut(BaseModel):
+    id: uuid.UUID
+    title: str
+
+
+class TutorPolicySetsResponse(BaseModel):
+    success: bool = True
+    data: list[TutorPolicySetOut]
+
+
+class TutorPolicyCardIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message_id: uuid.UUID
+    set_id: uuid.UUID
+    passage: str = Field(min_length=1, max_length=2000)
+    explanation: str = Field(min_length=1, max_length=6000)
+
+
+class TutorPolicyCardOut(BaseModel):
+    card_id: uuid.UUID
+    set_id: uuid.UUID
+
+
+class TutorPolicyCardResponse(BaseModel):
+    success: bool = True
+    data: TutorPolicyCardOut

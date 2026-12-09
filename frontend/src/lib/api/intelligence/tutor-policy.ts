@@ -35,3 +35,18 @@ export const doubtCheckApi = {
       .post<DoubtCheckResult>(`/intelligence/tutor_policy/doubt-check/${id}/answer`, { choice })
       .then((r) => r.data),
 };
+
+export type CardSet = components["schemas"]["TutorPolicySetOut"];
+
+export const doubtCardApi = {
+  sets: () => api.get<CardSet[]>("/intelligence/tutor_policy/card-sets").then((r) => r.data),
+  make: (body: { messageId: string; setId: string; passage: string; explanation: string }) =>
+    api
+      .post<{ card_id: string; set_id: string }>("/intelligence/tutor_policy/doubt-card", {
+        message_id: body.messageId,
+        set_id: body.setId,
+        passage: body.passage,
+        explanation: body.explanation,
+      })
+      .then((r) => r.data),
+};

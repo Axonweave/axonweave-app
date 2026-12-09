@@ -171,7 +171,12 @@ export function DoubtDialog({ doubt, streaming, onAsk, onClose }: Props) {
               </form>
 
               {lastTurn?.role === "assistant" && lastTurn.status !== "streaming" ? (
-                <DoubtActions messageId={doubt.messageId} text={doubt.text} disabled={streaming} />
+                <DoubtActions
+                  messageId={doubt.messageId}
+                  text={doubt.text}
+                  explanation={lastTurn.content}
+                  disabled={streaming}
+                />
               ) : null}
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button type="button" variant="outline" onClick={close}>

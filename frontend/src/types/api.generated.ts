@@ -5119,6 +5119,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/tutor_policy/card-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Card Sets
+         * @description The learner's own flashcard sets, to choose where a card goes.
+         */
+        get: operations["get_card_sets_api_v1_intelligence_tutor_policy_card_sets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/doubt-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Card
+         * @description Add a flashcard made from a cleared doubt to one of the learner's own sets.
+         */
+        post: operations["post_doubt_card_api_v1_intelligence_tutor_policy_doubt_card_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -12658,6 +12698,45 @@ export interface components {
             /** On */
             on: boolean;
         };
+        /** TutorPolicyCardIn */
+        TutorPolicyCardIn: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Set Id
+             * Format: uuid
+             */
+            set_id: string;
+            /** Passage */
+            passage: string;
+            /** Explanation */
+            explanation: string;
+        };
+        /** TutorPolicyCardOut */
+        TutorPolicyCardOut: {
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /**
+             * Set Id
+             * Format: uuid
+             */
+            set_id: string;
+        };
+        /** TutorPolicyCardResponse */
+        TutorPolicyCardResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCardOut"];
+        };
         /** TutorPolicyCheckAnswerIn */
         TutorPolicyCheckAnswerIn: {
             /** Choice */
@@ -12733,6 +12812,26 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["TutorPolicyLanguageOut"];
+        };
+        /** TutorPolicySetOut */
+        TutorPolicySetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** TutorPolicySetsResponse */
+        TutorPolicySetsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["TutorPolicySetOut"][];
         };
         /** TutorPolicyTryFirstIn */
         TutorPolicyTryFirstIn: {
@@ -25686,6 +25785,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TutorPolicyCheckAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_card_sets_api_v1_intelligence_tutor_policy_card_sets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicySetsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_card_api_v1_intelligence_tutor_policy_doubt_card_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCardIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCardResponse"];
                 };
             };
             /** @description Validation Error */

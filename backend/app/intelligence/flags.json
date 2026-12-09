@@ -364,5 +364,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.doubt_to_card": {
+    "enabled": false,
+    "description": "A 'Make a card' button turns a cleared doubt into a flashcard in one of the learner's own sets.",
+    "risk": "Adds one card to a set the learner chooses; uses the existing flashcard service and its limits.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
