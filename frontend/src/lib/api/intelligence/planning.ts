@@ -7,3 +7,9 @@ export const planningApi = {
   forecast: () =>
     api.get<ReadinessForecast[]>("/intelligence/planning/forecast").then((r) => r.data),
 };
+
+export type ExamWeek = components["schemas"]["PlanningExamWeekOut"];
+
+export const examWeekApi = {
+  get: () => api.get<ExamWeek>("/intelligence/planning/exam-week").then((r) => r.data),
+};

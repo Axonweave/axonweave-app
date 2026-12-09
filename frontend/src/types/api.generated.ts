@@ -4930,6 +4930,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/planning/exam-week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exam Week
+         * @description Whether to show exam-week mode for the nearest exam, with a compact revision length.
+         */
+        get: operations["get_exam_week_api_v1_intelligence_planning_exam_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/practice/review-timing": {
         parameters: {
             query?: never;
@@ -9243,6 +9263,32 @@ export interface components {
             folder_id?: string | null;
             /** Chapter Id */
             chapter_id?: string | null;
+        };
+        /** PlanningExamWeekOut */
+        PlanningExamWeekOut: {
+            /** Active */
+            active: boolean;
+            /** Reason */
+            reason: string;
+            /** Days Left */
+            days_left: number | null;
+            /** Suggested Minutes */
+            suggested_minutes: number;
+            /** Message */
+            message: string;
+            /** Subject Id */
+            subject_id: string | null;
+            /** Subject */
+            subject: string | null;
+        };
+        /** PlanningExamWeekResponse */
+        PlanningExamWeekResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningExamWeekOut"];
         };
         /** PlanningForecastOut */
         PlanningForecastOut: {
@@ -25537,6 +25583,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanningForecastResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exam_week_api_v1_intelligence_planning_exam_week_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningExamWeekResponse"];
                 };
             };
             /** @description Validation Error */

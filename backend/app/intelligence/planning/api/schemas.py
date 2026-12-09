@@ -24,3 +24,18 @@ class PlanningForecastOut(BaseModel):
 class PlanningForecastResponse(BaseModel):
     success: bool = True
     data: list[PlanningForecastOut]
+
+
+class PlanningExamWeekOut(BaseModel):
+    active: bool
+    reason: str  # "exam_week", "behaviour_change" or "none"
+    days_left: int | None
+    suggested_minutes: int  # a compact daily revision length, from the learner's own habit
+    message: str
+    subject_id: uuid.UUID | None
+    subject: str | None
+
+
+class PlanningExamWeekResponse(BaseModel):
+    success: bool = True
+    data: PlanningExamWeekOut

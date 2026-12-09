@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useFlags } from "../shared/use-flags";
 import { useEnergy } from "../learner-model/use-energy";
+import { useExamWeek } from "../planning/use-exam-week";
 import { useAttention } from "../usage-signals/use-attention";
 import { learnerLabApi, type LearnerLabPlan } from "@/lib/api/intelligence/learner-lab";
 
@@ -21,10 +22,17 @@ export function RevisionPlanCard({ subjectId }: { subjectId: string }) {
   const { isOn } = useFlags();
   const attention = useAttention();
   const energy = useEnergy();
+  const examWeek = useExamWeek();
   const [chosen, setChosen] = useState<number | null>(null);
   // Until the learner picks, start from the piece length that suits their focus history.
   const minutes =
-    chosen ?? nearest((attention?.chunk_minutes ?? 20) * (energy?.minutes_factor ?? 1)) ?? 20;
+    chosen ??
+    nearest(
+      examWeek?.active
+        ? examWeek.suggested_minutes
+        : (attention?.chunk_minutes ?? 20) * (energy?.minutes_factor ?? 1),
+    ) ??
+    20;
   const [plan, setPlan] = useState<LearnerLabPlan | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);

@@ -393,5 +393,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "planning.exam_week_mode": {
+    "enabled": false,
+    "description": "Shifts to compact, calm revision in the last week before an exam or when study behaviour changes near it.",
+    "risk": "Display and a suggested length only; compares the learner with their own baseline.",
+    "requires": [
+      "learner_model.onboarding",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
