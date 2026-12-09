@@ -8,6 +8,8 @@ from app.core.config import get_settings
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.practice.api.schemas import (
+    PracticeAdaptiveOut,
+    PracticeAdaptiveResponse,
     PracticeConceptMixOut,
     PracticeEffortOut,
     PracticeEffortResponse,
@@ -15,6 +17,7 @@ from app.intelligence.practice.api.schemas import (
     PracticeFadeOut,
     PracticeFadeResponse,
     PracticeMixResponse,
+    PracticePickOut,
     PracticeRatioOut,
     PracticeRatioResponse,
     PracticeStreakOut,
@@ -23,6 +26,7 @@ from app.intelligence.practice.api.schemas import (
     PracticeTimingResponse,
 )
 from app.intelligence.practice.service import (
+    adaptive_quiz,
     effort_rewards,
     fading,
     interleaving,
@@ -106,4 +110,21 @@ async def get_effort(current_user: ActiveUser, db: DbSession) -> PracticeEffortR
     """Points for recall attempts and spaced reviews today and this week. Time spent earns none."""
     return PracticeEffortResponse(
         data=PracticeEffortOut(**await effort_rewards.view(db, current_user.id))
+    )
+
+
+@router.get(
+    "/quizzes/{quiz_id}/adaptive",
+    response_model=PracticeAdaptiveResponse,
+    dependencies=[Depends(require_flag("practice.adaptive_quiz"))],
+)
+async def get_adaptive(
+    quiz_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> PracticeAdaptiveResponse:
+    """The ten questions of one of the learner's quizzes that tell the most about what they know."""
+    data = await adaptive_quiz.suggest(db, current_user.id, quiz_id)
+    return PracticeAdaptiveResponse(
+        data=PracticeAdaptiveOut(
+            total=data["total"], picks=[PracticePickOut(**x) for x in data["picks"]]
+        )
     )

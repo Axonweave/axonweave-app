@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/use-async";
 import { formatDateTime } from "@/lib/activity";
 import { studyApi, type StudyMaterial } from "@/lib/api/study";
+import { AdaptivePicks } from "@/features/intelligence/practice/adaptive-picks";
 import { Chip } from "./ui-bits";
 
 /** Quiz materials show the quiz facts and attempt history. No questions or answers appear here. */
@@ -39,6 +40,7 @@ export function QuizPanel({ material }: { material: StudyMaterial }) {
       <Link className={buttonVariants({ variant: "default" })} href={`/study/${material.id}/quiz`}>
         {open ? "Resume attempt" : list.length > 0 ? "Retake quiz" : "Start quiz"}
       </Link>
+      <AdaptivePicks quizId={quizId} />
       <section aria-labelledby="attempts-h" className="space-y-2">
         <h2 id="attempts-h" className="text-lg font-semibold">
           Attempt history

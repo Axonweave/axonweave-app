@@ -50,3 +50,10 @@ export type EffortPoints = components["schemas"]["PracticeEffortOut"];
 export const effortApi = {
   get: () => api.get<EffortPoints>("/intelligence/practice/effort").then((r) => r.data),
 };
+
+export type AdaptivePicks = components["schemas"]["PracticeAdaptiveOut"];
+
+export const adaptiveApi = {
+  get: (quizId: string) =>
+    api.get<AdaptivePicks>(`/intelligence/practice/quizzes/${quizId}/adaptive`).then((r) => r.data),
+};

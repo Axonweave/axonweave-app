@@ -424,5 +424,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.adaptive_quiz": {
+    "enabled": false,
+    "description": "Suggests the ten questions of a quiz that map the learner's knowledge best, using Elo ratings.",
+    "risk": "Display only; the quiz itself is unchanged.",
+    "requires": [
+      "learner_lab.elo_ratings"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -5134,6 +5134,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/quizzes/{quiz_id}/adaptive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Adaptive
+         * @description The ten questions of one of the learner's quizzes that tell the most about what they know.
+         */
+        get: operations["get_adaptive_api_v1_intelligence_practice_quizzes__quiz_id__adaptive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9485,6 +9505,22 @@ export interface components {
             success: boolean;
             data: components["schemas"]["PlanningWeekOut"];
         };
+        /** PracticeAdaptiveOut */
+        PracticeAdaptiveOut: {
+            /** Total */
+            total: number;
+            /** Picks */
+            picks: components["schemas"]["PracticePickOut"][];
+        };
+        /** PracticeAdaptiveResponse */
+        PracticeAdaptiveResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeAdaptiveOut"];
+        };
         /** PracticeConceptMixOut */
         PracticeConceptMixOut: {
             /** Concept Id */
@@ -9560,6 +9596,22 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["PracticeConceptMixOut"][];
+        };
+        /** PracticePickOut */
+        PracticePickOut: {
+            /**
+             * Question Id
+             * Format: uuid
+             */
+            question_id: string;
+            /** Number */
+            number: number;
+            /** Topic */
+            topic: string;
+            /** Chance */
+            chance: number;
+            /** Reason */
+            reason: string;
         };
         /** PracticeRatioOut */
         PracticeRatioOut: {
@@ -26090,6 +26142,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeEffortResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_adaptive_api_v1_intelligence_practice_quizzes__quiz_id__adaptive_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quiz_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeAdaptiveResponse"];
                 };
             };
             /** @description Validation Error */

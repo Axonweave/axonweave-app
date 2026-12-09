@@ -90,3 +90,21 @@ class PracticeEffortOut(BaseModel):
 class PracticeEffortResponse(BaseModel):
     success: bool = True
     data: PracticeEffortOut
+
+
+class PracticePickOut(BaseModel):
+    question_id: uuid.UUID
+    number: int  # the question's position in the quiz, from 1
+    topic: str
+    chance: float  # predicted chance of answering it correctly
+    reason: str  # "uncertain_topic" or "right_level"
+
+
+class PracticeAdaptiveOut(BaseModel):
+    total: int
+    picks: list[PracticePickOut]
+
+
+class PracticeAdaptiveResponse(BaseModel):
+    success: bool = True
+    data: PracticeAdaptiveOut
