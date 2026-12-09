@@ -7,6 +7,7 @@ from app.intelligence.models import (
     LearnerEvent,
     LearnerGoal,
     MisconceptionCluster,
+    NoteRewrite,
     SubjectExam,
     TutorSettings,
 )
@@ -90,6 +91,7 @@ __all__ = [
     "SubjectExam",
     "CalendarBlock",
     "DoubtCheck",
+    "NoteRewrite",
     "TutorSettings",
     "RevisionStudioVisit",
     "RevisionTopic",

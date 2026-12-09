@@ -14,5 +14,6 @@ MANIFEST = Manifest(
         "practice.streak_recovery",
         "practice.effort_rewards",
         "practice.adaptive_quiz",
+        "practice.rewrite_forgotten",
     ),
 )

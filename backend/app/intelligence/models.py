@@ -9,11 +9,13 @@ from app.intelligence.learner_model.data.models import (
     SubjectExam,
 )
 from app.intelligence.planning.data.models import CalendarBlock
+from app.intelligence.practice.data.models import NoteRewrite
 from app.intelligence.tutor_policy.data.models import DoubtCheck, TutorSettings
 from app.intelligence.usage_signals.data.models import DoubtedPassage
 
 __all__ = [
     "CalendarBlock",
+    "NoteRewrite",
     "DoubtedPassage",
     "InsightDismissal",
     "LearnerEvent",

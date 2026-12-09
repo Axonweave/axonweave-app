@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/revision-studio";
 import { cn } from "@/lib/utils";
 import { CARD_H, CARD_W, computeBoard, edgePoints, readingOrder } from "./board-layout";
+import { NoteRewrite } from "@/features/intelligence/practice/note-rewrite";
 import { FadedText } from "@/features/intelligence/practice/faded-text";
 import { STATE_META, StateTag } from "./state-meta";
 import { useRefetchOnFocus } from "./use-refetch-on-focus";
@@ -481,6 +482,7 @@ function NoteCard({
           <FadedText subjectId={subjectId} noteId={note.id} body={note.body} />
         </p>
       )}
+      {mode === "read" ? <NoteRewrite noteId={note.id} /> : null}
       {mode === "recall" && !hidden ? (
         <div className="flex items-center gap-1.5">
           <Button size="xs" disabled={busy === note.id} onClick={() => onRecall(note, "got_it")}>

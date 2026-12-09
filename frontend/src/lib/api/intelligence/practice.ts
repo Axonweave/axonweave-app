@@ -57,3 +57,14 @@ export const adaptiveApi = {
   get: (quizId: string) =>
     api.get<AdaptivePicks>(`/intelligence/practice/quizzes/${quizId}/adaptive`).then((r) => r.data),
 };
+
+export type NoteRewriteState = components["schemas"]["PracticeRewriteStateOut"];
+
+export const rewriteApi = {
+  get: (noteId: string) =>
+    api.get<NoteRewriteState>(`/intelligence/practice/notes/${noteId}/rewrite`).then((r) => r.data),
+  make: (noteId: string) =>
+    api
+      .post<NoteRewriteState>(`/intelligence/practice/notes/${noteId}/rewrite`)
+      .then((r) => r.data),
+};

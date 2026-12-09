@@ -434,5 +434,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.rewrite_forgotten": {
+    "enabled": false,
+    "description": "After two forgotten recalls a Revision Studio note gets a fresh version in another style; the original is kept.",
+    "risk": "Calls the AI provider once per rewrite; the learner's note is never overwritten.",
+    "requires": [
+      "learner_lab.event_log",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

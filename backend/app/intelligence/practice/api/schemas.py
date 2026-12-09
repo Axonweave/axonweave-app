@@ -1,6 +1,7 @@
 """Shapes of the practice endpoints (names prefixed `Practice`)."""
 
 import uuid
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
@@ -108,3 +109,19 @@ class PracticeAdaptiveOut(BaseModel):
 class PracticeAdaptiveResponse(BaseModel):
     success: bool = True
     data: PracticeAdaptiveOut
+
+
+class PracticeRewriteOut(BaseModel):
+    style: str  # "analogy", "example", "simpler" or "steps"
+    body: str
+    created_at: datetime
+
+
+class PracticeRewriteStateOut(BaseModel):
+    eligible: bool  # forgotten twice since the last rewrite
+    latest: PracticeRewriteOut | None
+
+
+class PracticeRewriteResponse(BaseModel):
+    success: bool = True
+    data: PracticeRewriteStateOut

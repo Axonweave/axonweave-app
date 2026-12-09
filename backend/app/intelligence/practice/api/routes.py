@@ -4,6 +4,7 @@ import uuid
 
 from fastapi import APIRouter, Depends
 
+from app.ai.orchestration.runtime import Runtime
 from app.core.config import get_settings
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
@@ -20,6 +21,9 @@ from app.intelligence.practice.api.schemas import (
     PracticePickOut,
     PracticeRatioOut,
     PracticeRatioResponse,
+    PracticeRewriteOut,
+    PracticeRewriteResponse,
+    PracticeRewriteStateOut,
     PracticeStreakOut,
     PracticeStreakResponse,
     PracticeTimingOut,
@@ -31,6 +35,7 @@ from app.intelligence.practice.service import (
     fading,
     interleaving,
     personal_review_timing,
+    rewrite_forgotten,
     streak_recovery,
     thinking_ratio,
 )
@@ -128,3 +133,36 @@ async def get_adaptive(
             total=data["total"], picks=[PracticePickOut(**x) for x in data["picks"]]
         )
     )
+
+
+def _rewrite_out(data: dict) -> PracticeRewriteResponse:  # type: ignore[type-arg]
+    latest = data["latest"]
+    return PracticeRewriteResponse(
+        data=PracticeRewriteStateOut(
+            eligible=data["eligible"],
+            latest=PracticeRewriteOut(**latest) if latest else None,
+        )
+    )
+
+
+_rewrite_flag = [Depends(require_flag("practice.rewrite_forgotten"))]
+
+
+@router.get(
+    "/notes/{note_id}/rewrite", response_model=PracticeRewriteResponse, dependencies=_rewrite_flag
+)
+async def get_rewrite(
+    note_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> PracticeRewriteResponse:
+    """The latest rewrite of a note and whether another is due (404 if not the learner's note)."""
+    return _rewrite_out(await rewrite_forgotten.view(db, current_user.id, note_id))
+
+
+@router.post(
+    "/notes/{note_id}/rewrite", response_model=PracticeRewriteResponse, dependencies=_rewrite_flag
+)
+async def post_rewrite(
+    note_id: uuid.UUID, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> PracticeRewriteResponse:
+    """Write a fresh version of a note forgotten twice. The original note is never changed."""
+    return _rewrite_out(await rewrite_forgotten.rewrite(db, runtime, current_user.id, note_id))

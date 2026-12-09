@@ -5154,6 +5154,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/notes/{note_id}/rewrite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Rewrite
+         * @description The latest rewrite of a note and whether another is due (404 if not the learner's note).
+         */
+        get: operations["get_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_get"];
+        put?: never;
+        /**
+         * Post Rewrite
+         * @description Write a fresh version of a note forgotten twice. The original note is never changed.
+         */
+        post: operations["post_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9632,6 +9656,33 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeRatioOut"];
+        };
+        /** PracticeRewriteOut */
+        PracticeRewriteOut: {
+            /** Style */
+            style: string;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** PracticeRewriteResponse */
+        PracticeRewriteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeRewriteStateOut"];
+        };
+        /** PracticeRewriteStateOut */
+        PracticeRewriteStateOut: {
+            /** Eligible */
+            eligible: boolean;
+            latest: components["schemas"]["PracticeRewriteOut"] | null;
         };
         /** PracticeSegmentOut */
         PracticeSegmentOut: {
@@ -26175,6 +26226,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeAdaptiveResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRewriteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRewriteResponse"];
                 };
             };
             /** @description Validation Error */
