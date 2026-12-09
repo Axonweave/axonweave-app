@@ -372,5 +372,16 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.teach_back": {
+    "enabled": false,
+    "description": "An 'Explain it back' task: the learner explains a concept and is told which key ideas are missing.",
+    "risk": "Calls the AI provider once per attempt; the explanation is not stored.",
+    "requires": [
+      "tutor_policy.try_first",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

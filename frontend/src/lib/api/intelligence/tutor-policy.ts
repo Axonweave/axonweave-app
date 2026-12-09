@@ -50,3 +50,15 @@ export const doubtCardApi = {
       })
       .then((r) => r.data),
 };
+
+export type TeachBackResult = components["schemas"]["TutorPolicyTeachBackOut"];
+
+export const teachBackApi = {
+  grade: (conceptId: string, explanation: string) =>
+    api
+      .post<TeachBackResult>("/intelligence/tutor_policy/teach-back", {
+        concept_id: conceptId,
+        explanation,
+      })
+      .then((r) => r.data),
+};

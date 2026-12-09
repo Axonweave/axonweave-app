@@ -5159,6 +5159,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/tutor_policy/teach-back": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Teach Back
+         * @description Grade the learner's own explanation of one of their concepts against its source (404 if not
+         *     theirs). Only the score is recorded; the explanation text is dropped.
+         */
+        post: operations["post_teach_back_api_v1_intelligence_tutor_policy_teach_back_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -12813,6 +12834,13 @@ export interface components {
             success: boolean;
             data: components["schemas"]["TutorPolicyLanguageOut"];
         };
+        /** TutorPolicyMissingOut */
+        TutorPolicyMissingOut: {
+            /** Id */
+            id: number;
+            /** Point */
+            point: string;
+        };
         /** TutorPolicySetOut */
         TutorPolicySetOut: {
             /**
@@ -12832,6 +12860,34 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["TutorPolicySetOut"][];
+        };
+        /** TutorPolicyTeachBackIn */
+        TutorPolicyTeachBackIn: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Explanation */
+            explanation: string;
+        };
+        /** TutorPolicyTeachBackOut */
+        TutorPolicyTeachBackOut: {
+            /** Score */
+            score: number;
+            /** Covered */
+            covered: string[];
+            /** Missing */
+            missing: components["schemas"]["TutorPolicyMissingOut"][];
+        };
+        /** TutorPolicyTeachBackResponse */
+        TutorPolicyTeachBackResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyTeachBackOut"];
         };
         /** TutorPolicyTryFirstIn */
         TutorPolicyTryFirstIn: {
@@ -25851,6 +25907,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TutorPolicyCardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_teach_back_api_v1_intelligence_tutor_policy_teach_back_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyTeachBackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTeachBackResponse"];
                 };
             };
             /** @description Validation Error */

@@ -22,6 +22,9 @@ from app.intelligence.tutor_policy.api.schemas import (
     TutorPolicyLanguageResponse,
     TutorPolicySetOut,
     TutorPolicySetsResponse,
+    TutorPolicyTeachBackIn,
+    TutorPolicyTeachBackOut,
+    TutorPolicyTeachBackResponse,
     TutorPolicyTryFirstIn,
     TutorPolicyTryFirstOut,
     TutorPolicyTryFirstResponse,
@@ -30,6 +33,7 @@ from app.intelligence.tutor_policy.service import (
     doubt_followup,
     doubt_to_card,
     language_mix,
+    teach_back,
     try_first,
 )
 
@@ -138,3 +142,16 @@ async def post_doubt_card(
         body.explanation,
     )
     return TutorPolicyCardResponse(data=TutorPolicyCardOut(**data))
+
+
+_teach = [Depends(require_flag("tutor_policy.teach_back"))]
+
+
+@router.post("/teach-back", response_model=TutorPolicyTeachBackResponse, dependencies=_teach)
+async def post_teach_back(
+    body: TutorPolicyTeachBackIn, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> TutorPolicyTeachBackResponse:
+    """Grade the learner's own explanation of one of their concepts against its source (404 if not
+    theirs). Only the score is recorded; the explanation text is dropped."""
+    data = await teach_back.grade(db, runtime, current_user.id, body.concept_id, body.explanation)
+    return TutorPolicyTeachBackResponse(data=TutorPolicyTeachBackOut(**data))

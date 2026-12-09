@@ -100,3 +100,26 @@ class TutorPolicyCardOut(BaseModel):
 class TutorPolicyCardResponse(BaseModel):
     success: bool = True
     data: TutorPolicyCardOut
+
+
+class TutorPolicyTeachBackIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    concept_id: uuid.UUID
+    explanation: str = Field(min_length=1, max_length=2000)
+
+
+class TutorPolicyMissingOut(BaseModel):
+    id: int
+    point: str
+
+
+class TutorPolicyTeachBackOut(BaseModel):
+    score: float  # share of the source's key ideas the explanation covered
+    covered: list[str]
+    missing: list[TutorPolicyMissingOut]
+
+
+class TutorPolicyTeachBackResponse(BaseModel):
+    success: bool = True
+    data: TutorPolicyTeachBackOut

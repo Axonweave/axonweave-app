@@ -16,5 +16,6 @@ MANIFEST = Manifest(
         "tutor_policy.aware_retrieval",
         "tutor_policy.doubt_followup",
         "tutor_policy.doubt_to_card",
+        "tutor_policy.teach_back",
     ),
 )
