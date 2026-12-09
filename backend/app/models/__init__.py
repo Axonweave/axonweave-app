@@ -6,6 +6,7 @@ from app.intelligence.models import (
     LearnerGoal,
     MisconceptionCluster,
     SubjectExam,
+    TutorSettings,
 )
 from app.models.activity_log import ActivityLog
 from app.models.ai_usage_record import AiUsageRecord
@@ -85,6 +86,7 @@ __all__ = [
     "LearnerGoal",
     "MisconceptionCluster",
     "SubjectExam",
+    "TutorSettings",
     "RevisionStudioVisit",
     "RevisionTopic",
     "KnowledgeConceptLink",

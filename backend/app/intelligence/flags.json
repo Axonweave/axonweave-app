@@ -276,5 +276,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.try_first": {
+    "enabled": false,
+    "description": "The tutor asks for an attempt before explaining, using the hint policy; the learner can always ask for the answer.",
+    "risk": "Changes tutor behaviour (adds one instruction line to the prompt); never blocks an answer.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

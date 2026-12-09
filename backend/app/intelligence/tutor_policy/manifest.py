@@ -1,0 +1,5 @@
+"""Manifest of the tutor_policy module."""
+
+from app.intelligence.shared.manifest import Manifest
+
+MANIFEST = Manifest(name="tutor_policy", version="1.0.0", flags=("tutor_policy.try_first",))

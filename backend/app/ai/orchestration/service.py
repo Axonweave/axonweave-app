@@ -76,6 +76,7 @@ from app.ai.types import (
 from app.ai.usage.pricing import estimate_cost, find_price
 from app.core.logging import get_logger
 from app.core.rate_limit import RateLimiter, get_rate_limiter
+from app.intelligence.tutor_policy.service.prompt_lines import extra_prompt
 from app.models.conversation import Conversation
 from app.models.llm_provider import LLMModel
 from app.models.message import Message
@@ -257,6 +258,8 @@ class AiService:
         catalog_model = await self._catalog_model(model)
         mode = _effective_mode(conversation, answer_mode)
         prompt = active_prompt(_prompt_key(mode))
+        # Learner-aware policies may add a line to the prompt. Done before the lock: it can commit.
+        policy_lines = await extra_prompt(self._db, user.id, conversation_id, content)
 
         locked = await self._lock_for_generation(user.id, conversation_id)
         try:
@@ -290,7 +293,7 @@ class AiService:
             assistant_message=assistant_message,
             model=model,
             catalog_model=catalog_model,
-            system_prompt=prompt.content,
+            system_prompt=prompt.content + policy_lines,
             prompt_version=prompt.version,
             answer_mode=mode,
         )

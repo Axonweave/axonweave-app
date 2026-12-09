@@ -1,5 +1,6 @@
 "use client";
 
+import { ShowAnswerLink } from "@/features/intelligence/tutor-policy/show-answer-link";
 import { ThinkingMeter } from "@/features/intelligence/practice/thinking-meter";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -316,6 +317,13 @@ export function ChatPanel({ conversationId }: { conversationId: string | null })
             </ol>
           )}
 
+          {!chat.busy && !showWelcome ? (
+            <ShowAnswerLink
+              refreshKey={chat.items.length}
+              disabled={chat.busy}
+              onAsk={() => void submit("Show me the answer.")}
+            />
+          ) : null}
           {chat.error && !hasIncomplete && !chat.busy && (
             <div
               role="alert"

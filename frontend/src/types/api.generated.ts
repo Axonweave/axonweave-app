@@ -5030,6 +5030,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/tutor_policy/try-first": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Try First
+         * @description The learner's try-first setting and whether to show the "Show me the answer" link.
+         */
+        get: operations["get_try_first_api_v1_intelligence_tutor_policy_try_first_get"];
+        /**
+         * Put Try First
+         * @description Set try-first to on, light or off.
+         */
+        put: operations["put_try_first_api_v1_intelligence_tutor_policy_try_first_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -12568,6 +12592,35 @@ export interface components {
         TrustSignalSwitchIn: {
             /** On */
             on: boolean;
+        };
+        /** TutorPolicyTryFirstIn */
+        TutorPolicyTryFirstIn: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "on" | "light" | "off";
+        };
+        /** TutorPolicyTryFirstOut */
+        TutorPolicyTryFirstOut: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "on" | "light" | "off";
+            /** Last Level */
+            last_level: number | null;
+            /** Show Answer Link */
+            show_answer_link: boolean;
+        };
+        /** TutorPolicyTryFirstResponse */
+        TutorPolicyTryFirstResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyTryFirstOut"];
         };
         /** UpcomingDayOut */
         UpcomingDayOut: {
@@ -25288,6 +25341,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeEffortResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_try_first_api_v1_intelligence_tutor_policy_try_first_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTryFirstResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_try_first_api_v1_intelligence_tutor_policy_try_first_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyTryFirstIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTryFirstResponse"];
                 };
             };
             /** @description Validation Error */

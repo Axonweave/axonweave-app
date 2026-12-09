@@ -8,6 +8,7 @@ from app.intelligence.learner_model.data.models import (
     MisconceptionCluster,
     SubjectExam,
 )
+from app.intelligence.tutor_policy.data.models import TutorSettings
 from app.intelligence.usage_signals.data.models import DoubtedPassage
 
 __all__ = [
@@ -17,4 +18,5 @@ __all__ = [
     "LearnerGoal",
     "MisconceptionCluster",
     "SubjectExam",
+    "TutorSettings",
 ]
