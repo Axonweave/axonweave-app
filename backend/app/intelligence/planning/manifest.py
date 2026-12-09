@@ -8,5 +8,6 @@ MANIFEST = Manifest(
     flags=(
         "planning.readiness_forecast",
         "planning.exam_week_mode",
+        "planning.multi_subject",
     ),
 )

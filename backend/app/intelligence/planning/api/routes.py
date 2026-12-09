@@ -1,6 +1,6 @@
 """planning endpoints, under /api/v1/intelligence/planning, each behind its own flag."""
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
@@ -9,8 +9,10 @@ from app.intelligence.planning.api.schemas import (
     PlanningExamWeekResponse,
     PlanningForecastOut,
     PlanningForecastResponse,
+    PlanningWeekOut,
+    PlanningWeekResponse,
 )
-from app.intelligence.planning.service import exam_week, readiness
+from app.intelligence.planning.service import exam_week, multi_subject, readiness
 
 router = APIRouter(prefix="/planning", tags=["planning"])
 
@@ -35,4 +37,20 @@ async def get_exam_week(current_user: ActiveUser, db: DbSession) -> PlanningExam
     """Whether to show exam-week mode for the nearest exam, with a compact revision length."""
     return PlanningExamWeekResponse(
         data=PlanningExamWeekOut(**await exam_week.view(db, current_user.id))
+    )
+
+
+@router.get(
+    "/week",
+    response_model=PlanningWeekResponse,
+    dependencies=[Depends(require_flag("planning.multi_subject"))],
+)
+async def get_week(
+    current_user: ActiveUser,
+    db: DbSession,
+    minutes: int = Query(default=multi_subject.DEFAULT_WEEK_MINUTES, ge=30, le=2400),
+) -> PlanningWeekResponse:
+    """A weekly plan: minutes per subject with an upcoming exam, for the minutes given."""
+    return PlanningWeekResponse(
+        data=PlanningWeekOut(**await multi_subject.view(db, current_user.id, minutes))
     )

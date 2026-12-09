@@ -39,3 +39,22 @@ class PlanningExamWeekOut(BaseModel):
 class PlanningExamWeekResponse(BaseModel):
     success: bool = True
     data: PlanningExamWeekOut
+
+
+class PlanningSliceOut(BaseModel):
+    subject_id: uuid.UUID
+    subject: str
+    minutes: int
+    topics: int  # topics this time can cover
+    days_left: int
+
+
+class PlanningWeekOut(BaseModel):
+    week_minutes: int
+    planned_minutes: int
+    items: list[PlanningSliceOut]
+
+
+class PlanningWeekResponse(BaseModel):
+    success: bool = True
+    data: PlanningWeekOut

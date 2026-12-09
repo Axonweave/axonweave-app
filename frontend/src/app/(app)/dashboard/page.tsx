@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
 import { ExamWeekBanner } from "@/features/intelligence/planning/exam-week-banner";
+import { WeekPlan } from "@/features/intelligence/planning/week-plan";
 import { ReadinessCard } from "@/features/intelligence/planning/readiness-card";
 import { EffortPoints } from "@/features/intelligence/practice/effort-points";
 import { GentleStreak } from "@/features/intelligence/practice/gentle-streak";
@@ -28,6 +29,7 @@ export default function DashboardPage() {
         <StatsStrip />
         <ExamWeekBanner />
         <ReadinessCard />
+        <WeekPlan />
         <GentleStreak />
         <EffortPoints />
         <InsightCards />

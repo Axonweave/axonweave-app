@@ -404,5 +404,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "planning.multi_subject": {
+    "enabled": false,
+    "description": "A weekly plan that splits study minutes across subjects by exam date and need.",
+    "risk": "Display only; reads the forecast.",
+    "requires": [
+      "planning.readiness_forecast"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

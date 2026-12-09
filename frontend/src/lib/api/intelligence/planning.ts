@@ -13,3 +13,10 @@ export type ExamWeek = components["schemas"]["PlanningExamWeekOut"];
 export const examWeekApi = {
   get: () => api.get<ExamWeek>("/intelligence/planning/exam-week").then((r) => r.data),
 };
+
+export type WeekPlan = components["schemas"]["PlanningWeekOut"];
+
+export const weekApi = {
+  get: (minutes: number) =>
+    api.get<WeekPlan>(`/intelligence/planning/week?minutes=${minutes}`).then((r) => r.data),
+};

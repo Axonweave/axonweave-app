@@ -4950,6 +4950,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/planning/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Week
+         * @description A weekly plan: minutes per subject with an upcoming exam, for the minutes given.
+         */
+        get: operations["get_week_api_v1_intelligence_planning_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/practice/review-timing": {
         parameters: {
             query?: never;
@@ -9332,6 +9352,40 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["PlanningForecastOut"][];
+        };
+        /** PlanningSliceOut */
+        PlanningSliceOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject */
+            subject: string;
+            /** Minutes */
+            minutes: number;
+            /** Topics */
+            topics: number;
+            /** Days Left */
+            days_left: number;
+        };
+        /** PlanningWeekOut */
+        PlanningWeekOut: {
+            /** Week Minutes */
+            week_minutes: number;
+            /** Planned Minutes */
+            planned_minutes: number;
+            /** Items */
+            items: components["schemas"]["PlanningSliceOut"][];
+        };
+        /** PlanningWeekResponse */
+        PlanningWeekResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningWeekOut"];
         };
         /** PracticeConceptMixOut */
         PracticeConceptMixOut: {
@@ -25614,6 +25668,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanningExamWeekResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_week_api_v1_intelligence_planning_week_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningWeekResponse"];
                 };
             };
             /** @description Validation Error */
