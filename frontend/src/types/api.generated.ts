@@ -4726,6 +4726,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/calibration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Calibration
+         * @description How well the learner's stated confidence matches how often they are right.
+         */
+        get: operations["get_calibration_api_v1_intelligence_learner_model_calibration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7441,6 +7461,34 @@ export interface components {
             reason: string;
             /** Why */
             why?: string | null;
+        };
+        /** LearnerModelCalibrationOut */
+        LearnerModelCalibrationOut: {
+            /** Answers */
+            answers: number;
+            /** Brier */
+            brier: number | null;
+            /** Sure Wrong Rate */
+            sure_wrong_rate: number | null;
+            /** Unsure Right Rate */
+            unsure_right_rate: number | null;
+            /** Overconfident */
+            overconfident: boolean;
+            /** Underconfident */
+            underconfident: boolean;
+            /** Fewer Direct Answers */
+            fewer_direct_answers: boolean;
+            /** Basis */
+            basis: string;
+        };
+        /** LearnerModelCalibrationResponse */
+        LearnerModelCalibrationResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelCalibrationOut"];
         };
         /** LearnerModelExamIn */
         LearnerModelExamIn: {
@@ -11375,6 +11423,8 @@ export interface components {
              * @enum {string}
              */
             result: "got_it" | "forgot";
+            /** Confidence */
+            confidence?: ("sure" | "unsure" | "guess") | null;
         };
         /** StudioRecallResponse */
         StudioRecallResponse: {
@@ -24152,6 +24202,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_calibration_api_v1_intelligence_learner_model_calibration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelCalibrationResponse"];
                 };
             };
             /** @description Validation Error */

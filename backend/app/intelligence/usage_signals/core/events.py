@@ -17,8 +17,8 @@ class KindSpec:
 
 
 SPECS: tuple[KindSpec, ...] = (
-    KindSpec("answer", "learner_lab.results", from_browser=False),
-    KindSpec("recall", "learner_lab.results", from_browser=False),
+    KindSpec("answer", "learner_lab.results", {"confidence": "token"}, from_browser=False),
+    KindSpec("recall", "learner_lab.results", {"confidence": "token"}, from_browser=False),
     KindSpec("hint_request", "learner_lab.hints"),
     KindSpec("revision_open", "usage.page_open"),
     KindSpec("page_open", "usage.page_open", {"page": "token"}),

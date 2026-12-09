@@ -7,12 +7,14 @@ from fastapi import APIRouter, Depends
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.learner_model.api.schemas import (
+    LearnerModelCalibrationOut,
+    LearnerModelCalibrationResponse,
     LearnerModelExamIn,
     LearnerModelOnboardingIn,
     LearnerModelOnboardingOut,
     LearnerModelOnboardingResponse,
 )
-from app.intelligence.learner_model.service import onboarding
+from app.intelligence.learner_model.service import calibration, onboarding
 
 router = APIRouter(prefix="/learner_model", tags=["learner_model"])
 _onboarding = [Depends(require_flag("learner_model.onboarding"))]
@@ -54,3 +56,17 @@ async def put_exam(
     subject_id: uuid.UUID, body: LearnerModelExamIn, current_user: ActiveUser, db: DbSession
 ) -> LearnerModelOnboardingResponse:
     return _out(await onboarding.set_exam(db, current_user.id, subject_id, body.exam_date))
+
+
+@router.get(
+    "/calibration",
+    response_model=LearnerModelCalibrationResponse,
+    dependencies=[Depends(require_flag("learner_model.calibration"))],
+)
+async def get_calibration(
+    current_user: ActiveUser, db: DbSession
+) -> LearnerModelCalibrationResponse:
+    """How well the learner's stated confidence matches how often they are right."""
+    return LearnerModelCalibrationResponse(
+        data=LearnerModelCalibrationOut(**await calibration.view(db, current_user.id))
+    )

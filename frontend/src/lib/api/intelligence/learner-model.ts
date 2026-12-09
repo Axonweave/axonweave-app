@@ -23,3 +23,9 @@ export const learnerModelApi = {
       )
       .then((r) => r.data),
 };
+
+export type Calibration = components["schemas"]["LearnerModelCalibrationOut"];
+
+export const calibrationApi = {
+  view: () => api.get<Calibration>("/intelligence/learner_model/calibration").then((r) => r.data),
+};

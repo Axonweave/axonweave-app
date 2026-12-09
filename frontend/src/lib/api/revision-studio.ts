@@ -16,6 +16,7 @@ export type StudioSessionItem = S["StudioSessionItemOut"];
 export type StudioLayout = StudioTopic["layout_type"];
 export type StudioState = StudioNote["state"];
 export type RecallResult = "got_it" | "forgot";
+export type Confidence = "sure" | "unsure" | "guess";
 
 const enc = encodeURIComponent;
 const base = (subjectId: string) => `/subjects/${enc(subjectId)}/revision-studio`;
@@ -41,9 +42,9 @@ export const studioApi = {
       .then((r) => r.data),
   editNote: (subjectId: string, noteId: string, body: string) =>
     api.patch<StudioNote>(`${base(subjectId)}/notes/${enc(noteId)}`, { body }).then((r) => r.data),
-  recall: (subjectId: string, noteId: string, result: RecallResult) =>
+  recall: (subjectId: string, noteId: string, result: RecallResult, confidence?: Confidence) =>
     api
-      .post<StudioRecall>(`${base(subjectId)}/notes/${enc(noteId)}/recall`, { result })
+      .post<StudioRecall>(`${base(subjectId)}/notes/${enc(noteId)}/recall`, { result, confidence })
       .then((r) => r.data),
   visit: (subjectId: string) => api.post<unknown>(`${base(subjectId)}/visit`).then(() => undefined),
   markSeen: (subjectId: string, noteId: string) =>

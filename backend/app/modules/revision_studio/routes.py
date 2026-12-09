@@ -138,7 +138,7 @@ async def recall_note(
     dispatcher: Dispatcher,
 ) -> StudioRecallResponse:
     data = await _service(db, dispatcher).recall(
-        current_user.id, subject_id, note_id, body.result == "got_it"
+        current_user.id, subject_id, note_id, body.result == "got_it", body.confidence
     )
     return StudioRecallResponse(
         data=StudioRecallOut.model_validate(

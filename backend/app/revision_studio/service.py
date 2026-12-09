@@ -16,6 +16,7 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import RateLimiter
+from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.knowledge.learner_evidence import LearnerEvidenceService
 from app.models.revision_studio import LAYOUT_TYPES, RevisionNote, RevisionTopic
@@ -293,7 +294,12 @@ class RevisionStudioService:
         return (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
 
     async def recall(
-        self, user_id: uuid.UUID, subject_id: uuid.UUID, note_id: uuid.UUID, got_it: bool
+        self,
+        user_id: uuid.UUID,
+        subject_id: uuid.UUID,
+        note_id: uuid.UUID,
+        got_it: bool,
+        confidence: str | None = None,
     ) -> dict[str, Any]:
         """Record one "got it" or "forgot" as learner evidence and return the note's new colour
         and its topic's updated summary."""
@@ -323,6 +329,11 @@ class RevisionStudioService:
             subject_id=subject_id,
             concept_id=node.id,
             correct=got_it,
+            meta=(
+                {"confidence": confidence}
+                if confidence and is_enabled("learner_model.calibration", str(user_id))
+                else None
+            ),
         )
         view = (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
         siblings = await self._repo.notes(user_id, [topic.id])

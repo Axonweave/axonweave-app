@@ -2,4 +2,8 @@
 
 from app.intelligence.shared.manifest import Manifest
 
-MANIFEST = Manifest(name="learner_model", version="1.0.0", flags=("learner_model.onboarding",))
+MANIFEST = Manifest(
+    name="learner_model",
+    version="1.0.0",
+    flags=("learner_model.onboarding", "learner_model.calibration"),
+)

@@ -42,6 +42,7 @@ class StudioRecallRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     result: RecallLiteral
+    confidence: Literal["sure", "unsure", "guess"] | None = None  # optional, before the answer
 
 
 # responses ───────────────────────────────────────────────────────────────────

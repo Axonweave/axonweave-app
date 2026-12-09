@@ -44,3 +44,19 @@ class LearnerModelExamIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     exam_date: date | None = None  # null removes the exam date
+
+
+class LearnerModelCalibrationOut(BaseModel):
+    answers: int
+    brier: float | None
+    sure_wrong_rate: float | None
+    unsure_right_rate: float | None
+    overconfident: bool
+    underconfident: bool
+    fewer_direct_answers: bool
+    basis: str  # "history" or "too_little_data"
+
+
+class LearnerModelCalibrationResponse(BaseModel):
+    success: bool = True
+    data: LearnerModelCalibrationOut

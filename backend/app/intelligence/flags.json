@@ -152,5 +152,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.calibration": {
+    "enabled": false,
+    "description": "Optional Sure/Unsure/Guess tap before an answer and a calibration view.",
+    "risk": "Low: optional, stores only the tap level with the answer.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
