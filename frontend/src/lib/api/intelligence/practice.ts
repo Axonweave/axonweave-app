@@ -27,3 +27,14 @@ export const interleavingApi = {
       )
       .then((r) => r.data),
 };
+
+export type ThinkingRatio = components["schemas"]["PracticeRatioOut"];
+
+export const thinkingRatioApi = {
+  get: (conversationId: string) =>
+    api
+      .get<ThinkingRatio>(
+        `/intelligence/practice/conversations/${encodeURIComponent(conversationId)}/thinking-ratio`,
+      )
+      .then((r) => r.data),
+};

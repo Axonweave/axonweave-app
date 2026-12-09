@@ -250,5 +250,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.thinking_ratio": {
+    "enabled": false,
+    "description": "A small meter in the tutor showing how much the learner wrote versus the AI.",
+    "risk": "Low: counts only, read from existing messages.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

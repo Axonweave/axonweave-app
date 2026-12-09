@@ -52,3 +52,15 @@ class PracticeConceptMixOut(BaseModel):
 class PracticeMixResponse(BaseModel):
     success: bool = True
     data: list[PracticeConceptMixOut]
+
+
+class PracticeRatioOut(BaseModel):
+    learner_chars: int
+    ai_chars: int
+    ratio: float | None  # learner share 0 to 1; null while there is too little to show
+    band: str  # "too_little", "mostly_ai", "mixed" or "mostly_you"
+
+
+class PracticeRatioResponse(BaseModel):
+    success: bool = True
+    data: PracticeRatioOut

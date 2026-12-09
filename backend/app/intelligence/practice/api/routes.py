@@ -13,10 +13,17 @@ from app.intelligence.practice.api.schemas import (
     PracticeFadeOut,
     PracticeFadeResponse,
     PracticeMixResponse,
+    PracticeRatioOut,
+    PracticeRatioResponse,
     PracticeTimingOut,
     PracticeTimingResponse,
 )
-from app.intelligence.practice.service import fading, interleaving, personal_review_timing
+from app.intelligence.practice.service import (
+    fading,
+    interleaving,
+    personal_review_timing,
+    thinking_ratio,
+)
 
 router = APIRouter(prefix="/practice", tags=["practice"])
 
@@ -57,3 +64,16 @@ async def get_interleaving(
     """Which concepts of a subject are practised mixed with others and which in blocks."""
     rows = await interleaving.mix_view(db, current_user.id, subject_id)
     return PracticeMixResponse(data=[PracticeConceptMixOut(**r) for r in rows])
+
+
+@router.get(
+    "/conversations/{conversation_id}/thinking-ratio",
+    response_model=PracticeRatioResponse,
+    dependencies=[Depends(require_flag("practice.thinking_ratio"))],
+)
+async def get_thinking_ratio(
+    conversation_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> PracticeRatioResponse:
+    """Who wrote how much in a tutor conversation (counts only). Not the learner's: 404."""
+    data = await thinking_ratio.view(db, current_user.id, conversation_id)
+    return PracticeRatioResponse(data=PracticeRatioOut(**data))

@@ -4970,6 +4970,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/conversations/{conversation_id}/thinking-ratio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Thinking Ratio
+         * @description Who wrote how much in a tutor conversation (counts only). Not the learner's: 404.
+         */
+        get: operations["get_thinking_ratio_api_v1_intelligence_practice_conversations__conversation_id__thinking_ratio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -9067,6 +9087,26 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["PracticeConceptMixOut"][];
+        };
+        /** PracticeRatioOut */
+        PracticeRatioOut: {
+            /** Learner Chars */
+            learner_chars: number;
+            /** Ai Chars */
+            ai_chars: number;
+            /** Ratio */
+            ratio: number | null;
+            /** Band */
+            band: string;
+        };
+        /** PracticeRatioResponse */
+        PracticeRatioResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeRatioOut"];
         };
         /** PracticeSegmentOut */
         PracticeSegmentOut: {
@@ -25069,6 +25109,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeMixResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_thinking_ratio_api_v1_intelligence_practice_conversations__conversation_id__thinking_ratio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRatioResponse"];
                 };
             };
             /** @description Validation Error */

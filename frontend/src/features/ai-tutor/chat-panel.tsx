@@ -1,5 +1,6 @@
 "use client";
 
+import { ThinkingMeter } from "@/features/intelligence/practice/thinking-meter";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -199,6 +200,10 @@ export function ChatPanel({ conversationId }: { conversationId: string | null })
             {conversationId ? (current?.title ?? "New conversation") : "New conversation"}
           </p>
         </div>
+        <ThinkingMeter
+          conversationId={conversationId}
+          refreshKey={`${chat.items.length}-${chat.busy}`}
+        />
         {status.is_test_provider && (
           <span
             className="rounded-full border border-amber-500/50 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-700 dark:text-amber-300"
