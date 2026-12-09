@@ -81,3 +81,15 @@ class MisconceptionCluster(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     concept_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
     label: Mapped[str] = mapped_column(String(80), nullable=False)
     example: Mapped[str] = mapped_column(String(240), nullable=False)
+
+
+class InsightDismissal(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """An insight card the learner dismissed, so it is not shown again."""
+
+    __tablename__ = "insight_dismissals"
+    __table_args__ = (UniqueConstraint("user_id", "card_key", name="uq_insight_dismissals_key"),)
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    card_key: Mapped[str] = mapped_column(String(40), nullable=False)

@@ -116,3 +116,15 @@ class LearnerModelClusterOut(BaseModel):
 class LearnerModelClustersResponse(BaseModel):
     success: bool = True
     data: list[LearnerModelClusterOut]
+
+
+class LearnerModelInsightOut(BaseModel):
+    key: str
+    text: str
+    evidence: str
+    why: str | None
+
+
+class LearnerModelInsightsResponse(BaseModel):
+    success: bool = True
+    data: list[LearnerModelInsightOut]

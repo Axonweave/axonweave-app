@@ -13,6 +13,8 @@ from app.intelligence.learner_model.api.schemas import (
     LearnerModelClusterOut,
     LearnerModelClustersResponse,
     LearnerModelExamIn,
+    LearnerModelInsightOut,
+    LearnerModelInsightsResponse,
     LearnerModelMemoryOut,
     LearnerModelMemoryResponse,
     LearnerModelOnboardingIn,
@@ -27,6 +29,7 @@ from app.intelligence.learner_model.service import (
     calibration,
     concept_forgetting,
     hidden_strength,
+    insights,
     interference,
     misconceptions,
     onboarding,
@@ -152,3 +155,19 @@ async def refresh_misconceptions(
     """Ask the model to name groups with no label yet. They stay unnamed if no model answers."""
     rows = await misconceptions.refresh(db, runtime, current_user.id, subject_id)
     return LearnerModelClustersResponse(data=[LearnerModelClusterOut(**r) for r in rows])
+
+
+_insights = [Depends(require_flag("learner_model.insight_cards"))]
+
+
+@router.get("/insights", response_model=LearnerModelInsightsResponse, dependencies=_insights)
+async def get_insights(current_user: ActiveUser, db: DbSession) -> LearnerModelInsightsResponse:
+    """Up to three notes about the learner's own patterns, each with its evidence."""
+    rows = await insights.view(db, current_user.id)
+    return LearnerModelInsightsResponse(data=[LearnerModelInsightOut(**r) for r in rows])
+
+
+@router.delete("/insights/{key}", status_code=204, dependencies=_insights)
+async def dismiss_insight(key: str, current_user: ActiveUser, db: DbSession) -> None:
+    """Hide one insight card from now on."""
+    await insights.dismiss(db, current_user.id, key)

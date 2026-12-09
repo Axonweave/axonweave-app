@@ -4846,6 +4846,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Insights
+         * @description Up to three notes about the learner's own patterns, each with its evidence.
+         */
+        get: operations["get_insights_api_v1_intelligence_learner_model_insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/insights/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Dismiss Insight
+         * @description Hide one insight card from now on.
+         */
+        delete: operations["dismiss_insight_api_v1_intelligence_learner_model_insights__key__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7639,6 +7679,27 @@ export interface components {
             exam_date: string;
             /** Days Left */
             days_left: number;
+        };
+        /** LearnerModelInsightOut */
+        LearnerModelInsightOut: {
+            /** Key */
+            key: string;
+            /** Text */
+            text: string;
+            /** Evidence */
+            evidence: string;
+            /** Why */
+            why: string | null;
+        };
+        /** LearnerModelInsightsResponse */
+        LearnerModelInsightsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelInsightOut"][];
         };
         /** LearnerModelMemoryOut */
         LearnerModelMemoryOut: {
@@ -24592,6 +24653,68 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["LearnerModelClustersResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_insights_api_v1_intelligence_learner_model_insights_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelInsightsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_insight_api_v1_intelligence_learner_model_insights__key__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

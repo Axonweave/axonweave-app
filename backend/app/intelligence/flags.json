@@ -198,5 +198,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.insight_cards": {
+    "enabled": false,
+    "description": "Plain-language notes about the learner's own patterns, each with its evidence.",
+    "risk": "Low: read-only over the learner's own events; dismissible.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

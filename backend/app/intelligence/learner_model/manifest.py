@@ -12,5 +12,6 @@ MANIFEST = Manifest(
         "learner_model.concept_forgetting",
         "learner_model.interference",
         "learner_model.misconceptions",
+        "learner_model.insight_cards",
     ),
 )

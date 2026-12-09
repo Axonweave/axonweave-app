@@ -3,6 +3,7 @@
 
 from app.intelligence.learner_lab.data.models import LearnerEvent
 from app.intelligence.learner_model.data.models import (
+    InsightDismissal,
     LearnerGoal,
     MisconceptionCluster,
     SubjectExam,
@@ -11,6 +12,7 @@ from app.intelligence.usage_signals.data.models import DoubtedPassage
 
 __all__ = [
     "DoubtedPassage",
+    "InsightDismissal",
     "LearnerEvent",
     "LearnerGoal",
     "MisconceptionCluster",

@@ -72,3 +72,11 @@ export const misconceptionApi = {
       )
       .then((r) => r.data),
 };
+
+export type InsightCard = components["schemas"]["LearnerModelInsightOut"];
+
+export const insightApi = {
+  list: () => api.get<InsightCard[]>("/intelligence/learner_model/insights").then((r) => r.data),
+  dismiss: (key: string) =>
+    api.delete<null>(`/intelligence/learner_model/insights/${encodeURIComponent(key)}`),
+};
