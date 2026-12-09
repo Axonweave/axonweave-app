@@ -7,12 +7,18 @@ Call before the generation row is locked (a policy may record an event, which co
 from __future__ import annotations
 
 import uuid
+from collections.abc import Awaitable, Callable
 
 import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.intelligence.flags import is_enabled
-from app.intelligence.tutor_policy.service import try_first
+from app.intelligence.tutor_policy.service import (
+    explanation_style,
+    frustration,
+    restraint_gate,
+    try_first,
+)
 
 logger = structlog.get_logger(__name__)
 
@@ -21,14 +27,25 @@ async def extra_prompt(
     db: AsyncSession, user_id: uuid.UUID, conversation_id: uuid.UUID, content: str
 ) -> str:
     """A string to append to the system prompt ("" when no policy has anything to add)."""
-    lines: list[str] = []
     uid = str(user_id)
-    try:
-        if is_enabled("tutor_policy.try_first", uid):
-            line = await try_first.instruction(db, user_id, conversation_id, content)
+    lines: list[str] = []
+    steps: tuple[tuple[str, Callable[[], Awaitable[str | None]]], ...] = (
+        (
+            "tutor_policy.try_first",
+            lambda: try_first.instruction(db, user_id, conversation_id, content),
+        ),
+        ("tutor_policy.restraint_gate", lambda: restraint_gate.line(db, user_id, content)),
+        ("tutor_policy.frustration", lambda: frustration.line(db, user_id)),
+        ("tutor_policy.explanation_style", lambda: explanation_style.line(db, user_id)),
+    )
+    for flag, make in steps:
+        if not is_enabled(flag, uid):
+            continue
+        try:
+            line = await make()
             if line:
                 lines.append(line)
-    except Exception as exc:  # the tutor must still answer
-        await db.rollback()
-        logger.warning("tutor_policy_try_first_failed", error_type=type(exc).__name__)
+        except Exception as exc:  # the tutor must still answer
+            await db.rollback()
+            logger.warning("tutor_policy_line_failed", flag=flag, error_type=type(exc).__name__)
     return ("\n\n" + "\n".join(lines)) if lines else ""

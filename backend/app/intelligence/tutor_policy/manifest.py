@@ -10,5 +10,6 @@ MANIFEST = Manifest(
         "tutor_policy.hint_ladder",
         "tutor_policy.frustration",
         "tutor_policy.explanation_style",
+        "tutor_policy.restraint_gate",
     ),
 )

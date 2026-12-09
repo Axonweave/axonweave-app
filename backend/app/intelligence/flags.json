@@ -317,5 +317,18 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.restraint_gate": {
+    "enabled": false,
+    "description": "The tutor decides whether to stay brief, ask a question, hint or explain, from ordered rules over the learner's profile.",
+    "risk": "Adds one line to the tutor prompt; never withholds an answer the learner asks for.",
+    "requires": [
+      "tutor_policy.try_first",
+      "learner_model.calibration",
+      "usage_signals.enactment_gap",
+      "usage_signals.repair_signal"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
