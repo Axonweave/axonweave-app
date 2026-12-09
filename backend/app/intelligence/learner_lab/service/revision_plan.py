@@ -12,15 +12,20 @@ not learned yet."""
 from __future__ import annotations
 
 import uuid
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.core.contracts import Params
 from app.intelligence.learner_lab.core.mastery_rb2 import BACKWARD_RELATIONS, FORWARD_RELATIONS, rb2
 from app.intelligence.learner_lab.core.revision_budget import RevisionConcept, select
 from app.intelligence.learner_lab.service.graph import load_subject_graph
+from app.intelligence.learner_model.service.concept_forgetting import (
+    stabilities as concept_stabilities,
+)
 from app.intelligence.shared.explain import why_for
 
 MIN_BUDGET = 5
@@ -50,6 +55,12 @@ async def revision_plan(
 ) -> dict[str, Any]:
     params = Params()
     graph = await load_subject_graph(db, user_id, subject_id, params)
+    if is_enabled("learner_model.concept_forgetting", str(user_id)):
+        # Replace the default forgetting time scale with the one the flashcard schedule implies.
+        known = await concept_stabilities(db, user_id)
+        graph.current.update(
+            {c: replace(s, stability_days=known[c]) for c, s in graph.current.items() if c in known}
+        )
     now = datetime.now(UTC)
     practised = {c for c, s in graph.current.items() if s.last_seen is not None}
     remembered, _ = rb2(

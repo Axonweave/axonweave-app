@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthContext } from "@/contexts/auth-context";
 import { StudyTrackingCard } from "@/features/intelligence/learner-lab/study-tracking-card";
+import { ConceptMemoryCard } from "@/features/intelligence/learner-model/concept-memory-card";
 import { HiddenStrengths } from "@/features/intelligence/learner-model/hidden-strengths";
 import { CalibrationCard } from "@/features/intelligence/learner-model/calibration-card";
 import { MyDoubts } from "@/features/intelligence/usage-signals/my-doubts";
@@ -543,6 +544,7 @@ export default function SettingsPage() {
             <OnboardingCard />
             <CalibrationCard />
             <HiddenStrengths />
+            <ConceptMemoryCard />
             <MyDoubts />
             <PrivacyDashboard />
           </div>

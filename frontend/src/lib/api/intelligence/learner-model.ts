@@ -36,3 +36,10 @@ export const hiddenStrengthApi = {
   list: () =>
     api.get<HiddenStrength[]>("/intelligence/learner_model/hidden-strengths").then((r) => r.data),
 };
+
+export type ConceptMemory = components["schemas"]["LearnerModelMemoryOut"];
+
+export const conceptMemoryApi = {
+  list: () =>
+    api.get<ConceptMemory[]>("/intelligence/learner_model/concept-memory").then((r) => r.data),
+};

@@ -72,3 +72,16 @@ class LearnerModelStrengthOut(BaseModel):
 class LearnerModelStrengthsResponse(BaseModel):
     success: bool = True
     data: list[LearnerModelStrengthOut]
+
+
+class LearnerModelMemoryOut(BaseModel):
+    concept_id: str
+    name: str
+    stability_days: float
+    recall: float
+    cards: int
+
+
+class LearnerModelMemoryResponse(BaseModel):
+    success: bool = True
+    data: list[LearnerModelMemoryOut]

@@ -172,5 +172,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.concept_forgetting": {
+    "enabled": false,
+    "description": "Predicts forgetting per concept from card stability, and uses it in revision plans.",
+    "risk": "Low: read-only over the review schedule.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

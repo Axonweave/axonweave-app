@@ -9,5 +9,6 @@ MANIFEST = Manifest(
         "learner_model.onboarding",
         "learner_model.calibration",
         "learner_model.hidden_strength",
+        "learner_model.concept_forgetting",
     ),
 )

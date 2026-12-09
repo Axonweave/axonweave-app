@@ -10,13 +10,20 @@ from app.intelligence.learner_model.api.schemas import (
     LearnerModelCalibrationOut,
     LearnerModelCalibrationResponse,
     LearnerModelExamIn,
+    LearnerModelMemoryOut,
+    LearnerModelMemoryResponse,
     LearnerModelOnboardingIn,
     LearnerModelOnboardingOut,
     LearnerModelOnboardingResponse,
     LearnerModelStrengthOut,
     LearnerModelStrengthsResponse,
 )
-from app.intelligence.learner_model.service import calibration, hidden_strength, onboarding
+from app.intelligence.learner_model.service import (
+    calibration,
+    concept_forgetting,
+    hidden_strength,
+    onboarding,
+)
 
 router = APIRouter(prefix="/learner_model", tags=["learner_model"])
 _onboarding = [Depends(require_flag("learner_model.onboarding"))]
@@ -85,3 +92,14 @@ async def get_hidden_strengths(
     """Concepts the learner feels unsure about but usually answers correctly."""
     rows = await hidden_strength.view(db, current_user.id)
     return LearnerModelStrengthsResponse(data=[LearnerModelStrengthOut(**r) for r in rows])
+
+
+@router.get(
+    "/concept-memory",
+    response_model=LearnerModelMemoryResponse,
+    dependencies=[Depends(require_flag("learner_model.concept_forgetting"))],
+)
+async def get_concept_memory(current_user: ActiveUser, db: DbSession) -> LearnerModelMemoryResponse:
+    """Predicted recall per concept, from the learner's flashcard review schedule."""
+    rows = await concept_forgetting.view(db, current_user.id)
+    return LearnerModelMemoryResponse(data=[LearnerModelMemoryOut(**r) for r in rows])
