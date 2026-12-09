@@ -330,5 +330,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.reading_level": {
+    "enabled": false,
+    "description": "The tutor matches its wording to the learner's reading level, estimated from simple statistics of their questions.",
+    "risk": "Adds one style line to the tutor prompt; question text is counted and not kept.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

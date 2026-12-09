@@ -16,6 +16,7 @@ from app.intelligence.flags import is_enabled
 from app.intelligence.tutor_policy.service import (
     explanation_style,
     frustration,
+    reading_level,
     restraint_gate,
     try_first,
 )
@@ -36,6 +37,7 @@ async def extra_prompt(
         ),
         ("tutor_policy.restraint_gate", lambda: restraint_gate.line(db, user_id, content)),
         ("tutor_policy.frustration", lambda: frustration.line(db, user_id)),
+        ("tutor_policy.reading_level", lambda: reading_level.line(db, user_id)),
         ("tutor_policy.explanation_style", lambda: explanation_style.line(db, user_id)),
     )
     for flag, make in steps:

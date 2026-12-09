@@ -11,5 +11,6 @@ MANIFEST = Manifest(
         "tutor_policy.frustration",
         "tutor_policy.explanation_style",
         "tutor_policy.restraint_gate",
+        "tutor_policy.reading_level",
     ),
 )

@@ -44,3 +44,13 @@ class TutorPolicyRepository:
                 )
             ).scalar_one()
         )
+
+    async def recent_questions(self, user_id: uuid.UUID, limit: int) -> list[str]:
+        """The learner's own latest tutor questions (read to count words, never kept or logged)."""
+        rows = await self._db.execute(
+            select(Message.content)
+            .where(Message.user_id == user_id, Message.role == "user")
+            .order_by(Message.created_at.desc())
+            .limit(limit)
+        )
+        return [c for (c,) in rows.all() if c]
