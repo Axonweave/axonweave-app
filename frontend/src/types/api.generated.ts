@@ -4570,6 +4570,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/repair-styles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Repair Styles
+         * @description Which explanation styles need fewer re-asks for this learner.
+         */
+        get: operations["get_repair_styles_api_v1_intelligence_usage_signals_repair_styles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/trust/privacy": {
         parameters: {
             query?: never;
@@ -12214,6 +12234,24 @@ export interface components {
             success: boolean;
             data: components["schemas"]["UsageSignalsListOut"];
         };
+        /** UsageSignalsRepairOut */
+        UsageSignalsRepairOut: {
+            /** Preferred */
+            preferred: string | null;
+            /** Basis */
+            basis: string;
+            /** Styles */
+            styles: components["schemas"]["UsageSignalsStyleOut"][];
+        };
+        /** UsageSignalsRepairResponse */
+        UsageSignalsRepairResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsRepairOut"];
+        };
         /** UsageSignalsShakyOut */
         UsageSignalsShakyOut: {
             /** Evidence Weight */
@@ -12242,6 +12280,17 @@ export interface components {
             on: boolean;
             /** Kinds */
             kinds: string[];
+        };
+        /** UsageSignalsStyleOut */
+        UsageSignalsStyleOut: {
+            /** Style */
+            style: string;
+            /** Uses */
+            uses: number;
+            /** Repairs */
+            repairs: number;
+            /** Repair Rate */
+            repair_rate: number;
         };
         /** UsageSignalsTimingOut */
         UsageSignalsTimingOut: {
@@ -23687,6 +23736,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsAttentionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_repair_styles_api_v1_intelligence_usage_signals_repair_styles_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsRepairResponse"];
                 };
             };
             /** @description Validation Error */

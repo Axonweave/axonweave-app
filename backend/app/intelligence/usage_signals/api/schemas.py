@@ -109,3 +109,21 @@ class UsageSignalsAttentionOut(BaseModel):
 class UsageSignalsAttentionResponse(BaseModel):
     success: bool = True
     data: UsageSignalsAttentionOut
+
+
+class UsageSignalsStyleOut(BaseModel):
+    style: str
+    uses: int
+    repairs: int
+    repair_rate: float
+
+
+class UsageSignalsRepairOut(BaseModel):
+    preferred: str | None
+    basis: str  # "history" or "default"
+    styles: list[UsageSignalsStyleOut]
+
+
+class UsageSignalsRepairResponse(BaseModel):
+    success: bool = True
+    data: UsageSignalsRepairOut

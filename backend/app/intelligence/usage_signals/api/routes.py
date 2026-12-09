@@ -17,11 +17,13 @@ from app.intelligence.usage_signals.api.schemas import (
     UsageSignalsEnactmentResponse,
     UsageSignalsListOut,
     UsageSignalsListResponse,
+    UsageSignalsRepairOut,
+    UsageSignalsRepairResponse,
     UsageSignalsShakyOut,
     UsageSignalsShakyResponse,
     UsageSignalsSignalOut,
 )
-from app.intelligence.usage_signals.service import attention, enactment
+from app.intelligence.usage_signals.service import attention, enactment, repair
 from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
 from app.intelligence.usage_signals.service.response_time import shaky_concepts
 
@@ -96,4 +98,16 @@ async def get_attention(current_user: ActiveUser, db: DbSession) -> UsageSignals
     """How long a piece of study to offer, from the learner's own focus history."""
     return UsageSignalsAttentionResponse(
         data=UsageSignalsAttentionOut(**await attention.advice(db, current_user.id))
+    )
+
+
+@router.get(
+    "/repair-styles",
+    response_model=UsageSignalsRepairResponse,
+    dependencies=[Depends(require_flag("usage_signals.repair_signal"))],
+)
+async def get_repair_styles(current_user: ActiveUser, db: DbSession) -> UsageSignalsRepairResponse:
+    """Which explanation styles need fewer re-asks for this learner."""
+    return UsageSignalsRepairResponse(
+        data=UsageSignalsRepairOut(**await repair.styles(db, current_user.id))
     )

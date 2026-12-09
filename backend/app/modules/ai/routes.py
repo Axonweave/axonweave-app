@@ -13,7 +13,9 @@ from app.ai.orchestration.runtime import AiRuntime, Runtime, SessionFactory
 from app.ai.orchestration.service import AiService, GenerationResult, Prepared
 from app.ai.orchestration.streaming import SSE_HEADERS, StreamRunner, doubt_events
 from app.core.dependencies import ActiveUser, DbSession
+from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.service.recorder import record_study_event
+from app.intelligence.usage_signals.service.repair import note_follow_up
 from app.models.user import User
 from app.modules.ai.schemas import (
     AiStatusOut,
@@ -323,6 +325,8 @@ async def clear_doubt(
         quick_action=data.quick_action,
         history=[(t.role, t.content) for t in data.history],
     )
+    if data.history and is_enabled("usage_signals.repair_signal", str(current_user.id)):
+        await note_follow_up(db, current_user.id)
     await record_study_event(
         db,
         current_user.id,

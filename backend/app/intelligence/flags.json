@@ -132,5 +132,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.repair_signal": {
+    "enabled": false,
+    "description": "Counts re-asks in the doubt popup per explanation style (never text).",
+    "risk": "Low: counts by style only.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

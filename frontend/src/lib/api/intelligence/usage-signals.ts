@@ -35,3 +35,10 @@ export const attentionApi = {
   advice: () =>
     api.get<AttentionAdvice>("/intelligence/usage_signals/attention").then((r) => r.data),
 };
+
+export type RepairStyles = S["UsageSignalsRepairOut"];
+
+export const repairApi = {
+  styles: () =>
+    api.get<RepairStyles>("/intelligence/usage_signals/repair-styles").then((r) => r.data),
+};

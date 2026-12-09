@@ -23,6 +23,11 @@ for _signal in (
     Signal(
         "usage.enactment", "When the app offered you a short recall after reading", "usage_signals"
     ),
+    Signal(
+        "usage.repair",
+        "That you asked again after an explanation, and which style it was",
+        "usage_signals",
+    ),
     Signal("usage.study_mode", "Which study mode you pick", "usage_signals"),
 ):
     register_signal(_signal)

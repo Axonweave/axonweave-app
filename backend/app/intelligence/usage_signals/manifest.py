@@ -10,5 +10,6 @@ MANIFEST = Manifest(
         "usage_signals.response_time",
         "usage_signals.enactment_gap",
         "usage_signals.attention_chunking",
+        "usage_signals.repair_signal",
     ),
 )
