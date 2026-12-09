@@ -3,7 +3,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PracticeTimingOut(BaseModel):
@@ -125,3 +125,37 @@ class PracticeRewriteStateOut(BaseModel):
 class PracticeRewriteResponse(BaseModel):
     success: bool = True
     data: PracticeRewriteStateOut
+
+
+class PracticeFlawIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    concept_id: uuid.UUID
+
+
+class PracticeFlawOut(BaseModel):
+    id: uuid.UUID
+    concept: str
+    sentences: list[str]  # which one is wrong is not included
+
+
+class PracticeFlawResponse(BaseModel):
+    success: bool = True
+    data: PracticeFlawOut
+
+
+class PracticeFlawAnswerIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    choice: int = Field(ge=0, le=9)
+
+
+class PracticeFlawAnswerOut(BaseModel):
+    correct: bool
+    flaw_index: int
+    correction: str
+
+
+class PracticeFlawAnswerResponse(BaseModel):
+    success: bool = True
+    data: PracticeFlawAnswerOut

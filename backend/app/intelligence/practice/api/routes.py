@@ -17,6 +17,12 @@ from app.intelligence.practice.api.schemas import (
     PracticeFadeIn,
     PracticeFadeOut,
     PracticeFadeResponse,
+    PracticeFlawAnswerIn,
+    PracticeFlawAnswerOut,
+    PracticeFlawAnswerResponse,
+    PracticeFlawIn,
+    PracticeFlawOut,
+    PracticeFlawResponse,
     PracticeMixResponse,
     PracticePickOut,
     PracticeRatioOut,
@@ -36,6 +42,7 @@ from app.intelligence.practice.service import (
     interleaving,
     personal_review_timing,
     rewrite_forgotten,
+    spot_mistake,
     streak_recovery,
     thinking_ratio,
 )
@@ -166,3 +173,32 @@ async def post_rewrite(
 ) -> PracticeRewriteResponse:
     """Write a fresh version of a note forgotten twice. The original note is never changed."""
     return _rewrite_out(await rewrite_forgotten.rewrite(db, runtime, current_user.id, note_id))
+
+
+_spot = [Depends(require_flag("practice.spot_mistake"))]
+
+
+@router.post("/spot-mistake", response_model=PracticeFlawResponse, dependencies=_spot)
+async def post_spot_mistake(
+    body: PracticeFlawIn, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> PracticeFlawResponse:
+    """A short explanation of one of the learner's concepts with one deliberate mistake. Which
+    sentence is wrong is not returned until the learner answers."""
+    data = await spot_mistake.start(db, runtime, current_user.id, body.concept_id)
+    return PracticeFlawResponse(data=PracticeFlawOut(**data))
+
+
+@router.post(
+    "/spot-mistake/{exercise_id}/answer",
+    response_model=PracticeFlawAnswerResponse,
+    dependencies=_spot,
+)
+async def post_spot_mistake_answer(
+    exercise_id: uuid.UUID,
+    body: PracticeFlawAnswerIn,
+    current_user: ActiveUser,
+    db: DbSession,
+) -> PracticeFlawAnswerResponse:
+    """Mark the learner's choice and show the corrected sentence."""
+    data = await spot_mistake.answer(db, current_user.id, exercise_id, body.choice)
+    return PracticeFlawAnswerResponse(data=PracticeFlawAnswerOut(**data))

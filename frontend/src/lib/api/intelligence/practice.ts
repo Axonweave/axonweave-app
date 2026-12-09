@@ -68,3 +68,17 @@ export const rewriteApi = {
       .post<NoteRewriteState>(`/intelligence/practice/notes/${noteId}/rewrite`)
       .then((r) => r.data),
 };
+
+export type FlawExercise = components["schemas"]["PracticeFlawOut"];
+export type FlawResult = components["schemas"]["PracticeFlawAnswerOut"];
+
+export const spotApi = {
+  start: (conceptId: string) =>
+    api
+      .post<FlawExercise>("/intelligence/practice/spot-mistake", { concept_id: conceptId })
+      .then((r) => r.data),
+  answer: (id: string, choice: number) =>
+    api
+      .post<FlawResult>(`/intelligence/practice/spot-mistake/${id}/answer`, { choice })
+      .then((r) => r.data),
+};

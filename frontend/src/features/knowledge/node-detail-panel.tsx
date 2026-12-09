@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ApiRequestError } from "@/lib/api/client";
 import { ConceptResearchSection } from "@/features/research/concept-research";
 import { EvidenceSource } from "./evidence-source";
+import { SpotMistake } from "@/features/intelligence/practice/spot-mistake";
 import { TeachBack } from "@/features/intelligence/tutor-policy/teach-back";
 import { ShakyBadge } from "@/features/intelligence/usage-signals/shaky-badge";
 import { WhyStuck } from "@/features/intelligence/learner-lab/why-stuck";
@@ -271,6 +272,7 @@ export function NodeDetailPanel({
 
       <ShakyBadge conceptId={nodeId} />
       <TeachBack conceptId={nodeId} />
+      <SpotMistake conceptId={nodeId} />
       {node?.subject_id ? <WhyStuck subjectId={node.subject_id} nodeId={nodeId} /> : null}
 
       <ConfirmDialog

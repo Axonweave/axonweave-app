@@ -5178,6 +5178,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/spot-mistake": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Spot Mistake
+         * @description A short explanation of one of the learner's concepts with one deliberate mistake. Which
+         *     sentence is wrong is not returned until the learner answers.
+         */
+        post: operations["post_spot_mistake_api_v1_intelligence_practice_spot_mistake_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/spot-mistake/{exercise_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Spot Mistake Answer
+         * @description Mark the learner's choice and show the corrected sentence.
+         */
+        post: operations["post_spot_mistake_answer_api_v1_intelligence_practice_spot_mistake__exercise_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9610,6 +9651,58 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeFadeOut"];
+        };
+        /** PracticeFlawAnswerIn */
+        PracticeFlawAnswerIn: {
+            /** Choice */
+            choice: number;
+        };
+        /** PracticeFlawAnswerOut */
+        PracticeFlawAnswerOut: {
+            /** Correct */
+            correct: boolean;
+            /** Flaw Index */
+            flaw_index: number;
+            /** Correction */
+            correction: string;
+        };
+        /** PracticeFlawAnswerResponse */
+        PracticeFlawAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFlawAnswerOut"];
+        };
+        /** PracticeFlawIn */
+        PracticeFlawIn: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+        };
+        /** PracticeFlawOut */
+        PracticeFlawOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Concept */
+            concept: string;
+            /** Sentences */
+            sentences: string[];
+        };
+        /** PracticeFlawResponse */
+        PracticeFlawResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFlawOut"];
         };
         /** PracticeMixResponse */
         PracticeMixResponse: {
@@ -26292,6 +26385,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeRewriteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_spot_mistake_api_v1_intelligence_practice_spot_mistake_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFlawResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_spot_mistake_answer_api_v1_intelligence_practice_spot_mistake__exercise_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFlawAnswerResponse"];
                 };
             };
             /** @description Validation Error */

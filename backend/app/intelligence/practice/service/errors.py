@@ -19,3 +19,9 @@ class PracticeUnavailableError(AiError):
     code = "REWRITE_UNAVAILABLE"
     http_status = 503
     user_message = "A rewrite is not available right now."
+
+
+class PracticeInvalidError(AiError):
+    code = "PRACTICE_INVALID"
+    http_status = 422
+    user_message = "That choice is not valid."

@@ -445,5 +445,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.spot_mistake": {
+    "enabled": false,
+    "description": "A practice mode where the learner finds the mistake in a deliberately flawed explanation.",
+    "risk": "Calls the AI provider once per exercise; stores the generated sentences and the flaw position.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
