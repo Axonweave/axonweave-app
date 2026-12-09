@@ -296,5 +296,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.frustration": {
+    "enabled": false,
+    "description": "The tutor softens its tone or suggests a break after rapid wrong answers, repeated doubts or an abandoned session.",
+    "risk": "Adds one tone line to the tutor prompt; reads only the learner's own recent events.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
