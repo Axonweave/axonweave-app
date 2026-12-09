@@ -12,6 +12,9 @@ from app.intelligence.learner_model.api.schemas import (
     LearnerModelCalibrationResponse,
     LearnerModelClusterOut,
     LearnerModelClustersResponse,
+    LearnerModelEnergyIn,
+    LearnerModelEnergyOut,
+    LearnerModelEnergyResponse,
     LearnerModelExamIn,
     LearnerModelInsightOut,
     LearnerModelInsightsResponse,
@@ -28,6 +31,7 @@ from app.intelligence.learner_model.api.schemas import (
 from app.intelligence.learner_model.service import (
     calibration,
     concept_forgetting,
+    energy,
     hidden_strength,
     insights,
     interference,
@@ -171,3 +175,23 @@ async def get_insights(current_user: ActiveUser, db: DbSession) -> LearnerModelI
 async def dismiss_insight(key: str, current_user: ActiveUser, db: DbSession) -> None:
     """Hide one insight card from now on."""
     await insights.dismiss(db, current_user.id, key)
+
+
+_energy = [Depends(require_flag("learner_model.energy_checkin"))]
+
+
+@router.get("/energy", response_model=LearnerModelEnergyResponse, dependencies=_energy)
+async def get_energy(current_user: ActiveUser, db: DbSession) -> LearnerModelEnergyResponse:
+    """Today's energy tap and what it means for a session. Level is null when there is none."""
+    return LearnerModelEnergyResponse(
+        data=LearnerModelEnergyOut(**await energy.current(db, current_user.id))
+    )
+
+
+@router.put("/energy", response_model=LearnerModelEnergyResponse, dependencies=_energy)
+async def put_energy(
+    body: LearnerModelEnergyIn, current_user: ActiveUser, db: DbSession
+) -> LearnerModelEnergyResponse:
+    """Save a 1 to 5 tap. Stored only when the learner has allowed tracking."""
+    data = await energy.record(db, current_user.id, body.level)
+    return LearnerModelEnergyResponse(data=LearnerModelEnergyOut(**data))

@@ -208,5 +208,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.energy_checkin": {
+    "enabled": false,
+    "description": "Optional 1 to 5 'how do you feel?' tap at the start of a session that shortens or eases it.",
+    "risk": "Low: optional, one number per session.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

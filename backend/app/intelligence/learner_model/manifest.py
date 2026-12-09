@@ -13,5 +13,6 @@ MANIFEST = Manifest(
         "learner_model.interference",
         "learner_model.misconceptions",
         "learner_model.insight_cards",
+        "learner_model.energy_checkin",
     ),
 )

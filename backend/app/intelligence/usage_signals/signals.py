@@ -33,6 +33,7 @@ for _signal in (
         "Which part of an answer you doubted (positions only, never the words)",
         "usage_signals",
     ),
+    Signal("usage.energy", "How you say you feel at the start of a session", "learner_model"),
     Signal("usage.study_mode", "Which study mode you pick", "usage_signals"),
 ):
     register_signal(_signal)

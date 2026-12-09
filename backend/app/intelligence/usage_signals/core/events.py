@@ -31,6 +31,7 @@ SPECS: tuple[KindSpec, ...] = (
     KindSpec("enactment_offer", "usage.enactment", from_browser=False),
     KindSpec("repair", "usage.repair", {"style": "token"}, from_browser=False),
     KindSpec("doubted_passage", "usage.doubted_passages", from_browser=False),
+    KindSpec("energy_checkin", "usage.energy", {"level": "int"}, from_browser=False),
     KindSpec("study_mode", "usage.study_mode", {"mode": "token"}),
 )
 BY_KIND: dict[str, KindSpec] = {s.kind: s for s in SPECS}

@@ -80,3 +80,11 @@ export const insightApi = {
   dismiss: (key: string) =>
     api.delete<null>(`/intelligence/learner_model/insights/${encodeURIComponent(key)}`),
 };
+
+export type Energy = components["schemas"]["LearnerModelEnergyOut"];
+
+export const energyApi = {
+  current: () => api.get<Energy>("/intelligence/learner_model/energy").then((r) => r.data),
+  save: (level: number) =>
+    api.put<Energy>("/intelligence/learner_model/energy", { level }).then((r) => r.data),
+};

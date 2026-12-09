@@ -4886,6 +4886,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/energy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Energy
+         * @description Today's energy tap and what it means for a session. Level is null when there is none.
+         */
+        get: operations["get_energy_api_v1_intelligence_learner_model_energy_get"];
+        /**
+         * Put Energy
+         * @description Save a 1 to 5 tap. Stored only when the learner has allowed tracking.
+         */
+        put: operations["put_energy_api_v1_intelligence_learner_model_energy_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7657,6 +7681,29 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["LearnerModelClusterOut"][];
+        };
+        /** LearnerModelEnergyIn */
+        LearnerModelEnergyIn: {
+            /** Level */
+            level: number;
+        };
+        /** LearnerModelEnergyOut */
+        LearnerModelEnergyOut: {
+            /** Level */
+            level: number | null;
+            /** Minutes Factor */
+            minutes_factor: number;
+            /** Ease */
+            ease: boolean;
+        };
+        /** LearnerModelEnergyResponse */
+        LearnerModelEnergyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelEnergyOut"];
         };
         /** LearnerModelExamIn */
         LearnerModelExamIn: {
@@ -24715,6 +24762,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_energy_api_v1_intelligence_learner_model_energy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_energy_api_v1_intelligence_learner_model_energy_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelEnergyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
             };
             /** @description Validation Error */
             422: {

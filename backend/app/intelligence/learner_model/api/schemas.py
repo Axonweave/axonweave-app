@@ -128,3 +128,20 @@ class LearnerModelInsightOut(BaseModel):
 class LearnerModelInsightsResponse(BaseModel):
     success: bool = True
     data: list[LearnerModelInsightOut]
+
+
+class LearnerModelEnergyIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    level: int = Field(ge=1, le=5)
+
+
+class LearnerModelEnergyOut(BaseModel):
+    level: int | None  # today's tap, or null when there is none
+    minutes_factor: float  # multiply a planned session length by this
+    ease: bool  # go easier today
+
+
+class LearnerModelEnergyResponse(BaseModel):
+    success: bool = True
+    data: LearnerModelEnergyOut
