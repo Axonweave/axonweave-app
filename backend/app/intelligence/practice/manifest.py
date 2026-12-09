@@ -5,5 +5,10 @@ from app.intelligence.shared.manifest import Manifest
 MANIFEST = Manifest(
     name="practice",
     version="1.0.0",
-    flags=("practice.personal_review_timing", "practice.fading", "practice.interleaving"),
+    flags=(
+        "practice.personal_review_timing",
+        "practice.fading",
+        "practice.interleaving",
+        "practice.sleep_spacing",
+    ),
 )

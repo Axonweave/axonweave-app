@@ -242,5 +242,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.sleep_spacing": {
+    "enabled": false,
+    "description": "Brings a card first learned in the evening back after a night's sleep.",
+    "risk": "Changes the first review time of newly learned cards.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -30,6 +30,7 @@ from app.core.rate_limit import get_rate_limiter
 from app.intelligence.flags import is_enabled
 from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.intelligence.practice.service.personal_review_timing import fit_for
+from app.intelligence.practice.service.sleep_spacing import adjust_first_due
 from app.models.flashcard import Flashcard
 from app.models.revision import FlashcardReview, FlashcardScheduling, RevisionSession
 from app.models.study_material import StudyMaterial
@@ -270,6 +271,7 @@ class RevisionService:
                 raise CardNotInSessionError
             first_in_session = not await self._repo.session_has_review(session.id, card_id, user.id)
 
+        zone = user_zone(user)
         now = _now()
         previous = state_of(sched)
         if previous.last_review is not None and now < previous.last_review:
@@ -289,6 +291,9 @@ class RevisionService:
             await self._db.rollback()
             raise InvalidStateError from None
         new = outcome.state
+        if previous.state == "new" and is_enabled("practice.sleep_spacing", str(user.id)):
+            offset = int((zone.utcoffset(now) or timedelta()).total_seconds() // 60)
+            new = replace(new, due=await adjust_first_due(self._db, user.id, now, new.due, offset))
         sched.state = new.state
         sched.step = new.step
         sched.due_at = new.due
