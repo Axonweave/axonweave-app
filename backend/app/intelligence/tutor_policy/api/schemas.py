@@ -1,8 +1,9 @@
 """Shapes of the tutor_policy endpoints (names prefixed `TutorPolicy`)."""
 
+import uuid
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class TutorPolicyTryFirstIn(BaseModel):
@@ -36,3 +37,37 @@ class TutorPolicyLanguageOut(BaseModel):
 class TutorPolicyLanguageResponse(BaseModel):
     success: bool = True
     data: TutorPolicyLanguageOut
+
+
+class TutorPolicyCheckIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message_id: uuid.UUID
+    selected_text: str = Field(default="", max_length=2000)
+
+
+class TutorPolicyCheckOut(BaseModel):
+    id: uuid.UUID
+    question: str
+    options: list[str]  # the answer key is not included
+
+
+class TutorPolicyCheckResponse(BaseModel):
+    success: bool = True
+    data: TutorPolicyCheckOut
+
+
+class TutorPolicyCheckAnswerIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    choice: int = Field(ge=0, le=9)
+
+
+class TutorPolicyCheckAnswerOut(BaseModel):
+    correct: bool
+    correct_index: int
+
+
+class TutorPolicyCheckAnswerResponse(BaseModel):
+    success: bool = True
+    data: TutorPolicyCheckAnswerOut

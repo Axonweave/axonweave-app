@@ -5078,6 +5078,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/tutor_policy/doubt-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Check
+         * @description One check question from the passage of the learner's own answer (404 if not theirs, 503 if
+         *     no question could be written). The answer key is not returned.
+         */
+        post: operations["post_doubt_check_api_v1_intelligence_tutor_policy_doubt_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/doubt-check/{check_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Check Answer
+         * @description Mark the choice. The first answer counts; it is recorded as the learner's evidence.
+         */
+        post: operations["post_doubt_check_answer_api_v1_intelligence_tutor_policy_doubt_check__check_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -12616,6 +12657,61 @@ export interface components {
         TrustSignalSwitchIn: {
             /** On */
             on: boolean;
+        };
+        /** TutorPolicyCheckAnswerIn */
+        TutorPolicyCheckAnswerIn: {
+            /** Choice */
+            choice: number;
+        };
+        /** TutorPolicyCheckAnswerOut */
+        TutorPolicyCheckAnswerOut: {
+            /** Correct */
+            correct: boolean;
+            /** Correct Index */
+            correct_index: number;
+        };
+        /** TutorPolicyCheckAnswerResponse */
+        TutorPolicyCheckAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCheckAnswerOut"];
+        };
+        /** TutorPolicyCheckIn */
+        TutorPolicyCheckIn: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Selected Text
+             * @default
+             */
+            selected_text: string;
+        };
+        /** TutorPolicyCheckOut */
+        TutorPolicyCheckOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: string[];
+        };
+        /** TutorPolicyCheckResponse */
+        TutorPolicyCheckResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCheckOut"];
         };
         /** TutorPolicyLanguageIn */
         TutorPolicyLanguageIn: {
@@ -25518,6 +25614,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TutorPolicyLanguageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_check_api_v1_intelligence_tutor_policy_doubt_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCheckIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCheckResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_check_answer_api_v1_intelligence_tutor_policy_doubt_check__check_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                check_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCheckAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCheckAnswerResponse"];
                 };
             };
             /** @description Validation Error */

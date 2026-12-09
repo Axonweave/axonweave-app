@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.intelligence.tutor_policy.data.models import TutorSettings
+from app.intelligence.tutor_policy.data.models import DoubtCheck, TutorSettings
 from app.models.conversation import Conversation
 from app.models.knowledge import KnowledgeNode
 from app.models.message import Message
@@ -94,3 +94,54 @@ class TutorPolicyRepository:
             .limit(limit)
         )
         return [n for (n,) in rows.all()]
+
+    async def assistant_message(
+        self, user_id: uuid.UUID, message_id: uuid.UUID
+    ) -> tuple[str, uuid.UUID] | None:
+        """(content, conversation id) of the learner's own assistant message, else None."""
+        row = (
+            await self._db.execute(
+                select(Message.content, Message.conversation_id).where(
+                    Message.id == message_id,
+                    Message.user_id == user_id,
+                    Message.role == "assistant",
+                )
+            )
+        ).first()
+        return None if row is None else (row[0], row[1])
+
+    async def subject_of(self, user_id: uuid.UUID, conversation_id: uuid.UUID) -> uuid.UUID | None:
+        row = (
+            await self._db.execute(
+                select(Conversation.scope_type, Conversation.scope_id).where(
+                    Conversation.id == conversation_id, Conversation.user_id == user_id
+                )
+            )
+        ).first()
+        return row[1] if row and row[0] == "subject" else None
+
+    async def add_check(
+        self,
+        user_id: uuid.UUID,
+        message_id: uuid.UUID,
+        question: str,
+        options: list[str],
+        correct_index: int,
+    ) -> DoubtCheck:
+        row = DoubtCheck(
+            user_id=user_id,
+            message_id=message_id,
+            question=question,
+            options=options,
+            correct_index=correct_index,
+        )
+        self._db.add(row)
+        await self._db.flush()
+        return row
+
+    async def get_check(self, user_id: uuid.UUID, check_id: uuid.UUID) -> DoubtCheck | None:
+        return (
+            await self._db.execute(
+                select(DoubtCheck).where(DoubtCheck.id == check_id, DoubtCheck.user_id == user_id)
+            )
+        ).scalar_one_or_none()

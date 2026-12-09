@@ -1,10 +1,19 @@
 """tutor_policy endpoints, under /api/v1/intelligence/tutor_policy, each behind its own flag."""
 
+import uuid
+
 from fastapi import APIRouter, Depends
 
+from app.ai.orchestration.runtime import Runtime
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.tutor_policy.api.schemas import (
+    TutorPolicyCheckAnswerIn,
+    TutorPolicyCheckAnswerOut,
+    TutorPolicyCheckAnswerResponse,
+    TutorPolicyCheckIn,
+    TutorPolicyCheckOut,
+    TutorPolicyCheckResponse,
     TutorPolicyLanguageIn,
     TutorPolicyLanguageOut,
     TutorPolicyLanguageResponse,
@@ -12,7 +21,7 @@ from app.intelligence.tutor_policy.api.schemas import (
     TutorPolicyTryFirstOut,
     TutorPolicyTryFirstResponse,
 )
-from app.intelligence.tutor_policy.service import language_mix, try_first
+from app.intelligence.tutor_policy.service import doubt_followup, language_mix, try_first
 
 router = APIRouter(prefix="/tutor_policy", tags=["tutor_policy"])
 _try_first = [Depends(require_flag("tutor_policy.try_first"))]
@@ -59,3 +68,34 @@ async def put_language(
     return TutorPolicyLanguageResponse(
         data=TutorPolicyLanguageOut(mix=mix, options=language_mix.options())
     )
+
+
+_followup = [Depends(require_flag("tutor_policy.doubt_followup"))]
+
+
+@router.post("/doubt-check", response_model=TutorPolicyCheckResponse, dependencies=_followup)
+async def post_doubt_check(
+    body: TutorPolicyCheckIn, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> TutorPolicyCheckResponse:
+    """One check question from the passage of the learner's own answer (404 if not theirs, 503 if
+    no question could be written). The answer key is not returned."""
+    data = await doubt_followup.start(
+        db, runtime, current_user.id, body.message_id, body.selected_text
+    )
+    return TutorPolicyCheckResponse(data=TutorPolicyCheckOut(**data))
+
+
+@router.post(
+    "/doubt-check/{check_id}/answer",
+    response_model=TutorPolicyCheckAnswerResponse,
+    dependencies=_followup,
+)
+async def post_doubt_check_answer(
+    check_id: uuid.UUID,
+    body: TutorPolicyCheckAnswerIn,
+    current_user: ActiveUser,
+    db: DbSession,
+) -> TutorPolicyCheckAnswerResponse:
+    """Mark the choice. The first answer counts; it is recorded as the learner's evidence."""
+    data = await doubt_followup.answer(db, current_user.id, check_id, body.choice)
+    return TutorPolicyCheckAnswerResponse(data=TutorPolicyCheckAnswerOut(**data))

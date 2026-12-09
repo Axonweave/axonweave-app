@@ -1,5 +1,6 @@
 # Import all models so Alembic autogenerate sees the full metadata.
 from app.intelligence.models import (
+    DoubtCheck,
     DoubtedPassage,
     InsightDismissal,
     LearnerEvent,
@@ -86,6 +87,7 @@ __all__ = [
     "LearnerGoal",
     "MisconceptionCluster",
     "SubjectExam",
+    "DoubtCheck",
     "TutorSettings",
     "RevisionStudioVisit",
     "RevisionTopic",

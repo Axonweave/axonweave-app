@@ -354,5 +354,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.doubt_followup": {
+    "enabled": false,
+    "description": "After a doubt is cleared, one quick check question confirms understanding; the answer counts as learner evidence.",
+    "risk": "Calls the AI provider once per check; stores only the question and options.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

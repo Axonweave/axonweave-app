@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { DoubtActions } from "@/features/intelligence/tutor-policy/doubt-actions";
 import { Citations } from "./citations";
 import { Markdown } from "./markdown";
 import { QUICK_ACTIONS, type Doubt, type QuickAction } from "./use-doubts";
@@ -169,6 +170,9 @@ export function DoubtDialog({ doubt, streaming, onAsk, onClose }: Props) {
                 )}
               </form>
 
+              {lastTurn?.role === "assistant" && lastTurn.status !== "streaming" ? (
+                <DoubtActions messageId={doubt.messageId} text={doubt.text} disabled={streaming} />
+              ) : null}
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button type="button" variant="outline" onClick={close}>
                   Back to answer
