@@ -1,0 +1,56 @@
+"""learner_model endpoints, under /api/v1/intelligence/learner_model, each behind its flag."""
+
+import uuid
+
+from fastapi import APIRouter, Depends
+
+from app.core.dependencies import ActiveUser, DbSession
+from app.intelligence.flags import require_flag
+from app.intelligence.learner_model.api.schemas import (
+    LearnerModelExamIn,
+    LearnerModelOnboardingIn,
+    LearnerModelOnboardingOut,
+    LearnerModelOnboardingResponse,
+)
+from app.intelligence.learner_model.service import onboarding
+
+router = APIRouter(prefix="/learner_model", tags=["learner_model"])
+_onboarding = [Depends(require_flag("learner_model.onboarding"))]
+
+
+def _out(data: dict) -> LearnerModelOnboardingResponse:  # type: ignore[type-arg]
+    return LearnerModelOnboardingResponse(data=LearnerModelOnboardingOut(**data))
+
+
+@router.get("/onboarding", response_model=LearnerModelOnboardingResponse, dependencies=_onboarding)
+async def get_onboarding(current_user: ActiveUser, db: DbSession) -> LearnerModelOnboardingResponse:
+    return _out(await onboarding.view(db, current_user.id))
+
+
+@router.put("/onboarding", response_model=LearnerModelOnboardingResponse, dependencies=_onboarding)
+async def put_onboarding(
+    body: LearnerModelOnboardingIn, current_user: ActiveUser, db: DbSession
+) -> LearnerModelOnboardingResponse:
+    return _out(
+        await onboarding.save(
+            db, current_user.id, body.goal, body.preferred_start_hour, body.preferred_end_hour
+        )
+    )
+
+
+@router.post(
+    "/onboarding/skip", response_model=LearnerModelOnboardingResponse, dependencies=_onboarding
+)
+async def post_skip(current_user: ActiveUser, db: DbSession) -> LearnerModelOnboardingResponse:
+    return _out(await onboarding.skip(db, current_user.id))
+
+
+@router.put(
+    "/onboarding/exams/{subject_id}",
+    response_model=LearnerModelOnboardingResponse,
+    dependencies=_onboarding,
+)
+async def put_exam(
+    subject_id: uuid.UUID, body: LearnerModelExamIn, current_user: ActiveUser, db: DbSession
+) -> LearnerModelOnboardingResponse:
+    return _out(await onboarding.set_exam(db, current_user.id, subject_id, body.exam_date))

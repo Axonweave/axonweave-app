@@ -45,8 +45,14 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_column("user_preferences", "signals_off")
     op.execute(
-        "DELETE FROM learner_events WHERE kind NOT IN (" + KINDS + ") OR source NOT IN (" + SOURCES + ")"
+        "DELETE FROM learner_events WHERE kind NOT IN ("  # noqa: S608 (file constants only)
+        + KINDS
+        + ") OR source NOT IN ("
+        + SOURCES
+        + ")"
     )
-    op.create_check_constraint("ck_learner_events_source", "learner_events", f"source IN ({SOURCES})")
+    op.create_check_constraint(
+        "ck_learner_events_source", "learner_events", f"source IN ({SOURCES})"
+    )
     op.create_check_constraint("ck_learner_events_kind", "learner_events", f"kind IN ({KINDS})")
     op.drop_column("learner_events", "meta")

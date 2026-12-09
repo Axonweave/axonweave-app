@@ -94,5 +94,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.onboarding": {
+    "enabled": false,
+    "description": "Optional 60-second questions: goal, exam date per subject, preferred study time.",
+    "risk": "Low: optional, editable, learner-supplied.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

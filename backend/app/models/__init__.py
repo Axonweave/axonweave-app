@@ -1,5 +1,5 @@
 # Import all models so Alembic autogenerate sees the full metadata.
-from app.intelligence.learner_lab.data.models import LearnerEvent
+from app.intelligence.models import LearnerEvent, LearnerGoal, SubjectExam
 from app.models.activity_log import ActivityLog
 from app.models.ai_usage_record import AiUsageRecord
 from app.models.chapter import Chapter
@@ -73,6 +73,8 @@ from app.models.workspace import Workspace
 __all__ = [
     "RevisionNote",
     "LearnerEvent",
+    "LearnerGoal",
+    "SubjectExam",
     "RevisionStudioVisit",
     "RevisionTopic",
     "KnowledgeConceptLink",

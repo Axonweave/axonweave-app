@@ -1,0 +1,46 @@
+"""Shapes of the learner_model endpoints (names prefixed `LearnerModel`)."""
+
+from __future__ import annotations
+
+import uuid
+from datetime import date
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Goal = Literal["exam", "mastery", "catch_up", "curiosity"]
+
+
+class LearnerModelExamOut(BaseModel):
+    subject_id: uuid.UUID
+    subject_name: str
+    exam_date: date
+    days_left: int
+
+
+class LearnerModelOnboardingOut(BaseModel):
+    answered: bool  # the learner has answered or skipped at least once
+    skipped: bool
+    goal: Goal | None
+    preferred_start_hour: int | None
+    preferred_end_hour: int | None
+    exams: list[LearnerModelExamOut]
+
+
+class LearnerModelOnboardingResponse(BaseModel):
+    success: bool = True
+    data: LearnerModelOnboardingOut
+
+
+class LearnerModelOnboardingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    goal: Goal | None = None
+    preferred_start_hour: int | None = Field(default=None, ge=0, le=23)
+    preferred_end_hour: int | None = Field(default=None, ge=0, le=23)
+
+
+class LearnerModelExamIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    exam_date: date | None = None  # null removes the exam date

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthContext } from "@/contexts/auth-context";
 import { StudyTrackingCard } from "@/features/intelligence/learner-lab/study-tracking-card";
+import { OnboardingCard } from "@/features/intelligence/learner-model/onboarding-card";
 import { PrivacyDashboard } from "@/features/intelligence/trust/privacy-dashboard";
 import { PreferencesForm } from "@/features/study/preferences-form";
 import { profileApi } from "@/lib/api/profile";
@@ -536,6 +537,7 @@ export default function SettingsPage() {
         )}
         {tab === "learning" && (
           <div className="mt-6 empty:hidden">
+            <OnboardingCard />
             <PrivacyDashboard />
           </div>
         )}

@@ -1,0 +1,25 @@
+import { api } from "../client";
+import type { components } from "@/types/api.generated";
+
+type S = components["schemas"];
+
+export type Onboarding = S["LearnerModelOnboardingOut"];
+export type OnboardingInput = S["LearnerModelOnboardingIn"];
+
+export const learnerModelApi = {
+  onboarding: () =>
+    api.get<Onboarding>("/intelligence/learner_model/onboarding").then((r) => r.data),
+  save: (body: OnboardingInput) =>
+    api.put<Onboarding>("/intelligence/learner_model/onboarding", body).then((r) => r.data),
+  skip: () =>
+    api.post<Onboarding>("/intelligence/learner_model/onboarding/skip", {}).then((r) => r.data),
+  setExam: (subjectId: string, examDate: string | null) =>
+    api
+      .put<Onboarding>(
+        `/intelligence/learner_model/onboarding/exams/${encodeURIComponent(subjectId)}`,
+        {
+          exam_date: examDate,
+        },
+      )
+      .then((r) => r.data),
+};

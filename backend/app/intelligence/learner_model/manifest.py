@@ -1,0 +1,5 @@
+"""Manifest of the learner_model module."""
+
+from app.intelligence.shared.manifest import Manifest
+
+MANIFEST = Manifest(name="learner_model", version="1.0.0", flags=("learner_model.onboarding",))

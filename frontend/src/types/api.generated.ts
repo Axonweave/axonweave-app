@@ -4554,6 +4554,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Onboarding */
+        get: operations["get_onboarding_api_v1_intelligence_learner_model_onboarding_get"];
+        /** Put Onboarding */
+        put: operations["put_onboarding_api_v1_intelligence_learner_model_onboarding_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/onboarding/skip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Skip */
+        post: operations["post_skip_api_v1_intelligence_learner_model_onboarding_skip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/onboarding/exams/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Exam */
+        put: operations["put_exam_api_v1_intelligence_learner_model_onboarding_exams__subject_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7269,6 +7321,61 @@ export interface components {
             reason: string;
             /** Why */
             why?: string | null;
+        };
+        /** LearnerModelExamIn */
+        LearnerModelExamIn: {
+            /** Exam Date */
+            exam_date?: string | null;
+        };
+        /** LearnerModelExamOut */
+        LearnerModelExamOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject Name */
+            subject_name: string;
+            /**
+             * Exam Date
+             * Format: date
+             */
+            exam_date: string;
+            /** Days Left */
+            days_left: number;
+        };
+        /** LearnerModelOnboardingIn */
+        LearnerModelOnboardingIn: {
+            /** Goal */
+            goal?: ("exam" | "mastery" | "catch_up" | "curiosity") | null;
+            /** Preferred Start Hour */
+            preferred_start_hour?: number | null;
+            /** Preferred End Hour */
+            preferred_end_hour?: number | null;
+        };
+        /** LearnerModelOnboardingOut */
+        LearnerModelOnboardingOut: {
+            /** Answered */
+            answered: boolean;
+            /** Skipped */
+            skipped: boolean;
+            /** Goal */
+            goal: ("exam" | "mastery" | "catch_up" | "curiosity") | null;
+            /** Preferred Start Hour */
+            preferred_start_hour: number | null;
+            /** Preferred End Hour */
+            preferred_end_hour: number | null;
+            /** Exams */
+            exams: components["schemas"]["LearnerModelExamOut"][];
+        };
+        /** LearnerModelOnboardingResponse */
+        LearnerModelOnboardingResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelOnboardingOut"];
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {
@@ -23455,6 +23562,140 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrustDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_onboarding_api_v1_intelligence_learner_model_onboarding_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_onboarding_api_v1_intelligence_learner_model_onboarding_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelOnboardingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_skip_api_v1_intelligence_learner_model_onboarding_skip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_exam_api_v1_intelligence_learner_model_onboarding_exams__subject_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelExamIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
                 };
             };
             /** @description Validation Error */
