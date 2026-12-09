@@ -5054,6 +5054,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/tutor_policy/language": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Language
+         * @description The learner's preferred language mix and the choices.
+         */
+        get: operations["get_language_api_v1_intelligence_tutor_policy_language_get"];
+        /**
+         * Put Language
+         * @description Set the language mix (must be one of the listed choices, else 422).
+         */
+        put: operations["put_language_api_v1_intelligence_tutor_policy_language_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -12592,6 +12616,27 @@ export interface components {
         TrustSignalSwitchIn: {
             /** On */
             on: boolean;
+        };
+        /** TutorPolicyLanguageIn */
+        TutorPolicyLanguageIn: {
+            /** Mix */
+            mix: string;
+        };
+        /** TutorPolicyLanguageOut */
+        TutorPolicyLanguageOut: {
+            /** Mix */
+            mix: string;
+            /** Options */
+            options: string[];
+        };
+        /** TutorPolicyLanguageResponse */
+        TutorPolicyLanguageResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyLanguageOut"];
         };
         /** TutorPolicyTryFirstIn */
         TutorPolicyTryFirstIn: {
@@ -25407,6 +25452,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TutorPolicyTryFirstResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_language_api_v1_intelligence_tutor_policy_language_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyLanguageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_language_api_v1_intelligence_tutor_policy_language_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyLanguageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyLanguageResponse"];
                 };
             };
             /** @description Validation Error */

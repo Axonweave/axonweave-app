@@ -20,3 +20,19 @@ class TutorPolicyTryFirstOut(BaseModel):
 class TutorPolicyTryFirstResponse(BaseModel):
     success: bool = True
     data: TutorPolicyTryFirstOut
+
+
+class TutorPolicyLanguageIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mix: str
+
+
+class TutorPolicyLanguageOut(BaseModel):
+    mix: str
+    options: list[str]
+
+
+class TutorPolicyLanguageResponse(BaseModel):
+    success: bool = True
+    data: TutorPolicyLanguageOut

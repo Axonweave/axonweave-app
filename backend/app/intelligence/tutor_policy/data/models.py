@@ -21,3 +21,4 @@ class TutorSettings(TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
     try_first: Mapped[str] = mapped_column(String(8), nullable=False, default="light")
+    language_mix: Mapped[str | None] = mapped_column(String(24), nullable=True)

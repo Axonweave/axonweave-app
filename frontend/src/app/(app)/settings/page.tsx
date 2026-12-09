@@ -12,6 +12,7 @@ import { ConceptMemoryCard } from "@/features/intelligence/learner-model/concept
 import { HiddenStrengths } from "@/features/intelligence/learner-model/hidden-strengths";
 import { CalibrationCard } from "@/features/intelligence/learner-model/calibration-card";
 import { MyDoubts } from "@/features/intelligence/usage-signals/my-doubts";
+import { LanguageSetting } from "@/features/intelligence/tutor-policy/language-setting";
 import { TryFirstSetting } from "@/features/intelligence/tutor-policy/try-first-setting";
 import { OnboardingCard } from "@/features/intelligence/learner-model/onboarding-card";
 import { PrivacyDashboard } from "@/features/intelligence/trust/privacy-dashboard";
@@ -545,6 +546,7 @@ export default function SettingsPage() {
           <div className="mt-6 empty:hidden">
             <OnboardingCard />
             <TryFirstSetting />
+            <LanguageSetting />
             <CalibrationCard />
             <HiddenStrengths />
             <ConceptMemoryCard />

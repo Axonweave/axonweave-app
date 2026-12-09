@@ -9,6 +9,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.intelligence.tutor_policy.data.models import TutorSettings
+from app.models.conversation import Conversation
+from app.models.knowledge import KnowledgeNode
 from app.models.message import Message
 
 
@@ -54,3 +56,41 @@ class TutorPolicyRepository:
             .limit(limit)
         )
         return [c for (c,) in rows.all() if c]
+
+    async def language_mix(self, user_id: uuid.UUID) -> str | None:
+        return (
+            await self._db.execute(
+                select(TutorSettings.language_mix).where(TutorSettings.user_id == user_id)
+            )
+        ).scalar_one_or_none()
+
+    async def set_language_mix(self, user_id: uuid.UUID, mix: str) -> None:
+        stmt = insert(TutorSettings).values(user_id=user_id, language_mix=mix)
+        await self._db.execute(
+            stmt.on_conflict_do_update(index_elements=["user_id"], set_={"language_mix": mix})
+        )
+
+    async def subject_terms(
+        self, user_id: uuid.UUID, conversation_id: uuid.UUID, limit: int
+    ) -> list[str]:
+        """Names of the learner's own concepts in the conversation's subject (empty if general)."""
+        scope = (
+            await self._db.execute(
+                select(Conversation.scope_type, Conversation.scope_id).where(
+                    Conversation.id == conversation_id, Conversation.user_id == user_id
+                )
+            )
+        ).first()
+        if scope is None or scope[0] != "subject" or scope[1] is None:
+            return []
+        rows = await self._db.execute(
+            select(KnowledgeNode.name)
+            .where(
+                KnowledgeNode.user_id == user_id,
+                KnowledgeNode.subject_id == scope[1],
+                KnowledgeNode.archived_at.is_(None),
+            )
+            .order_by(KnowledgeNode.name)
+            .limit(limit)
+        )
+        return [n for (n,) in rows.all()]

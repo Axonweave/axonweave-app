@@ -338,5 +338,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.language_mix": {
+    "enabled": false,
+    "description": "The tutor explains in the learner's language mix and glosses the subject's key terms.",
+    "risk": "Adds one line to the tutor prompt from a validated setting and the learner's own concept names.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

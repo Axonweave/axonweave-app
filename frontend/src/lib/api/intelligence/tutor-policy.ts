@@ -10,3 +10,11 @@ export const tutorPolicyApi = {
   setTryFirst: (mode: TryFirstMode) =>
     api.put<TryFirstState>("/intelligence/tutor_policy/try-first", { mode }).then((r) => r.data),
 };
+
+export type LanguageMix = components["schemas"]["TutorPolicyLanguageOut"];
+
+export const languageApi = {
+  get: () => api.get<LanguageMix>("/intelligence/tutor_policy/language").then((r) => r.data),
+  set: (mix: string) =>
+    api.put<LanguageMix>("/intelligence/tutor_policy/language", { mix }).then((r) => r.data),
+};
