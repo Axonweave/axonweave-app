@@ -48,3 +48,6 @@ testdata-private/
 
 # Git worktrees used for parallel Claude sessions
 .worktrees/
+
+# Intelligence flags: dev-machine overrides
+backend/app/intelligence/flags.local.json
