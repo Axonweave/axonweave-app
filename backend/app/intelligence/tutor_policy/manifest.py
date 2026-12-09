@@ -5,5 +5,10 @@ from app.intelligence.shared.manifest import Manifest
 MANIFEST = Manifest(
     name="tutor_policy",
     version="1.0.0",
-    flags=("tutor_policy.try_first", "tutor_policy.hint_ladder", "tutor_policy.frustration"),
+    flags=(
+        "tutor_policy.try_first",
+        "tutor_policy.hint_ladder",
+        "tutor_policy.frustration",
+        "tutor_policy.explanation_style",
+    ),
 )

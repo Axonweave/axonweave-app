@@ -306,5 +306,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "tutor_policy.explanation_style": {
+    "enabled": false,
+    "description": "The tutor opens answers in the explanation style the learner usually picks.",
+    "risk": "Adds one style line to the tutor prompt; reads only the learner's own quick-action counts.",
+    "requires": [
+      "usage_signals.events",
+      "usage_signals.repair_signal"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
