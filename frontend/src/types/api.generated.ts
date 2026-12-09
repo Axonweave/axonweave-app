@@ -4550,6 +4550,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Attention
+         * @description How long a piece of study to offer, from the learner's own focus history.
+         */
+        get: operations["get_attention_api_v1_intelligence_usage_signals_attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/trust/privacy": {
         parameters: {
             query?: never;
@@ -12096,6 +12116,26 @@ export interface components {
             pricing_version: string | null;
             /** Duration Ms */
             duration_ms: number | null;
+        };
+        /** UsageSignalsAttentionOut */
+        UsageSignalsAttentionOut: {
+            /** Chunk Minutes */
+            chunk_minutes: number;
+            /** Break After Minutes */
+            break_after_minutes: number;
+            /** Basis */
+            basis: string;
+            /** Spans */
+            spans: number;
+        };
+        /** UsageSignalsAttentionResponse */
+        UsageSignalsAttentionResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsAttentionOut"];
         };
         /** UsageSignalsBatchIn */
         UsageSignalsBatchIn: {
@@ -23616,6 +23656,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSignalsEnactmentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_attention_api_v1_intelligence_usage_signals_attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsAttentionResponse"];
                 };
             };
             /** @description Validation Error */

@@ -9,6 +9,8 @@ from app.intelligence.shared.consent import get_consent
 from app.intelligence.shared.schemas import RecordedOut
 from app.intelligence.shared.signals import all_signals, kinds_for_signal
 from app.intelligence.usage_signals.api.schemas import (
+    UsageSignalsAttentionOut,
+    UsageSignalsAttentionResponse,
     UsageSignalsBatchIn,
     UsageSignalsBatchResponse,
     UsageSignalsEnactmentOut,
@@ -19,7 +21,7 @@ from app.intelligence.usage_signals.api.schemas import (
     UsageSignalsShakyResponse,
     UsageSignalsSignalOut,
 )
-from app.intelligence.usage_signals.service import enactment
+from app.intelligence.usage_signals.service import attention, enactment
 from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
 from app.intelligence.usage_signals.service.response_time import shaky_concepts
 
@@ -82,4 +84,16 @@ async def post_enactment_check(
     """Should the app offer a short recall now? Recorded, so at most once per session."""
     return UsageSignalsEnactmentResponse(
         data=UsageSignalsEnactmentOut(**await enactment.check(db, current_user.id))
+    )
+
+
+@router.get(
+    "/attention",
+    response_model=UsageSignalsAttentionResponse,
+    dependencies=[Depends(require_flag("usage_signals.attention_chunking"))],
+)
+async def get_attention(current_user: ActiveUser, db: DbSession) -> UsageSignalsAttentionResponse:
+    """How long a piece of study to offer, from the learner's own focus history."""
+    return UsageSignalsAttentionResponse(
+        data=UsageSignalsAttentionOut(**await attention.advice(db, current_user.id))
     )

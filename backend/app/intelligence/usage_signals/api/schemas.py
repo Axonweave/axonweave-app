@@ -97,3 +97,15 @@ class UsageSignalsEnactmentOut(BaseModel):
 class UsageSignalsEnactmentResponse(BaseModel):
     success: bool = True
     data: UsageSignalsEnactmentOut
+
+
+class UsageSignalsAttentionOut(BaseModel):
+    chunk_minutes: int
+    break_after_minutes: int
+    basis: str  # "history" or "default"
+    spans: int
+
+
+class UsageSignalsAttentionResponse(BaseModel):
+    success: bool = True
+    data: UsageSignalsAttentionOut

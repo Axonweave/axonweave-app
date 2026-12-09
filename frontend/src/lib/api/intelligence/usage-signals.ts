@@ -28,3 +28,10 @@ export const enactmentApi = {
   check: () =>
     api.post<EnactmentCheck>("/intelligence/usage_signals/enactment-check", {}).then((r) => r.data),
 };
+
+export type AttentionAdvice = S["UsageSignalsAttentionOut"];
+
+export const attentionApi = {
+  advice: () =>
+    api.get<AttentionAdvice>("/intelligence/usage_signals/attention").then((r) => r.data),
+};

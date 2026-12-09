@@ -3,15 +3,25 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useFlags } from "../shared/use-flags";
+import { useAttention } from "../usage-signals/use-attention";
 import { learnerLabApi, type LearnerLabPlan } from "@/lib/api/intelligence/learner-lab";
 
 const CHOICES = [10, 20, 30, 60];
+
+/** The listed choice closest to a suggested length, or undefined when there is no suggestion. */
+function nearest(minutes: number | undefined): number | undefined {
+  if (!minutes) return undefined;
+  return CHOICES.reduce((a, b) => (Math.abs(b - minutes) < Math.abs(a - minutes) ? b : a));
+}
 
 /** "I have N minutes": what to revise in that time, from what you have practised. Read-only; it
  *  does not schedule anything. Hidden unless the server has Learner Lab switched on. */
 export function RevisionPlanCard({ subjectId }: { subjectId: string }) {
   const { isOn } = useFlags();
-  const [minutes, setMinutes] = useState(20);
+  const attention = useAttention();
+  const [chosen, setChosen] = useState<number | null>(null);
+  // Until the learner picks, start from the piece length that suits their focus history.
+  const minutes = chosen ?? nearest(attention?.chunk_minutes) ?? 20;
   const [plan, setPlan] = useState<LearnerLabPlan | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -46,7 +56,7 @@ export function RevisionPlanCard({ subjectId }: { subjectId: string }) {
           id="revision-plan-minutes"
           className="border-input bg-background rounded-md border px-2 py-1 text-sm"
           value={minutes}
-          onChange={(e) => setMinutes(Number(e.target.value))}
+          onChange={(e) => setChosen(Number(e.target.value))}
         >
           {CHOICES.map((m) => (
             <option key={m} value={m}>

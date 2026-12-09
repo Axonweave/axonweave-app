@@ -122,5 +122,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.attention_chunking": {
+    "enabled": false,
+    "description": "Sizes study pieces and break prompts to the learner's own focus history inside the app.",
+    "risk": "Low: uses only session start/end marks.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
