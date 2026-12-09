@@ -234,5 +234,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.interleaving": {
+    "enabled": false,
+    "description": "Mixes simple topics in practice sets and keeps complex ones in blocks.",
+    "risk": "Low: only changes the order of a list.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

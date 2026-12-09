@@ -26,6 +26,7 @@ from app.intelligence.learner_lab.service.graph import load_subject_graph
 from app.intelligence.learner_model.service.concept_forgetting import (
     stabilities as concept_stabilities,
 )
+from app.intelligence.practice.service.interleaving import prereq_map, reorder
 from app.intelligence.shared.explain import why_for
 
 MIN_BUDGET = 5
@@ -79,6 +80,16 @@ async def revision_plan(
     ]
     edges = [e for e in graph.edges if e.from_id in practised and e.to_id in practised]
     chosen = select(concepts, edges, float(budget_minutes), params)
+    picks = list(chosen.picks)
+    if is_enabled("practice.interleaving", str(user_id)):
+        order = await reorder(
+            db,
+            user_id,
+            [p.concept_id for p in picks],
+            prereq_map(graph.edges, FORWARD_RELATIONS, BACKWARD_RELATIONS),
+        )
+        by_id = {p.concept_id: p for p in picks}
+        picks = [by_id[c] for c in order]
     return {
         "budget_minutes": budget_minutes,
         "total_minutes": round(chosen.total_minutes, 1),
@@ -100,6 +111,6 @@ async def revision_plan(
                     },
                 ),
             }
-            for p in chosen.picks
+            for p in picks
         ],
     }

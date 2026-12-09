@@ -1,18 +1,22 @@
 """practice endpoints, under /api/v1/intelligence/practice, each behind its own flag."""
 
+import uuid
+
 from fastapi import APIRouter, Depends
 
 from app.core.config import get_settings
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.practice.api.schemas import (
+    PracticeConceptMixOut,
     PracticeFadeIn,
     PracticeFadeOut,
     PracticeFadeResponse,
+    PracticeMixResponse,
     PracticeTimingOut,
     PracticeTimingResponse,
 )
-from app.intelligence.practice.service import fading, personal_review_timing
+from app.intelligence.practice.service import fading, interleaving, personal_review_timing
 
 router = APIRouter(prefix="/practice", tags=["practice"])
 
@@ -40,3 +44,16 @@ async def post_fade(
     """A Revision Studio note with more words hidden as mastery rises (404 if not the learner's)."""
     data = await fading.faded_note(db, current_user.id, body.subject_id, body.note_id)
     return PracticeFadeResponse(data=PracticeFadeOut(**data))
+
+
+@router.get(
+    "/subjects/{subject_id}/interleaving",
+    response_model=PracticeMixResponse,
+    dependencies=[Depends(require_flag("practice.interleaving"))],
+)
+async def get_interleaving(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> PracticeMixResponse:
+    """Which concepts of a subject are practised mixed with others and which in blocks."""
+    rows = await interleaving.mix_view(db, current_user.id, subject_id)
+    return PracticeMixResponse(data=[PracticeConceptMixOut(**r) for r in rows])

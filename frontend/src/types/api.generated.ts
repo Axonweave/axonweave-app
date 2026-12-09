@@ -4950,6 +4950,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/subjects/{subject_id}/interleaving": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Interleaving
+         * @description Which concepts of a subject are practised mixed with others and which in blocks.
+         */
+        get: operations["get_interleaving_api_v1_intelligence_practice_subjects__subject_id__interleaving_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -8994,6 +9014,19 @@ export interface components {
             /** Chapter Id */
             chapter_id?: string | null;
         };
+        /** PracticeConceptMixOut */
+        PracticeConceptMixOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Prerequisites */
+            prerequisites: number;
+            /** Depth */
+            depth: number;
+            /** Mode */
+            mode: string;
+        };
         /** PracticeFadeIn */
         PracticeFadeIn: {
             /**
@@ -9024,6 +9057,16 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeFadeOut"];
+        };
+        /** PracticeMixResponse */
+        PracticeMixResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PracticeConceptMixOut"][];
         };
         /** PracticeSegmentOut */
         PracticeSegmentOut: {
@@ -24993,6 +25036,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeFadeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interleaving_api_v1_intelligence_practice_subjects__subject_id__interleaving_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeMixResponse"];
                 };
             };
             /** @description Validation Error */

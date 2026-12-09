@@ -39,3 +39,16 @@ class PracticeFadeOut(BaseModel):
 class PracticeFadeResponse(BaseModel):
     success: bool = True
     data: PracticeFadeOut
+
+
+class PracticeConceptMixOut(BaseModel):
+    concept_id: str
+    name: str
+    prerequisites: int  # transitive prerequisite count
+    depth: int  # longest prerequisite chain
+    mode: str  # "interleave" or "block"
+
+
+class PracticeMixResponse(BaseModel):
+    success: bool = True
+    data: list[PracticeConceptMixOut]

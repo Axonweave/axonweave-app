@@ -16,3 +16,14 @@ export const fadingApi = {
       .post<FadedNote>("/intelligence/practice/fade", { subject_id: subjectId, note_id: noteId })
       .then((r) => r.data),
 };
+
+export type ConceptMix = components["schemas"]["PracticeConceptMixOut"];
+
+export const interleavingApi = {
+  mix: (subjectId: string) =>
+    api
+      .get<ConceptMix[]>(
+        `/intelligence/practice/subjects/${encodeURIComponent(subjectId)}/interleaving`,
+      )
+      .then((r) => r.data),
+};
