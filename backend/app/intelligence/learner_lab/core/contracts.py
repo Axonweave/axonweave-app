@@ -114,6 +114,9 @@ class Params:
         3  # concepts with spaced answers needed to trust a forgetting estimate
     )
     min_forgetting_pairs: int = 12  # spaced answer pairs needed for "ok" forgetting confidence
+    forgetting_shrink_pairs: float = (
+        200.0  # pairs of evidence worth as much as the group default (0 = no shrinking)
+    )
 
     # I-02 mastery rb-2
     prereq_weight: float = 0.3  # how strongly prerequisites shift a thinly evidenced concept

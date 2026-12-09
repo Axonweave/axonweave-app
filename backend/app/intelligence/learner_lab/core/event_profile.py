@@ -21,7 +21,7 @@ from __future__ import annotations
 import statistics
 from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from .contracts import Event, LearnerProfile, Params
@@ -94,7 +94,11 @@ def _forgetting(events: Sequence[Event], params: Params) -> tuple[float, int, in
             pairs += len(drops)
     if len(rates) < params.min_forgetting_concepts:
         return params.default_forgetting_speed, len(rates), pairs
-    speed = statistics.median(rates)
+    raw = statistics.median(rates)
+    # Pull the learner's own estimate toward the group default, harder when the evidence is thin:
+    # with n spaced pairs the estimate counts n parts and the default counts `shrink` parts.
+    shrink = params.forgetting_shrink_pairs
+    speed = (pairs * raw + shrink * params.default_forgetting_speed) / (pairs + shrink)
     clamped = max(params.min_forgetting_speed, min(params.max_forgetting_speed, speed))
     return clamped, len(rates), pairs
 
@@ -194,6 +198,33 @@ PEAK_TARGET = 0.8  # the success target: this share of learners within one hour 
 PEAK_TOLERANCE_HOURS = 1
 
 
+def _heldout_brier(
+    events: Sequence[Event], speed: float, split: datetime, params: Params
+) -> tuple[float, int] | None:
+    """Brier score of predicting later answers, and how many were predicted. After a correct answer
+    the chance of being right again `gap` days later is taken as 1 - speed * gap. Only spaced pairs
+    that fall after `split` are scored, so the speed is judged on answers it has never seen."""
+    by_concept: dict[str, list[Event]] = defaultdict(list)
+    for e in events:
+        if e.kind in ATTEMPT_KINDS and e.concept_id is not None and e.correct is not None:
+            by_concept[e.concept_id].append(e)
+    total = 0.0
+    n = 0
+    for attempts in by_concept.values():
+        attempts.sort(key=lambda e: e.at)
+        for before, after in zip(attempts, attempts[1:], strict=False):
+            gap = (after.at - before.at).total_seconds() / SECONDS_PER_DAY
+            if after.at < split or gap < params.min_gap_days_for_forgetting or not before.correct:
+                continue
+            p = max(0.0, min(1.0, 1.0 - speed * gap))
+            total += (p - int(bool(after.correct))) ** 2
+            n += 1
+    return (total / n, n) if n else None
+
+
+HELDOUT_SPLIT = 0.6  # share of the fake timeline used to fit; the rest is predicted
+
+
 def _hour_distance(a: int, b: int) -> int:
     d = abs(a - b) % HOURS
     return min(d, HOURS - d)
@@ -208,6 +239,9 @@ def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
     near = scored = 0
     errors: list[float] = []
     baseline: list[float] = []
+    held: dict[str, list[float]] = {"shrunk": [], "unshrunk": [], "default": []}
+    raw_params = replace(params, forgetting_shrink_pairs=0.0)
+    split = world.start + timedelta(days=world.days * HELDOUT_SPLIT)
     ok_errors: list[float] = []
     for learner in world.learners:
         lid = learner.learner_id
@@ -218,6 +252,17 @@ def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
         baseline.append(abs(params.default_forgetting_speed - truth_speed))
         if result.forgetting_confidence == "ok":
             ok_errors.append(errors[-1])
+        train = [e for e in mine if e.at < split]
+        scores = {
+            "shrunk": _forgetting(train, params)[0],
+            "unshrunk": _forgetting(train, raw_params)[0],
+            "default": params.default_forgetting_speed,
+        }
+        results = {k: _heldout_brier(mine, v, split, params) for k, v in scores.items()}
+        if all(r is not None for r in results.values()):
+            for k, r in results.items():
+                assert r is not None
+                held[k].append(r[0])
         if len(mine) >= MIN_EVENTS:
             scored += 1
             peak = peak_hour(result.profile)
@@ -234,6 +279,12 @@ def simulate(seed: int = SIM_SEED, fast: bool = False) -> dict[str, object]:
         "forgetting_mae_if_always_default": round(sum(baseline) / len(baseline), 4),
         "forgetting_ok_confidence": f"{len(ok_errors)} of {len(errors)}",
     }
+    if held["default"]:
+        n = len(held["default"])
+        for k, v in held.items():
+            out[f"heldout_brier_{k}"] = round(sum(v) / n, 4)
+        out["heldout_learners"] = n
+        out["shrinkage_beats_default"] = sum(held["shrunk"]) < sum(held["default"])
     if ok_errors:
         out["forgetting_mae_ok_only"] = round(sum(ok_errors) / len(ok_errors), 4)
     print(f"I-01 event profile (fake data, seed {seed})")
