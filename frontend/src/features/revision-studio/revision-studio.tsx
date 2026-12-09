@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { OverviewMap } from "./overview-map";
 import { Recap } from "./recap";
 import { SessionRunner } from "./session-runner";
+import { Misconceptions } from "@/features/intelligence/learner-model/misconceptions";
 import { MixUpPairs } from "@/features/intelligence/learner-model/mixup-pairs";
 import { RevisionPlanCard } from "@/features/intelligence/learner-lab/revision-plan-card";
 import { TopicBoard, type StudioMode } from "./topic-board";
@@ -224,6 +225,7 @@ export function RevisionStudio({
 
       <RevisionPlanCard subjectId={subjectId} />
       <MixUpPairs subjectId={subjectId} />
+      <Misconceptions subjectId={subjectId} />
 
       <OverviewMap overview={overview} selectedId={selected} onOpen={open} />
 

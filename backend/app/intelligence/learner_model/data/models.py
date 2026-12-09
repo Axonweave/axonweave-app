@@ -12,7 +12,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
@@ -58,3 +58,26 @@ class SubjectExam(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("subjects.id", ondelete="CASCADE"), nullable=False
     )
     exam_date: Mapped[date] = mapped_column(Date, nullable=False)
+
+
+class MisconceptionCluster(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """A group of concepts the learner mixes up, with a short model-written label and example.
+    Holds concept ids and model text only; never anything the learner typed."""
+
+    __tablename__ = "misconception_clusters"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "subject_id", "cluster_key", name="uq_misconception_clusters_key"
+        ),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    subject_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("subjects.id", ondelete="CASCADE"), nullable=False
+    )
+    cluster_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    concept_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    label: Mapped[str] = mapped_column(String(80), nullable=False)
+    example: Mapped[str] = mapped_column(String(240), nullable=False)

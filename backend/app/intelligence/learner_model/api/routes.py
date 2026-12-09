@@ -4,11 +4,14 @@ import uuid
 
 from fastapi import APIRouter, Depends
 
+from app.ai.orchestration.runtime import Runtime
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.learner_model.api.schemas import (
     LearnerModelCalibrationOut,
     LearnerModelCalibrationResponse,
+    LearnerModelClusterOut,
+    LearnerModelClustersResponse,
     LearnerModelExamIn,
     LearnerModelMemoryOut,
     LearnerModelMemoryResponse,
@@ -25,6 +28,7 @@ from app.intelligence.learner_model.service import (
     concept_forgetting,
     hidden_strength,
     interference,
+    misconceptions,
     onboarding,
 )
 
@@ -119,3 +123,32 @@ async def get_interference(
     """Concept pairs in a subject the learner tends to mix up (404 if the subject is not theirs)."""
     rows = await interference.view(db, current_user.id, subject_id)
     return LearnerModelPairsResponse(data=[LearnerModelPairOut(**r) for r in rows])
+
+
+_miscon = [Depends(require_flag("learner_model.misconceptions"))]
+
+
+@router.get(
+    "/subjects/{subject_id}/misconceptions",
+    response_model=LearnerModelClustersResponse,
+    dependencies=_miscon,
+)
+async def get_misconceptions(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> LearnerModelClustersResponse:
+    """Groups of concepts the learner mixes up, with labels where they have been written."""
+    rows = await misconceptions.view(db, current_user.id, subject_id)
+    return LearnerModelClustersResponse(data=[LearnerModelClusterOut(**r) for r in rows])
+
+
+@router.post(
+    "/subjects/{subject_id}/misconceptions/refresh",
+    response_model=LearnerModelClustersResponse,
+    dependencies=_miscon,
+)
+async def refresh_misconceptions(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> LearnerModelClustersResponse:
+    """Ask the model to name groups with no label yet. They stay unnamed if no model answers."""
+    rows = await misconceptions.refresh(db, runtime, current_user.id, subject_id)
+    return LearnerModelClustersResponse(data=[LearnerModelClusterOut(**r) for r in rows])

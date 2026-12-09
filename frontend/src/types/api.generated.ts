@@ -4806,6 +4806,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/misconceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Misconceptions
+         * @description Groups of concepts the learner mixes up, with labels where they have been written.
+         */
+        get: operations["get_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/misconceptions/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Misconceptions
+         * @description Ask the model to name groups with no label yet. They stay unnamed if no model answers.
+         */
+        post: operations["refresh_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7549,6 +7589,34 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["LearnerModelCalibrationOut"];
+        };
+        /** LearnerModelClusterConceptOut */
+        LearnerModelClusterConceptOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** LearnerModelClusterOut */
+        LearnerModelClusterOut: {
+            /** Key */
+            key: string;
+            /** Concepts */
+            concepts: components["schemas"]["LearnerModelClusterConceptOut"][];
+            /** Label */
+            label: string | null;
+            /** Example */
+            example: string | null;
+        };
+        /** LearnerModelClustersResponse */
+        LearnerModelClustersResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelClusterOut"][];
         };
         /** LearnerModelExamIn */
         LearnerModelExamIn: {
@@ -24457,6 +24525,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelPairsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelClustersResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelClustersResponse"];
                 };
             };
             /** @description Validation Error */

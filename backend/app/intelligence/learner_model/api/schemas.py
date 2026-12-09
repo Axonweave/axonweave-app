@@ -99,3 +99,20 @@ class LearnerModelPairOut(BaseModel):
 class LearnerModelPairsResponse(BaseModel):
     success: bool = True
     data: list[LearnerModelPairOut]
+
+
+class LearnerModelClusterConceptOut(BaseModel):
+    id: str
+    name: str
+
+
+class LearnerModelClusterOut(BaseModel):
+    key: str
+    concepts: list[LearnerModelClusterConceptOut]
+    label: str | None  # null until a model has named the group
+    example: str | None
+
+
+class LearnerModelClustersResponse(BaseModel):
+    success: bool = True
+    data: list[LearnerModelClusterOut]

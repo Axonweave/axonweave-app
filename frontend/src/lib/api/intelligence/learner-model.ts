@@ -54,3 +54,21 @@ export const interferenceApi = {
       )
       .then((r) => r.data),
 };
+
+export type MisconceptionCluster = components["schemas"]["LearnerModelClusterOut"];
+
+export const misconceptionApi = {
+  list: (subjectId: string) =>
+    api
+      .get<MisconceptionCluster[]>(
+        `/intelligence/learner_model/subjects/${encodeURIComponent(subjectId)}/misconceptions`,
+      )
+      .then((r) => r.data),
+  refresh: (subjectId: string) =>
+    api
+      .post<MisconceptionCluster[]>(
+        `/intelligence/learner_model/subjects/${encodeURIComponent(subjectId)}/misconceptions/refresh`,
+        {},
+      )
+      .then((r) => r.data),
+};

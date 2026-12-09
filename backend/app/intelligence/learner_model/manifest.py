@@ -11,5 +11,6 @@ MANIFEST = Manifest(
         "learner_model.hidden_strength",
         "learner_model.concept_forgetting",
         "learner_model.interference",
+        "learner_model.misconceptions",
     ),
 )

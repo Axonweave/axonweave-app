@@ -188,5 +188,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.misconceptions": {
+    "enabled": false,
+    "description": "Groups the concepts a learner mixes up and has the model name each group with one example.",
+    "risk": "Uses the AI provider (counts toward the daily quota); only concept names are sent.",
+    "requires": [
+      "learner_model.interference"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
