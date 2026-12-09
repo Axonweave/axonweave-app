@@ -7,6 +7,7 @@ to the subject and concept the learner was working on. The learner can delete al
 
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     Boolean,
@@ -19,12 +20,14 @@ from sqlalchemy import (
     String,
     func,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base, UUIDPrimaryKeyMixin
 
 # Same vocabulary as app/learner_lab/contracts.py (copied: the lab never imports the app).
+# Reference list of the first eight ideas' kinds. The allowed kinds are now kept in the signal
+# registry (app/intelligence/shared/signals.py), not in a database constraint.
 LEARNER_EVENT_KINDS = (
     "answer",
     "recall",
@@ -34,7 +37,7 @@ LEARNER_EVENT_KINDS = (
     "session_end",
     "revision_open",
 )
-LEARNER_EVENT_SOURCES = ("quiz", "flashcard", "tutor", "revision_studio", "doubt_popup")
+LEARNER_EVENT_SOURCES = ("quiz", "flashcard", "tutor", "revision_studio", "doubt_popup", "app")
 MAX_LATENCY_MS = 3_600_000  # an hour: anything longer is not a response time
 MAX_HINTS = 20
 
@@ -46,10 +49,6 @@ def _sql(values: tuple[str, ...]) -> str:
 class LearnerEvent(UUIDPrimaryKeyMixin, Base):
     __tablename__ = "learner_events"
     __table_args__ = (
-        CheckConstraint(f"kind IN ({_sql(LEARNER_EVENT_KINDS)})", name="ck_learner_events_kind"),
-        CheckConstraint(
-            f"source IN ({_sql(LEARNER_EVENT_SOURCES)})", name="ck_learner_events_source"
-        ),
         CheckConstraint(
             f"latency_ms IS NULL OR (latency_ms >= 0 AND latency_ms <= {MAX_LATENCY_MS})",
             name="ck_learner_events_latency",
@@ -80,6 +79,8 @@ class LearnerEvent(UUIDPrimaryKeyMixin, Base):
     correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
     difficulty: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Ids, counts and short tokens only (never free text); keys are checked per kind in code.
+    meta: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     hints_used: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

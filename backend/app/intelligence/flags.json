@@ -66,5 +66,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "usage_signals.events": {
+    "enabled": false,
+    "description": "Records how the app is used (screens, sessions, tutor activity counts, doubt use, study mode), never what was typed.",
+    "risk": "Stores behaviour data; needs the learner's consent and honours per-signal switches.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

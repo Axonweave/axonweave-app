@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useFlags } from "../shared/use-flags";
 import {
   learnerLabApi,
   type LearnerLabProfile,
@@ -14,6 +15,7 @@ import {
  *  tracking. Shown only when the server has the feature switched on. */
 export function StudyTrackingCard() {
   const { toast } = useToast();
+  const { isOn } = useFlags();
   const [settings, setSettings] = useState<LearnerLabSettings | null>(null);
   const [profile, setProfile] = useState<LearnerLabProfile | null>(null);
   const [busy, setBusy] = useState(false);
@@ -46,7 +48,7 @@ export function StudyTrackingCard() {
     };
   }, []);
 
-  if (!settings || !settings.available) return null;
+  if (!isOn("learner_lab.event_log") || !settings || !settings.available) return null;
 
   async function toggle(next: boolean) {
     setBusy(true);

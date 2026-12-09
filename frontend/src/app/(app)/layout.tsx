@@ -9,6 +9,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { LoadingPage } from "@/components/ui/loading";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/features/learning-spaces/command-palette";
+import { IntelligenceProvider } from "@/features/intelligence/shared/intelligence-provider";
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthContext();
@@ -46,6 +47,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
 
       <Toaster />
       <CommandPalette />
+      <IntelligenceProvider />
     </div>
   );
 }

@@ -4469,6 +4469,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/usage_signals/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Events
+         * @description Usage marks from the browser. Stores nothing unless the learner has allowed tracking and the
+         *     signal is on; never stores free text.
+         */
+        post: operations["post_events_api_v1_intelligence_usage_signals_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Signals
+         * @description Every signal the app can record, and whether this learner has it switched on.
+         */
+        get: operations["get_signals_api_v1_intelligence_usage_signals_signals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -6933,7 +6974,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup";
+            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup" | "app";
             /** Subject Id */
             subject_id?: string | null;
             /** Concept Id */
@@ -8937,6 +8978,11 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["RecommendationOut"];
+        };
+        /** RecordedOut */
+        RecordedOut: {
+            /** Recorded */
+            recorded: number;
         };
         /**
          * RegenerateCardsRequest
@@ -11807,6 +11853,78 @@ export interface components {
             pricing_version: string | null;
             /** Duration Ms */
             duration_ms: number | null;
+        };
+        /** UsageSignalsBatchIn */
+        UsageSignalsBatchIn: {
+            /** Events */
+            events: components["schemas"]["UsageSignalsEventIn"][];
+        };
+        /** UsageSignalsBatchResponse */
+        UsageSignalsBatchResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["RecordedOut"];
+        };
+        /** UsageSignalsEventIn */
+        UsageSignalsEventIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "page_open" | "feature_open" | "session_start" | "session_end" | "session_abandon" | "revision_open" | "doubt" | "hint_request" | "study_mode";
+            /**
+             * Source
+             * @default app
+             * @enum {string}
+             */
+            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup" | "app";
+            /** Subject Id */
+            subject_id?: string | null;
+            /** Concept Id */
+            concept_id?: string | null;
+            /** Latency Ms */
+            latency_ms?: number | null;
+            /**
+             * Hints Used
+             * @default 0
+             */
+            hints_used: number;
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            };
+        };
+        /** UsageSignalsListOut */
+        UsageSignalsListOut: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Signals */
+            signals: components["schemas"]["UsageSignalsSignalOut"][];
+        };
+        /** UsageSignalsListResponse */
+        UsageSignalsListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsListOut"];
+        };
+        /** UsageSignalsSignalOut */
+        UsageSignalsSignalOut: {
+            /** Key */
+            key: string;
+            /** Description */
+            description: string;
+            /** Module */
+            module: string;
+            /** On */
+            on: boolean;
+            /** Kinds */
+            kinds: string[];
         };
         /** UsageSummaryOut */
         UsageSummaryOut: {
@@ -23074,6 +23192,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerLabNudgeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_events_api_v1_intelligence_usage_signals_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UsageSignalsBatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsBatchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_signals_api_v1_intelligence_usage_signals_signals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsListResponse"];
                 };
             };
             /** @description Validation Error */

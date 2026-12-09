@@ -28,8 +28,8 @@ from app.intelligence.learner_lab.data.models import LearnerEvent
 from app.intelligence.learner_lab.data.repository import LearnerEventRepository
 from app.intelligence.learner_lab.service.errors import (
     LearnerEventsRateLimitedError,
-    LearnerEventTargetNotFoundError,
 )
+from app.intelligence.usage_signals.service.recorder import UsageEvent, record_events
 
 EVENT_LOG_FLAG = "learner_lab.event_log"
 EVENTS_PER_MINUTE = 20  # batches one learner may send per minute
@@ -108,31 +108,18 @@ class LearnerEventService:
             await get_rate_limiter().check(f"learner:events:{user_id}", EVENTS_PER_MINUTE, 60)
         except HTTPException:
             raise LearnerEventsRateLimitedError from None
-        enabled, _ = await self._repo.tracking(user_id)
-        if not enabled:
-            return 0
-        for subject_id in {e.subject_id for e in events if e.subject_id}:
-            if not await self._repo.owns_subject(user_id, subject_id):
-                raise LearnerEventTargetNotFoundError
-        for concept_id in {e.concept_id for e in events if e.concept_id}:
-            if not await self._repo.owns_concept(user_id, concept_id):
-                raise LearnerEventTargetNotFoundError
-        stored = await self._repo.add_many(
-            [
-                {
-                    "user_id": user_id,
-                    "subject_id": e.subject_id,
-                    "concept_id": e.concept_id,
-                    "kind": e.kind,
-                    "source": e.source,
-                    "latency_ms": e.latency_ms,
-                    "hints_used": e.hints_used,
-                }
-                for e in events
-            ]
-        )
-        await self._db.commit()
-        return stored
+        events_in = [
+            UsageEvent(
+                kind=e.kind,
+                source=e.source,
+                subject_id=e.subject_id,
+                concept_id=e.concept_id,
+                latency_ms=e.latency_ms,
+                hints_used=e.hints_used,
+            )
+            for e in events
+        ]
+        return await record_events(self._db, user_id, events_in, strict=True)
 
     async def delete_all(self, user_id: uuid.UUID) -> int:
         deleted = await self._repo.delete_all(user_id)

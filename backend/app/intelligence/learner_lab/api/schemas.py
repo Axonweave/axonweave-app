@@ -18,7 +18,7 @@ from app.intelligence.learner_lab.data.models import (
 # What the browser may report. Answers and recalls come only from the server, where the result is
 # known, so a browser cannot invent them.
 ClientKind = Literal["session_start", "session_end", "revision_open", "doubt", "hint_request"]
-EventSource = Literal["quiz", "flashcard", "tutor", "revision_studio", "doubt_popup"]
+EventSource = Literal["quiz", "flashcard", "tutor", "revision_studio", "doubt_popup", "app"]
 assert set(EventSource.__args__) == set(LEARNER_EVENT_SOURCES)  # type: ignore[attr-defined]
 
 MAX_BATCH = 50

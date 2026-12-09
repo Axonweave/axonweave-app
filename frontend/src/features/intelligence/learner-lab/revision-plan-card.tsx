@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useFlags } from "../shared/use-flags";
 import { learnerLabApi, type LearnerLabPlan } from "@/lib/api/intelligence/learner-lab";
 
 const CHOICES = [10, 20, 30, 60];
@@ -9,26 +10,13 @@ const CHOICES = [10, 20, 30, 60];
 /** "I have N minutes": what to revise in that time, from what you have practised. Read-only; it
  *  does not schedule anything. Hidden unless the server has Learner Lab switched on. */
 export function RevisionPlanCard({ subjectId }: { subjectId: string }) {
-  const [available, setAvailable] = useState(false);
+  const { isOn } = useFlags();
   const [minutes, setMinutes] = useState(20);
   const [plan, setPlan] = useState<LearnerLabPlan | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    let live = true;
-    learnerLabApi
-      .settings()
-      .then((s) => {
-        if (live) setAvailable(s.available);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  if (!available) return null;
+  if (!isOn("learner_lab.revision_plan")) return null;
 
   async function run() {
     setBusy(true);

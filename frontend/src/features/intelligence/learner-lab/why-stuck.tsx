@@ -1,31 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useFlags } from "../shared/use-flags";
 import { learnerLabApi, type LearnerLabDiagnosis } from "@/lib/api/intelligence/learner-lab";
 
 /** "Why might I be stuck?": earlier concepts worth checking, from the prerequisite links. Shown
  *  only when the server has Learner Lab switched on; the answer is a list of possibilities. */
 export function WhyStuck({ subjectId, nodeId }: { subjectId: string; nodeId: string }) {
-  const [available, setAvailable] = useState(false);
+  const { isOn } = useFlags();
   const [result, setResult] = useState<LearnerLabDiagnosis | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    let live = true;
-    learnerLabApi
-      .settings()
-      .then((s) => {
-        if (live) setAvailable(s.available);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  if (!available) return null;
+  if (!isOn("learner_lab.diagnosis")) return null;
 
   async function run() {
     setBusy(true);

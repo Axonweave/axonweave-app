@@ -16,15 +16,26 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/api/intelligence/learner-lab", () => ({ learnerLabApi: api }));
 
+const flags = vi.hoisted(() => ({ on: new Set<string>() }));
+vi.mock("../shared/use-flags", () => ({
+  useFlags: () => ({ isOn: (k: string) => flags.on.has(k), ready: true }),
+}));
+
 const off = { available: false, tracking_enabled: false, decided: false, event_count: 0 };
 const on = { available: true, tracking_enabled: false, decided: false, event_count: 0 };
 
 beforeEach(() => {
   Object.values(api).forEach((f) => f.mockReset());
+  flags.on = new Set([
+    "learner_lab.event_log",
+    "learner_lab.diagnosis",
+    "learner_lab.revision_plan",
+  ]);
 });
 
 describe("StudyTrackingCard", () => {
   it("renders nothing while the feature is off on the server", async () => {
+    flags.on.clear();
     api.settings.mockResolvedValue(off);
     const { container } = render(<StudyTrackingCard />);
     await waitFor(() => expect(api.settings).toHaveBeenCalled());
@@ -50,10 +61,9 @@ describe("StudyTrackingCard", () => {
 });
 
 describe("WhyStuck", () => {
-  it("is hidden when the feature is off", async () => {
-    api.settings.mockResolvedValue(off);
+  it("is hidden when the feature is off", () => {
+    flags.on.clear();
     const { container } = render(<WhyStuck subjectId="s" nodeId="n" />);
-    await waitFor(() => expect(api.settings).toHaveBeenCalled());
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -82,10 +92,9 @@ describe("WhyStuck", () => {
 });
 
 describe("RevisionPlanCard", () => {
-  it("is hidden when the feature is off", async () => {
-    api.settings.mockResolvedValue(off);
+  it("is hidden when the feature is off", () => {
+    flags.on.clear();
     const { container } = render(<RevisionPlanCard subjectId="s" />);
-    await waitFor(() => expect(api.settings).toHaveBeenCalled());
     expect(container).toBeEmptyDOMElement();
   });
 

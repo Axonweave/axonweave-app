@@ -238,6 +238,13 @@ async def send_message(
             model_id=data.model_id,
             answer_mode=data.answer_mode,
         )
+        await record_study_event(
+            db,
+            current_user.id,
+            kind="tutor_message",
+            source="tutor",
+            meta={"chars": len(data.content)},
+        )
         return await _stream(service, runtime, factory, current_user, prepared, started)
     result = await service.send_message(
         user=current_user,
@@ -245,6 +252,13 @@ async def send_message(
         content=data.content,
         model_id=data.model_id,
         answer_mode=data.answer_mode,
+    )
+    await record_study_event(
+        db,
+        current_user.id,
+        kind="tutor_message",
+        source="tutor",
+        meta={"chars": len(data.content)},
     )
     return JSONResponse(status_code=201, content=jsonable_encoder(_result_response(result)))
 
@@ -309,7 +323,13 @@ async def clear_doubt(
         quick_action=data.quick_action,
         history=[(t.role, t.content) for t in data.history],
     )
-    await record_study_event(db, current_user.id, kind="doubt", source="doubt_popup")
+    await record_study_event(
+        db,
+        current_user.id,
+        kind="doubt",
+        source="doubt_popup",
+        meta={"style": data.quick_action} if data.quick_action else None,
+    )
     return StreamingResponse(
         doubt_events(runtime, factory, prepared, started),
         media_type="text/event-stream",

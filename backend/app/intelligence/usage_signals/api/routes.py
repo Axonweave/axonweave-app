@@ -1,0 +1,56 @@
+"""usage_signals endpoints, under /api/v1/intelligence/usage_signals. Behind the
+`usage_signals.events` flag (404 while off)."""
+
+from fastapi import APIRouter, Depends
+
+from app.core.dependencies import ActiveUser, DbSession
+from app.intelligence.flags import require_flag
+from app.intelligence.shared.consent import get_consent
+from app.intelligence.shared.schemas import RecordedOut
+from app.intelligence.shared.signals import all_signals, kinds_for_signal
+from app.intelligence.usage_signals.api.schemas import (
+    UsageSignalsBatchIn,
+    UsageSignalsBatchResponse,
+    UsageSignalsListOut,
+    UsageSignalsListResponse,
+    UsageSignalsSignalOut,
+)
+from app.intelligence.usage_signals.service.recorder import UsageEvent, record_batch
+
+router = APIRouter(
+    prefix="/usage_signals",
+    tags=["usage_signals"],
+    dependencies=[Depends(require_flag("usage_signals.events"))],
+)
+
+
+@router.post("/events", response_model=UsageSignalsBatchResponse)
+async def post_events(
+    body: UsageSignalsBatchIn, current_user: ActiveUser, db: DbSession
+) -> UsageSignalsBatchResponse:
+    """Usage marks from the browser. Stores nothing unless the learner has allowed tracking and the
+    signal is on; never stores free text."""
+    events = [UsageEvent(**e.model_dump()) for e in body.events]
+    stored = await record_batch(db, current_user.id, events)
+    return UsageSignalsBatchResponse(data=RecordedOut(recorded=stored))
+
+
+@router.get("/signals", response_model=UsageSignalsListResponse)
+async def get_signals(current_user: ActiveUser, db: DbSession) -> UsageSignalsListResponse:
+    """Every signal the app can record, and whether this learner has it switched on."""
+    consent = await get_consent(db, current_user.id)
+    return UsageSignalsListResponse(
+        data=UsageSignalsListOut(
+            tracking_enabled=consent.tracking,
+            signals=[
+                UsageSignalsSignalOut(
+                    key=s.key,
+                    description=s.description,
+                    module=s.module,
+                    on=s.key not in consent.signals_off,
+                    kinds=kinds_for_signal(s.key),
+                )
+                for s in all_signals()
+            ],
+        )
+    )
