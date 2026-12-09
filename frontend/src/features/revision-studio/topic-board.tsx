@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/revision-studio";
 import { cn } from "@/lib/utils";
 import { CARD_H, CARD_W, computeBoard, edgePoints, readingOrder } from "./board-layout";
+import { FadedText } from "@/features/intelligence/practice/faded-text";
 import { STATE_META, StateTag } from "./state-meta";
 import { useRefetchOnFocus } from "./use-refetch-on-focus";
 
@@ -129,6 +130,7 @@ export function TopicBoard({
   const board = computeBoard(topic.layout_type, topic.notes, topic.edges, topic.sub_topics.length);
   const current = topic.notes.find((n) => n.id === selected) ?? null;
   const cardProps = {
+    subjectId,
     mode,
     revealed,
     saved,
@@ -414,6 +416,7 @@ function BoardLine({
 }
 
 function NoteCard({
+  subjectId,
   note,
   selected,
   mode,
@@ -425,6 +428,7 @@ function NoteCard({
   onReveal,
   onRecall,
 }: {
+  subjectId: string;
   note: StudioNote;
   selected: boolean;
   mode: StudioMode;
@@ -473,7 +477,9 @@ function NoteCard({
           Tap to recall
         </Button>
       ) : (
-        <p className="text-foreground text-sm">{note.body}</p>
+        <p className="text-foreground text-sm">
+          <FadedText subjectId={subjectId} noteId={note.id} body={note.body} />
+        </p>
       )}
       {mode === "recall" && !hidden ? (
         <div className="flex items-center gap-1.5">

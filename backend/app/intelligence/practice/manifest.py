@@ -2,4 +2,6 @@
 
 from app.intelligence.shared.manifest import Manifest
 
-MANIFEST = Manifest(name="practice", version="1.0.0", flags=("practice.personal_review_timing",))
+MANIFEST = Manifest(
+    name="practice", version="1.0.0", flags=("practice.personal_review_timing", "practice.fading")
+)

@@ -7,3 +7,12 @@ export const practiceApi = {
   reviewTiming: () =>
     api.get<ReviewTiming>("/intelligence/practice/review-timing").then((r) => r.data),
 };
+
+export type FadedNote = components["schemas"]["PracticeFadeOut"];
+
+export const fadingApi = {
+  fade: (subjectId: string, noteId: string) =>
+    api
+      .post<FadedNote>("/intelligence/practice/fade", { subject_id: subjectId, note_id: noteId })
+      .then((r) => r.data),
+};

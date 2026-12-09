@@ -4930,6 +4930,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/fade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Fade
+         * @description A Revision Studio note with more words hidden as mastery rises (404 if not the learner's).
+         */
+        post: operations["post_fade_api_v1_intelligence_practice_fade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -8973,6 +8993,44 @@ export interface components {
             folder_id?: string | null;
             /** Chapter Id */
             chapter_id?: string | null;
+        };
+        /** PracticeFadeIn */
+        PracticeFadeIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Note Id
+             * Format: uuid
+             */
+            note_id: string;
+        };
+        /** PracticeFadeOut */
+        PracticeFadeOut: {
+            /** Mastery */
+            mastery: number | null;
+            /** Hidden Words */
+            hidden_words: number;
+            /** Segments */
+            segments: components["schemas"]["PracticeSegmentOut"][];
+        };
+        /** PracticeFadeResponse */
+        PracticeFadeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFadeOut"];
+        };
+        /** PracticeSegmentOut */
+        PracticeSegmentOut: {
+            /** Text */
+            text: string;
+            /** Hidden */
+            hidden: boolean;
         };
         /** PracticeTimingOut */
         PracticeTimingOut: {
@@ -24900,6 +24958,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeTimingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_fade_api_v1_intelligence_practice_fade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFadeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFadeResponse"];
                 };
             };
             /** @description Validation Error */

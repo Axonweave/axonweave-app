@@ -226,5 +226,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.fading": {
+    "enabled": false,
+    "description": "Hides more words of Revision Studio notes as mastery rises; the learner can always reveal them.",
+    "risk": "Low: display only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

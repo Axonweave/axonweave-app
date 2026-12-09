@@ -1,6 +1,8 @@
 """Shapes of the practice endpoints (names prefixed `Practice`)."""
 
-from pydantic import BaseModel
+import uuid
+
+from pydantic import BaseModel, ConfigDict
 
 
 class PracticeTimingOut(BaseModel):
@@ -14,3 +16,26 @@ class PracticeTimingOut(BaseModel):
 class PracticeTimingResponse(BaseModel):
     success: bool = True
     data: PracticeTimingOut
+
+
+class PracticeFadeIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subject_id: uuid.UUID
+    note_id: uuid.UUID
+
+
+class PracticeSegmentOut(BaseModel):
+    text: str
+    hidden: bool
+
+
+class PracticeFadeOut(BaseModel):
+    mastery: float | None
+    hidden_words: int
+    segments: list[PracticeSegmentOut]
+
+
+class PracticeFadeResponse(BaseModel):
+    success: bool = True
+    data: PracticeFadeOut
