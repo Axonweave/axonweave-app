@@ -85,3 +85,17 @@ class LearnerModelMemoryOut(BaseModel):
 class LearnerModelMemoryResponse(BaseModel):
     success: bool = True
     data: list[LearnerModelMemoryOut]
+
+
+class LearnerModelPairOut(BaseModel):
+    a_id: str
+    a_name: str
+    b_id: str
+    b_name: str
+    similarity: float
+    together: int  # times errors on both fell close together
+
+
+class LearnerModelPairsResponse(BaseModel):
+    success: bool = True
+    data: list[LearnerModelPairOut]

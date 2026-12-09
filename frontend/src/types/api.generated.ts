@@ -4786,6 +4786,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/interference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Interference
+         * @description Concept pairs in a subject the learner tends to mix up (404 if the subject is not theirs).
+         */
+        get: operations["get_interference_api_v1_intelligence_learner_model_subjects__subject_id__interference_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/flags": {
         parameters: {
             query?: never;
@@ -7607,6 +7627,31 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["LearnerModelOnboardingOut"];
+        };
+        /** LearnerModelPairOut */
+        LearnerModelPairOut: {
+            /** A Id */
+            a_id: string;
+            /** A Name */
+            a_name: string;
+            /** B Id */
+            b_id: string;
+            /** B Name */
+            b_name: string;
+            /** Similarity */
+            similarity: number;
+            /** Together */
+            together: number;
+        };
+        /** LearnerModelPairsResponse */
+        LearnerModelPairsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelPairOut"][];
         };
         /** LearnerModelStrengthOut */
         LearnerModelStrengthOut: {
@@ -24379,6 +24424,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelMemoryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interference_api_v1_intelligence_learner_model_subjects__subject_id__interference_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelPairsResponse"];
                 };
             };
             /** @description Validation Error */

@@ -15,6 +15,8 @@ from app.intelligence.learner_model.api.schemas import (
     LearnerModelOnboardingIn,
     LearnerModelOnboardingOut,
     LearnerModelOnboardingResponse,
+    LearnerModelPairOut,
+    LearnerModelPairsResponse,
     LearnerModelStrengthOut,
     LearnerModelStrengthsResponse,
 )
@@ -22,6 +24,7 @@ from app.intelligence.learner_model.service import (
     calibration,
     concept_forgetting,
     hidden_strength,
+    interference,
     onboarding,
 )
 
@@ -103,3 +106,16 @@ async def get_concept_memory(current_user: ActiveUser, db: DbSession) -> Learner
     """Predicted recall per concept, from the learner's flashcard review schedule."""
     rows = await concept_forgetting.view(db, current_user.id)
     return LearnerModelMemoryResponse(data=[LearnerModelMemoryOut(**r) for r in rows])
+
+
+@router.get(
+    "/subjects/{subject_id}/interference",
+    response_model=LearnerModelPairsResponse,
+    dependencies=[Depends(require_flag("learner_model.interference"))],
+)
+async def get_interference(
+    subject_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> LearnerModelPairsResponse:
+    """Concept pairs in a subject the learner tends to mix up (404 if the subject is not theirs)."""
+    rows = await interference.view(db, current_user.id, subject_id)
+    return LearnerModelPairsResponse(data=[LearnerModelPairOut(**r) for r in rows])

@@ -43,3 +43,14 @@ export const conceptMemoryApi = {
   list: () =>
     api.get<ConceptMemory[]>("/intelligence/learner_model/concept-memory").then((r) => r.data),
 };
+
+export type ConfusablePair = components["schemas"]["LearnerModelPairOut"];
+
+export const interferenceApi = {
+  pairs: (subjectId: string) =>
+    api
+      .get<ConfusablePair[]>(
+        `/intelligence/learner_model/subjects/${encodeURIComponent(subjectId)}/interference`,
+      )
+      .then((r) => r.data),
+};

@@ -180,5 +180,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "learner_model.interference": {
+    "enabled": false,
+    "description": "Warns about pairs of similar concepts the learner keeps getting wrong together.",
+    "risk": "Low: read-only, minimum evidence before showing.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { OverviewMap } from "./overview-map";
 import { Recap } from "./recap";
 import { SessionRunner } from "./session-runner";
+import { MixUpPairs } from "@/features/intelligence/learner-model/mixup-pairs";
 import { RevisionPlanCard } from "@/features/intelligence/learner-lab/revision-plan-card";
 import { TopicBoard, type StudioMode } from "./topic-board";
 import { useRefetchOnFocus } from "./use-refetch-on-focus";
@@ -222,6 +223,7 @@ export function RevisionStudio({
       ) : null}
 
       <RevisionPlanCard subjectId={subjectId} />
+      <MixUpPairs subjectId={subjectId} />
 
       <OverviewMap overview={overview} selectedId={selected} onOpen={open} />
 
