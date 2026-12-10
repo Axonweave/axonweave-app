@@ -217,3 +217,13 @@ class PracticeFormatOut(BaseModel):
 class PracticeFormatResponse(BaseModel):
     success: bool = True
     data: PracticeFormatOut
+
+
+class PracticeVivaQuestionOut(BaseModel):
+    concept: str
+    question: str
+
+
+class PracticeVivaResponse(BaseModel):
+    success: bool = True
+    data: PracticeVivaQuestionOut

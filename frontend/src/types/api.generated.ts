@@ -5299,6 +5299,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/viva/question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Viva Question
+         * @description One spoken-exam question about one of the learner's concepts (404 if not theirs). The
+         *     answer is marked by the teach-back endpoint; no audio is stored or sent.
+         */
+        post: operations["post_viva_question_api_v1_intelligence_practice_viva_question_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -10011,6 +10032,22 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeTimingOut"];
+        };
+        /** PracticeVivaQuestionOut */
+        PracticeVivaQuestionOut: {
+            /** Concept */
+            concept: string;
+            /** Question */
+            question: string;
+        };
+        /** PracticeVivaResponse */
+        PracticeVivaResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeVivaQuestionOut"];
         };
         /**
          * PreferencesIn
@@ -26774,6 +26811,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeFormatResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_viva_question_api_v1_intelligence_practice_viva_question_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeVivaResponse"];
                 };
             };
             /** @description Validation Error */

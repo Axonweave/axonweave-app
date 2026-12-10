@@ -487,5 +487,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.voice_viva": {
+    "enabled": false,
+    "description": "A spoken oral exam on a concept: the app asks, the learner answers aloud or by typing, then gets feedback.",
+    "risk": "Calls the AI provider; audio is handled only by the browser's own speech recognition and is never stored or sent.",
+    "requires": [
+      "tutor_policy.teach_back"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

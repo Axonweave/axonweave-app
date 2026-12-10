@@ -107,3 +107,12 @@ export type StudyFormat = components["schemas"]["PracticeFormatOut"];
 export const formatApi = {
   get: () => api.get<StudyFormat>("/intelligence/practice/format").then((r) => r.data),
 };
+
+export type VivaQuestion = components["schemas"]["PracticeVivaQuestionOut"];
+
+export const vivaApi = {
+  question: (conceptId: string) =>
+    api
+      .post<VivaQuestion>("/intelligence/practice/viva/question", { concept_id: conceptId })
+      .then((r) => r.data),
+};

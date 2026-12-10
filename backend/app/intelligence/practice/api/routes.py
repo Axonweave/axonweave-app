@@ -44,6 +44,8 @@ from app.intelligence.practice.api.schemas import (
     PracticeStreakResponse,
     PracticeTimingOut,
     PracticeTimingResponse,
+    PracticeVivaQuestionOut,
+    PracticeVivaResponse,
 )
 from app.intelligence.practice.service import (
     adaptive_quiz,
@@ -58,6 +60,7 @@ from app.intelligence.practice.service import (
     spot_mistake,
     streak_recovery,
     thinking_ratio,
+    voice_viva,
 )
 
 router = APIRouter(prefix="/practice", tags=["practice"])
@@ -282,3 +285,17 @@ async def get_format(current_user: ActiveUser, db: DbSession) -> PracticeFormatR
     return PracticeFormatResponse(
         data=PracticeFormatOut(**await format_bandit.view(db, current_user.id))
     )
+
+
+@router.post(
+    "/viva/question",
+    response_model=PracticeVivaResponse,
+    dependencies=[Depends(require_flag("practice.voice_viva"))],
+)
+async def post_viva_question(
+    body: PracticeFlawIn, current_user: ActiveUser, db: DbSession, runtime: Runtime
+) -> PracticeVivaResponse:
+    """One spoken-exam question about one of the learner's concepts (404 if not theirs). The
+    answer is marked by the teach-back endpoint; no audio is stored or sent."""
+    data = await voice_viva.ask(db, runtime, current_user.id, body.concept_id)
+    return PracticeVivaResponse(data=PracticeVivaQuestionOut(**data))
