@@ -9,5 +9,6 @@ MANIFEST = Manifest(
         "social.rooms",
         "social.challenges",
         "social.shared_maps",
+        "social.mentor_digest",
     ),
 )

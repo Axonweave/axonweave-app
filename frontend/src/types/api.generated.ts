@@ -5952,6 +5952,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/social/mentor-digest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Digests
+         * @description The learner's active mentor links.
+         */
+        get: operations["get_digests_api_v1_intelligence_social_mentor_digest_get"];
+        put?: never;
+        /**
+         * Post Digest
+         * @description Share this week's doubts as titles and a status only (never text). The learner triggers it;
+         *     the token is returned once and expires.
+         */
+        post: operations["post_digest_api_v1_intelligence_social_mentor_digest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/mentor-digest/{digest_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Digest
+         * @description Revoke a mentor link.
+         */
+        delete: operations["delete_digest_api_v1_intelligence_social_mentor_digest__digest_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/mentor-digest/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Digest View
+         * @description The digest for a signed-in holder of a valid token (404 otherwise).
+         */
+        post: operations["post_digest_view_api_v1_intelligence_social_mentor_digest_view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -13618,6 +13683,77 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["SocialChallengeOut"];
+        };
+        /** SocialDigestItemOut */
+        SocialDigestItemOut: {
+            /** Title */
+            title: string;
+            /** Status */
+            status: string;
+            /** Doubts */
+            doubts: number;
+        };
+        /** SocialDigestListResponse */
+        SocialDigestListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialDigestOut"][];
+        };
+        /** SocialDigestOut */
+        SocialDigestOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Open */
+            open: number;
+            /** Token */
+            token: string | null;
+        };
+        /** SocialDigestResponse */
+        SocialDigestResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialDigestOut"];
+        };
+        /** SocialDigestViewOut */
+        SocialDigestViewOut: {
+            /** Open */
+            open: number;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Items */
+            items: components["schemas"]["SocialDigestItemOut"][];
+        };
+        /** SocialDigestViewResponse */
+        SocialDigestViewResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialDigestViewOut"];
         };
         /** SocialMapCreateIn */
         SocialMapCreateIn: {
@@ -29427,6 +29563,136 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SocialMapSnapshotResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_digests_api_v1_intelligence_social_mentor_digest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_digest_api_v1_intelligence_social_mentor_digest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_digest_api_v1_intelligence_social_mentor_digest__digest_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                digest_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_digest_view_api_v1_intelligence_social_mentor_digest_view_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapViewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestViewResponse"];
                 };
             };
             /** @description Validation Error */

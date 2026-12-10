@@ -178,3 +178,38 @@ class SocialMapSnapshotOut(BaseModel):
 class SocialMapSnapshotResponse(BaseModel):
     success: bool = True
     data: SocialMapSnapshotOut
+
+
+class SocialDigestOut(BaseModel):
+    id: uuid.UUID
+    created_at: dt.datetime
+    expires_at: dt.datetime
+    open: int  # doubts still open when it was made
+    token: str | None  # shown once, when the link is made
+
+
+class SocialDigestResponse(BaseModel):
+    success: bool = True
+    data: SocialDigestOut
+
+
+class SocialDigestListResponse(BaseModel):
+    success: bool = True
+    data: list[SocialDigestOut]
+
+
+class SocialDigestItemOut(BaseModel):
+    title: str  # the conversation title; never the answer or the learner's words
+    status: str  # "open", "tried" or "cleared"
+    doubts: int
+
+
+class SocialDigestViewOut(BaseModel):
+    open: int
+    expires_at: dt.datetime
+    items: list[SocialDigestItemOut]
+
+
+class SocialDigestViewResponse(BaseModel):
+    success: bool = True
+    data: SocialDigestViewOut

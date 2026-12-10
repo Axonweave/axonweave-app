@@ -57,3 +57,17 @@ export const mapsApi = {
   view: (token: string) =>
     api.post<SharedMapSnapshot>("/intelligence/social/maps/view", { token }).then((r) => r.data),
 };
+
+export type MentorLink = components["schemas"]["SocialDigestOut"];
+export type MentorDigestView = components["schemas"]["SocialDigestViewOut"];
+
+export const digestApi = {
+  list: () => api.get<MentorLink[]>("/intelligence/social/mentor-digest").then((r) => r.data),
+  create: () => api.post<MentorLink>("/intelligence/social/mentor-digest").then((r) => r.data),
+  revoke: (id: string) =>
+    api.delete<MentorLink[]>(`/intelligence/social/mentor-digest/${enc(id)}`).then((r) => r.data),
+  view: (token: string) =>
+    api
+      .post<MentorDigestView>("/intelligence/social/mentor-digest/view", { token })
+      .then((r) => r.data),
+};

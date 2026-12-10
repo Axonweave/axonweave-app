@@ -14,6 +14,11 @@ from app.intelligence.social.api.schemas import (
     SocialChallengeListResponse,
     SocialChallengeOut,
     SocialChallengeResponse,
+    SocialDigestListResponse,
+    SocialDigestOut,
+    SocialDigestResponse,
+    SocialDigestViewOut,
+    SocialDigestViewResponse,
     SocialMapCreateIn,
     SocialMapListResponse,
     SocialMapOut,
@@ -30,7 +35,7 @@ from app.intelligence.social.api.schemas import (
     SocialRoomOut,
     SocialRoomResponse,
 )
-from app.intelligence.social.service import challenges, rooms, shared_maps
+from app.intelligence.social.service import challenges, mentor_digest, rooms, shared_maps
 
 router = APIRouter(prefix="/social", tags=["social"])
 _rooms = [Depends(require_flag("social.rooms"))]
@@ -196,3 +201,45 @@ async def post_map_view(
     """The shared snapshot for a signed-in holder of a valid token (404 otherwise)."""
     data = await shared_maps.view(db, body.token)
     return SocialMapSnapshotResponse(data=SocialMapSnapshotOut.model_validate(data))
+
+
+_digest = [Depends(require_flag("social.mentor_digest"))]
+
+
+@router.get("/mentor-digest", response_model=SocialDigestListResponse, dependencies=_digest)
+async def get_digests(current_user: ActiveUser, db: DbSession) -> SocialDigestListResponse:
+    """The learner's active mentor links."""
+    return SocialDigestListResponse(
+        data=[SocialDigestOut(**d) for d in await mentor_digest.mine(db, current_user.id)]
+    )
+
+
+@router.post("/mentor-digest", response_model=SocialDigestResponse, dependencies=_digest)
+async def post_digest(current_user: ActiveUser, db: DbSession) -> SocialDigestResponse:
+    """Share this week's doubts as titles and a status only (never text). The learner triggers it;
+    the token is returned once and expires."""
+    return SocialDigestResponse(
+        data=SocialDigestOut(**await mentor_digest.create(db, current_user.id))
+    )
+
+
+@router.delete(
+    "/mentor-digest/{digest_id}", response_model=SocialDigestListResponse, dependencies=_digest
+)
+async def delete_digest(
+    digest_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> SocialDigestListResponse:
+    """Revoke a mentor link."""
+    await mentor_digest.revoke(db, current_user.id, digest_id)
+    return SocialDigestListResponse(
+        data=[SocialDigestOut(**d) for d in await mentor_digest.mine(db, current_user.id)]
+    )
+
+
+@router.post("/mentor-digest/view", response_model=SocialDigestViewResponse, dependencies=_digest)
+async def post_digest_view(
+    body: SocialMapViewIn, current_user: ActiveUser, db: DbSession
+) -> SocialDigestViewResponse:
+    """The digest for a signed-in holder of a valid token (404 otherwise)."""
+    data = await mentor_digest.view(db, body.token)
+    return SocialDigestViewResponse(data=SocialDigestViewOut.model_validate(data))

@@ -678,5 +678,15 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "social.mentor_digest": {
+    "enabled": false,
+    "description": "A weekly list of open doubts (titles and status only, no text) the learner can share with a mentor through a revocable link.",
+    "risk": "Learner-triggered; shares titles and a status only; expires and can be revoked.",
+    "requires": [
+      "usage_signals.doubted_passages"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

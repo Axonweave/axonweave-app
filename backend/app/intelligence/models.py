@@ -15,6 +15,7 @@ from app.intelligence.practice.data.models import FlawExercise, NoteRewrite
 from app.intelligence.social.data.models import (
     FriendChallenge,
     FriendChallengeResult,
+    MentorDigest,
     SharedMap,
     StudyRoom,
     StudyRoomMember,
@@ -28,6 +29,7 @@ __all__ = [
     "ConceptMilestone",
     "FriendChallenge",
     "FriendChallengeResult",
+    "MentorDigest",
     "SharedMap",
     "StudyRoom",
     "StudyRoomMember",
