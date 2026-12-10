@@ -11,5 +11,6 @@ MANIFEST = Manifest(
         "experience.session_composer",
         "experience.warmup",
         "experience.session_wrapup",
+        "experience.win_moments",
     ),
 )

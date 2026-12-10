@@ -90,3 +90,13 @@ class ExperienceWrapupOut(BaseModel):
 class ExperienceWrapupResponse(BaseModel):
     success: bool = True
     data: ExperienceWrapupOut
+
+
+class ExperienceWinOut(BaseModel):
+    message: str | None  # None when nothing new happened or one was already shown today
+    kind: str | None  # "strong" or "recovered"
+
+
+class ExperienceWinResponse(BaseModel):
+    success: bool = True
+    data: ExperienceWinOut

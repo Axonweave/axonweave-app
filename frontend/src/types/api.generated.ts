@@ -5010,6 +5010,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/win/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Win Check
+         * @description Look for a new mastery milestone; records it and returns at most one message a day.
+         */
+        post: operations["post_win_check_api_v1_intelligence_experience_win_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7250,6 +7270,22 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ExperienceWelcomeOut"];
+        };
+        /** ExperienceWinOut */
+        ExperienceWinOut: {
+            /** Message */
+            message: string | null;
+            /** Kind */
+            kind: string | null;
+        };
+        /** ExperienceWinResponse */
+        ExperienceWinResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWinOut"];
         };
         /** ExperienceWrapupOut */
         ExperienceWrapupOut: {
@@ -26518,6 +26554,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceWrapupResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_win_check_api_v1_intelligence_experience_win_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWinResponse"];
                 };
             };
             /** @description Validation Error */

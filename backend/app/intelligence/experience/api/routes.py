@@ -17,10 +17,12 @@ from app.intelligence.experience.api.schemas import (
     ExperienceWarmupResponse,
     ExperienceWelcomeOut,
     ExperienceWelcomeResponse,
+    ExperienceWinOut,
+    ExperienceWinResponse,
     ExperienceWrapupOut,
     ExperienceWrapupResponse,
 )
-from app.intelligence.experience.service import session, today, warmup, welcome, wrapup
+from app.intelligence.experience.service import session, today, warmup, welcome, win_moments, wrapup
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -100,4 +102,16 @@ async def get_wrapup(current_user: ActiveUser, db: DbSession) -> ExperienceWrapu
             summary=ExperienceSummaryOut(**data["summary"]) if data["summary"] else None,
             next=ExperienceNextOut(**data["next"]) if data["next"] else None,
         )
+    )
+
+
+@router.post(
+    "/win/check",
+    response_model=ExperienceWinResponse,
+    dependencies=[Depends(require_flag("experience.win_moments"))],
+)
+async def post_win_check(current_user: ActiveUser, db: DbSession) -> ExperienceWinResponse:
+    """Look for a new mastery milestone; records it and returns at most one message a day."""
+    return ExperienceWinResponse(
+        data=ExperienceWinOut(**await win_moments.check(db, current_user.id))
     )

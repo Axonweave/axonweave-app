@@ -554,5 +554,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.win_moments": {
+    "enabled": false,
+    "description": "A quiet message when a topic first reaches strong or a weak concept is recovered; at most once a day.",
+    "risk": "Writes milestone rows; never triggered by time spent.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

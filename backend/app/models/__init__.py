@@ -1,6 +1,7 @@
 # Import all models so Alembic autogenerate sees the full metadata.
 from app.intelligence.models import (
     CalendarBlock,
+    ConceptMilestone,
     DoubtCheck,
     DoubtedPassage,
     FlawExercise,
@@ -91,6 +92,7 @@ __all__ = [
     "MisconceptionCluster",
     "SubjectExam",
     "CalendarBlock",
+    "ConceptMilestone",
     "DoubtCheck",
     "FlawExercise",
     "NoteRewrite",

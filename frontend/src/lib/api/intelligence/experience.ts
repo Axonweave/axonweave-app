@@ -33,3 +33,9 @@ export type Wrapup = components["schemas"]["ExperienceWrapupOut"];
 export const wrapupApi = {
   get: () => api.get<Wrapup>("/intelligence/experience/wrapup").then((r) => r.data),
 };
+
+export type WinMoment = components["schemas"]["ExperienceWinOut"];
+
+export const winApi = {
+  check: () => api.post<WinMoment>("/intelligence/experience/win/check").then((r) => r.data),
+};
