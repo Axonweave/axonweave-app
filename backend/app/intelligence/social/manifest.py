@@ -8,5 +8,6 @@ MANIFEST = Manifest(
     flags=(
         "social.rooms",
         "social.challenges",
+        "social.shared_maps",
     ),
 )

@@ -38,3 +38,22 @@ export const challengesApi = {
       .post<ChallengeAnswer>(`/intelligence/social/challenges/${enc(id)}/answer`, { answers })
       .then((r) => r.data),
 };
+
+export type SharedMapLink = components["schemas"]["SocialMapOut"];
+export type SharedMapSnapshot = components["schemas"]["SocialMapSnapshotOut"];
+
+export const mapsApi = {
+  list: () => api.get<SharedMapLink[]>("/intelligence/social/maps").then((r) => r.data),
+  create: (subjectId: string, includeNotes: boolean, days: number) =>
+    api
+      .post<SharedMapLink>("/intelligence/social/maps", {
+        subject_id: subjectId,
+        include_notes: includeNotes,
+        days,
+      })
+      .then((r) => r.data),
+  revoke: (id: string) =>
+    api.delete<SharedMapLink[]>(`/intelligence/social/maps/${enc(id)}`).then((r) => r.data),
+  view: (token: string) =>
+    api.post<SharedMapSnapshot>("/intelligence/social/maps/view", { token }).then((r) => r.data),
+};

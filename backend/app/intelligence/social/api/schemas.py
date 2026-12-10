@@ -110,3 +110,71 @@ class SocialAnswerOut(BaseModel):
 class SocialAnswerResponse(BaseModel):
     success: bool = True
     data: SocialAnswerOut
+
+
+class SocialMapCreateIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subject_id: uuid.UUID
+    include_notes: bool = False  # note text is shared only when this is true
+    days: int | None = Field(default=None, ge=1, le=30)
+
+
+class SocialMapOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    includes_notes: bool
+    created_at: dt.datetime
+    expires_at: dt.datetime
+    token: str | None  # shown once, when the link is made
+
+
+class SocialMapResponse(BaseModel):
+    success: bool = True
+    data: SocialMapOut
+
+
+class SocialMapListResponse(BaseModel):
+    success: bool = True
+    data: list[SocialMapOut]
+
+
+class SocialMapViewIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=10, max_length=200)
+
+
+class SocialMapTopicOut(BaseModel):
+    no: int
+    title: str
+    layout: str
+
+
+class SocialMapNoteOut(BaseModel):
+    no: int
+    topic: int
+    title: str
+    body: str | None  # None unless the sender chose to include note text
+
+
+class SocialMapLinkOut(BaseModel):
+    from_: int = Field(alias="from")
+    to: int
+    relation: str
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class SocialMapSnapshotOut(BaseModel):
+    name: str
+    includes_notes: bool
+    expires_at: dt.datetime
+    topics: list[SocialMapTopicOut]
+    notes: list[SocialMapNoteOut]
+    links: list[SocialMapLinkOut]
+
+
+class SocialMapSnapshotResponse(BaseModel):
+    success: bool = True
+    data: SocialMapSnapshotOut

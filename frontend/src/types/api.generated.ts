@@ -5887,6 +5887,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/social/maps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Maps
+         * @description The learner's active share links.
+         */
+        get: operations["get_maps_api_v1_intelligence_social_maps_get"];
+        put?: never;
+        /**
+         * Post Map
+         * @description Share a read-only snapshot of a subject's revision map (titles and links; note text only
+         *     if asked). The token is returned once and expires.
+         */
+        post: operations["post_map_api_v1_intelligence_social_maps_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/maps/{map_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Map
+         * @description Revoke a share link.
+         */
+        delete: operations["delete_map_api_v1_intelligence_social_maps__map_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/maps/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Map View
+         * @description The shared snapshot for a signed-in holder of a valid token (404 otherwise).
+         */
+        post: operations["post_map_view_api_v1_intelligence_social_maps_view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -13553,6 +13618,125 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["SocialChallengeOut"];
+        };
+        /** SocialMapCreateIn */
+        SocialMapCreateIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Include Notes
+             * @default false
+             */
+            include_notes: boolean;
+            /** Days */
+            days?: number | null;
+        };
+        /** SocialMapLinkOut */
+        SocialMapLinkOut: {
+            /** From */
+            from: number;
+            /** To */
+            to: number;
+            /** Relation */
+            relation: string;
+        };
+        /** SocialMapListResponse */
+        SocialMapListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialMapOut"][];
+        };
+        /** SocialMapNoteOut */
+        SocialMapNoteOut: {
+            /** No */
+            no: number;
+            /** Topic */
+            topic: number;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string | null;
+        };
+        /** SocialMapOut */
+        SocialMapOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Includes Notes */
+            includes_notes: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Token */
+            token: string | null;
+        };
+        /** SocialMapResponse */
+        SocialMapResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialMapOut"];
+        };
+        /** SocialMapSnapshotOut */
+        SocialMapSnapshotOut: {
+            /** Name */
+            name: string;
+            /** Includes Notes */
+            includes_notes: boolean;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Topics */
+            topics: components["schemas"]["SocialMapTopicOut"][];
+            /** Notes */
+            notes: components["schemas"]["SocialMapNoteOut"][];
+            /** Links */
+            links: components["schemas"]["SocialMapLinkOut"][];
+        };
+        /** SocialMapSnapshotResponse */
+        SocialMapSnapshotResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialMapSnapshotOut"];
+        };
+        /** SocialMapTopicOut */
+        SocialMapTopicOut: {
+            /** No */
+            no: number;
+            /** Title */
+            title: string;
+            /** Layout */
+            layout: string;
+        };
+        /** SocialMapViewIn */
+        SocialMapViewIn: {
+            /** Token */
+            token: string;
         };
         /** SocialOpenIn */
         SocialOpenIn: {
@@ -29109,6 +29293,140 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SocialAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_maps_api_v1_intelligence_social_maps_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_map_api_v1_intelligence_social_maps_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_map_api_v1_intelligence_social_maps__map_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                map_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_map_view_api_v1_intelligence_social_maps_view_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapViewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapSnapshotResponse"];
                 };
             };
             /** @description Validation Error */

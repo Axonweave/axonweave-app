@@ -670,5 +670,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "social.shared_maps": {
+    "enabled": false,
+    "description": "Shares a read-only copy of a revision map (titles and links) through a link that expires and can be revoked.",
+    "risk": "Snapshot of titles and links only; note text only if the learner includes it.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

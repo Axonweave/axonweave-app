@@ -14,6 +14,13 @@ from app.intelligence.social.api.schemas import (
     SocialChallengeListResponse,
     SocialChallengeOut,
     SocialChallengeResponse,
+    SocialMapCreateIn,
+    SocialMapListResponse,
+    SocialMapOut,
+    SocialMapResponse,
+    SocialMapSnapshotOut,
+    SocialMapSnapshotResponse,
+    SocialMapViewIn,
     SocialOpenIn,
     SocialOpenOut,
     SocialOpenResponse,
@@ -23,7 +30,7 @@ from app.intelligence.social.api.schemas import (
     SocialRoomOut,
     SocialRoomResponse,
 )
-from app.intelligence.social.service import challenges, rooms
+from app.intelligence.social.service import challenges, rooms, shared_maps
 
 router = APIRouter(prefix="/social", tags=["social"])
 _rooms = [Depends(require_flag("social.rooms"))]
@@ -146,3 +153,46 @@ async def post_answer(
     """Score a friend's answers on the server. One attempt each; the key is shown afterwards."""
     data = await challenges.answer(db, current_user.id, challenge_id, body.answers)
     return SocialAnswerResponse(data=SocialAnswerOut(**data))
+
+
+_maps = [Depends(require_flag("social.shared_maps"))]
+
+
+@router.get("/maps", response_model=SocialMapListResponse, dependencies=_maps)
+async def get_maps(current_user: ActiveUser, db: DbSession) -> SocialMapListResponse:
+    """The learner's active share links."""
+    return SocialMapListResponse(
+        data=[SocialMapOut(**m) for m in await shared_maps.mine(db, current_user.id)]
+    )
+
+
+@router.post("/maps", response_model=SocialMapResponse, dependencies=_maps)
+async def post_map(
+    body: SocialMapCreateIn, current_user: ActiveUser, db: DbSession
+) -> SocialMapResponse:
+    """Share a read-only snapshot of a subject's revision map (titles and links; note text only
+    if asked). The token is returned once and expires."""
+    data = await shared_maps.create(
+        db, current_user.id, body.subject_id, body.include_notes, body.days
+    )
+    return SocialMapResponse(data=SocialMapOut(**data))
+
+
+@router.delete("/maps/{map_id}", response_model=SocialMapListResponse, dependencies=_maps)
+async def delete_map(
+    map_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> SocialMapListResponse:
+    """Revoke a share link."""
+    await shared_maps.revoke(db, current_user.id, map_id)
+    return SocialMapListResponse(
+        data=[SocialMapOut(**m) for m in await shared_maps.mine(db, current_user.id)]
+    )
+
+
+@router.post("/maps/view", response_model=SocialMapSnapshotResponse, dependencies=_maps)
+async def post_map_view(
+    body: SocialMapViewIn, current_user: ActiveUser, db: DbSession
+) -> SocialMapSnapshotResponse:
+    """The shared snapshot for a signed-in holder of a valid token (404 otherwise)."""
+    data = await shared_maps.view(db, body.token)
+    return SocialMapSnapshotResponse(data=SocialMapSnapshotOut.model_validate(data))
