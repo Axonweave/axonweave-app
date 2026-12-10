@@ -67,8 +67,9 @@ def compose(
                 break
             parts.append(name)
             left -= min(left, max(p.min_block, mins))
-        title = "Practise: " + ", ".join(parts) if parts else "Practise what you have learned"
-        steps.append(Step("practice", title, practice - max(0, left), "/revision-studio"))
+        if parts:  # nothing to practise means no practice block, not an empty one
+            title = "Practise: " + ", ".join(parts)
+            steps.append(Step("practice", title, practice - max(0, left), "/revision-studio"))
     if new:
         steps.append(Step("new", "Learn something new", new, "/study"))
     steps.append(Step("wrapup", "Wrap up: note what stuck and what to do next", wrap, "/dashboard"))
