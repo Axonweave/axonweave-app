@@ -5239,6 +5239,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/pressure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pressure
+         * @description A timed set of the learner's weakest reviewed cards for the minutes chosen.
+         */
+        get: operations["get_pressure_api_v1_intelligence_practice_pressure_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/pressure/debrief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pressure Debrief
+         * @description A calm debrief line for a finished rehearsal (the counts come from the page).
+         */
+        get: operations["get_pressure_debrief_api_v1_intelligence_practice_pressure_debrief_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9619,6 +9659,20 @@ export interface components {
             /** Mode */
             mode: string;
         };
+        /** PracticeDebriefOut */
+        PracticeDebriefOut: {
+            /** Message */
+            message: string;
+        };
+        /** PracticeDebriefResponse */
+        PracticeDebriefResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeDebriefOut"];
+        };
         /** PracticeEffortOut */
         PracticeEffortOut: {
             /** Today */
@@ -9785,6 +9839,36 @@ export interface components {
             chance: number;
             /** Reason */
             reason: string;
+        };
+        /** PracticePressureCardOut */
+        PracticePressureCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+        };
+        /** PracticePressureOut */
+        PracticePressureOut: {
+            /** Minutes */
+            minutes: number;
+            /** Seconds Per Card */
+            seconds_per_card: number;
+            /** Cards */
+            cards: components["schemas"]["PracticePressureCardOut"][];
+        };
+        /** PracticePressureResponse */
+        PracticePressureResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticePressureOut"];
         };
         /** PracticeRatioOut */
         PracticeRatioOut: {
@@ -26546,6 +26630,75 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeFeedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pressure_api_v1_intelligence_practice_pressure_get: {
+        parameters: {
+            query?: {
+                minutes?: number | null;
+                subject_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticePressureResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pressure_debrief_api_v1_intelligence_practice_pressure_debrief_get: {
+        parameters: {
+            query: {
+                total: number;
+                got: number;
+                unanswered?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeDebriefResponse"];
                 };
             };
             /** @description Validation Error */

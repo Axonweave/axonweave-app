@@ -465,5 +465,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.pressure_rehearsal": {
+    "enabled": false,
+    "description": "Timed, low-stakes practice before an exam, drawn from the learner's weakest cards, with a calm debrief.",
+    "risk": "Reads the learner's own cards; reviews use the normal review endpoint.",
+    "requires": [
+      "practice.recall_feed",
+      "planning.exam_week_mode"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

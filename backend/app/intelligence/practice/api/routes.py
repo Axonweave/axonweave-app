@@ -12,6 +12,8 @@ from app.intelligence.practice.api.schemas import (
     PracticeAdaptiveOut,
     PracticeAdaptiveResponse,
     PracticeConceptMixOut,
+    PracticeDebriefOut,
+    PracticeDebriefResponse,
     PracticeEffortOut,
     PracticeEffortResponse,
     PracticeFadeIn,
@@ -28,6 +30,9 @@ from app.intelligence.practice.api.schemas import (
     PracticeFlawResponse,
     PracticeMixResponse,
     PracticePickOut,
+    PracticePressureCardOut,
+    PracticePressureOut,
+    PracticePressureResponse,
     PracticeRatioOut,
     PracticeRatioResponse,
     PracticeRewriteOut,
@@ -44,6 +49,7 @@ from app.intelligence.practice.service import (
     fading,
     interleaving,
     personal_review_timing,
+    pressure_rehearsal,
     recall_feed,
     rewrite_forgotten,
     spot_mistake,
@@ -226,4 +232,38 @@ async def get_recall_feed(
             total_due=data["total_due"],
             size=data["size"],
         )
+    )
+
+
+_pressure = [Depends(require_flag("practice.pressure_rehearsal"))]
+
+
+@router.get("/pressure", response_model=PracticePressureResponse, dependencies=_pressure)
+async def get_pressure(
+    current_user: ActiveUser,
+    db: DbSession,
+    minutes: int | None = Query(default=None, ge=5, le=30),
+    subject_id: uuid.UUID | None = None,
+) -> PracticePressureResponse:
+    """A timed set of the learner's weakest reviewed cards for the minutes chosen."""
+    data = await pressure_rehearsal.build(db, current_user, minutes, subject_id)
+    return PracticePressureResponse(
+        data=PracticePressureOut(
+            minutes=data["minutes"],
+            seconds_per_card=data["seconds_per_card"],
+            cards=[PracticePressureCardOut(**c) for c in data["cards"]],
+        )
+    )
+
+
+@router.get("/pressure/debrief", response_model=PracticeDebriefResponse, dependencies=_pressure)
+async def get_pressure_debrief(
+    current_user: ActiveUser,
+    total: int = Query(ge=0, le=100),
+    got: int = Query(ge=0, le=100),
+    unanswered: int = Query(default=0, ge=0, le=100),
+) -> PracticeDebriefResponse:
+    """A calm debrief line for a finished rehearsal (the counts come from the page)."""
+    return PracticeDebriefResponse(
+        data=PracticeDebriefOut(message=pressure_rehearsal.summary(total, got, unanswered))
     )

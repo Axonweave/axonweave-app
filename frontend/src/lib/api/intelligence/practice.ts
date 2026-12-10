@@ -88,3 +88,16 @@ export type RecallFeed = components["schemas"]["PracticeFeedOut"];
 export const feedApi = {
   get: () => api.get<RecallFeed>("/intelligence/practice/recall-feed").then((r) => r.data),
 };
+
+export type PressureSet = components["schemas"]["PracticePressureOut"];
+
+export const pressureApi = {
+  get: (minutes: number) =>
+    api.get<PressureSet>(`/intelligence/practice/pressure?minutes=${minutes}`).then((r) => r.data),
+  debrief: (total: number, got: number, unanswered: number) =>
+    api
+      .get<{ message: string }>(
+        `/intelligence/practice/pressure/debrief?total=${total}&got=${got}&unanswered=${unanswered}`,
+      )
+      .then((r) => r.data.message),
+};

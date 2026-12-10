@@ -179,3 +179,29 @@ class PracticeFeedOut(BaseModel):
 class PracticeFeedResponse(BaseModel):
     success: bool = True
     data: PracticeFeedOut
+
+
+class PracticePressureCardOut(BaseModel):
+    id: uuid.UUID
+    front: str
+    back: str
+
+
+class PracticePressureOut(BaseModel):
+    minutes: int
+    seconds_per_card: int
+    cards: list[PracticePressureCardOut]
+
+
+class PracticePressureResponse(BaseModel):
+    success: bool = True
+    data: PracticePressureOut
+
+
+class PracticeDebriefOut(BaseModel):
+    message: str
+
+
+class PracticeDebriefResponse(BaseModel):
+    success: bool = True
+    data: PracticeDebriefOut

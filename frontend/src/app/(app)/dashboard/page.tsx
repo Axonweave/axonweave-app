@@ -6,6 +6,7 @@ import { ExamWeekBanner } from "@/features/intelligence/planning/exam-week-banne
 import { CalendarSlots } from "@/features/intelligence/planning/calendar-slots";
 import { WeekPlan } from "@/features/intelligence/planning/week-plan";
 import { ReadinessCard } from "@/features/intelligence/planning/readiness-card";
+import { PressureRehearsal } from "@/features/intelligence/practice/pressure-rehearsal";
 import { RecallFeed } from "@/features/intelligence/practice/recall-feed";
 import { EffortPoints } from "@/features/intelligence/practice/effort-points";
 import { GentleStreak } from "@/features/intelligence/practice/gentle-streak";
@@ -36,6 +37,7 @@ export default function DashboardPage() {
         <GentleStreak />
         <EffortPoints />
         <RecallFeed />
+        <PressureRehearsal />
         <InsightCards />
         <RevisionWidget />
         <WorkspaceOverview onCreateWorkspace={() => setCreateOpen(true)} />
