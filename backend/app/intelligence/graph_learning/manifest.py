@@ -8,5 +8,6 @@ MANIFEST = Manifest(
     flags=(
         "graph_learning.layout_from_recall",
         "graph_learning.learner_graph",
+        "graph_learning.cross_subject",
     ),
 )

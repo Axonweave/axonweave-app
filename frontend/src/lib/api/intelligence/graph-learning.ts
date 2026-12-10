@@ -23,3 +23,12 @@ export const graphLearningApi = {
       )
       .then((r) => r.data),
 };
+
+export type RelatedConcepts = components["schemas"]["GraphRelatedListOut"];
+
+export const relatedApi = {
+  get: (conceptId: string) =>
+    api
+      .get<RelatedConcepts>(`/intelligence/graph-learning/concepts/${enc(conceptId)}/related`)
+      .then((r) => r.data),
+};

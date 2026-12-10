@@ -5525,6 +5525,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Related
+         * @description Concepts of the learner's other subjects that look related (suggestions only; 404 if the
+         *     concept is not theirs).
+         */
+        get: operations["get_related_api_v1_intelligence_graph_learning_concepts__concept_id__related_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -8047,6 +8068,46 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["GraphOverviewOut"];
+        };
+        /** GraphRelatedListOut */
+        GraphRelatedListOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Suggestions */
+            suggestions: components["schemas"]["GraphRelatedOut"][];
+        };
+        /** GraphRelatedOut */
+        GraphRelatedOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject Name */
+            subject_name: string;
+            /** Similarity */
+            similarity: number;
+            /** Quote */
+            quote: string;
+        };
+        /** GraphRelatedResponse */
+        GraphRelatedResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["GraphRelatedListOut"];
         };
         /** GraphResponse */
         GraphResponse: {
@@ -27682,6 +27743,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_related_api_v1_intelligence_graph_learning_concepts__concept_id__related_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphRelatedResponse"];
                 };
             };
             /** @description Validation Error */

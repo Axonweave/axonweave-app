@@ -600,5 +600,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "graph_learning.cross_subject": {
+    "enabled": false,
+    "description": "Shows a 'Related in other subjects' list for a concept, from the learner's own document embeddings and verified quotes.",
+    "risk": "Suggestions only; searches the learner's own subjects; nothing is saved.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

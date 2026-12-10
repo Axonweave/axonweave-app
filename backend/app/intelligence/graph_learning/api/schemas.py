@@ -34,3 +34,22 @@ class GraphChoiceIn(BaseModel):
     outgoing: bool = True
     action: Literal["accept", "reject", "add"]
     label: str | None = Field(default=None, max_length=300)
+
+
+class GraphRelatedOut(BaseModel):
+    concept_id: uuid.UUID
+    name: str
+    subject_id: uuid.UUID
+    subject_name: str
+    similarity: float
+    quote: str  # the other concept's own verified source quote
+
+
+class GraphRelatedListOut(BaseModel):
+    concept_id: uuid.UUID
+    suggestions: list[GraphRelatedOut]
+
+
+class GraphRelatedResponse(BaseModel):
+    success: bool = True
+    data: GraphRelatedListOut
