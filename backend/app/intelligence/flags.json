@@ -510,5 +510,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.welcome_card": {
+    "enabled": false,
+    "description": "The first card when the app opens, chosen from the learner's state and shown once a day.",
+    "risk": "Display only.",
+    "requires": [
+      "experience.today_screen",
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

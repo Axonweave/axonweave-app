@@ -10,6 +10,7 @@ import { LoadingPage } from "@/components/ui/loading";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/features/learning-spaces/command-palette";
 import { EnergyCheckin } from "@/features/intelligence/learner-model/energy-checkin";
+import { WelcomeCard } from "@/features/intelligence/experience/welcome-card";
 import { BreakPrompt } from "@/features/intelligence/usage-signals/break-prompt";
 import { EnactmentOffer } from "@/features/intelligence/usage-signals/enactment-offer";
 import { IntelligenceProvider } from "@/features/intelligence/shared/intelligence-provider";
@@ -53,6 +54,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
       <IntelligenceProvider />
       <EnactmentOffer />
       <BreakPrompt />
+      <WelcomeCard />
       <EnergyCheckin />
     </div>
   );

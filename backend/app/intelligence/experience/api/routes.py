@@ -7,8 +7,10 @@ from app.intelligence.experience.api.schemas import (
     ExperienceActionOut,
     ExperienceTodayOut,
     ExperienceTodayResponse,
+    ExperienceWelcomeOut,
+    ExperienceWelcomeResponse,
 )
-from app.intelligence.experience.service import today
+from app.intelligence.experience.service import today, welcome
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -28,4 +30,16 @@ async def get_today(current_user: ActiveUser, db: DbSession) -> ExperienceTodayR
             exam_days=data["exam_days"],
             exam_subject=data["exam_subject"],
         )
+    )
+
+
+@router.get(
+    "/welcome",
+    response_model=ExperienceWelcomeResponse,
+    dependencies=[Depends(require_flag("experience.welcome_card"))],
+)
+async def get_welcome(current_user: ActiveUser, db: DbSession) -> ExperienceWelcomeResponse:
+    """The first card shown when the app opens, from the Today ranking and the last session."""
+    return ExperienceWelcomeResponse(
+        data=ExperienceWelcomeOut(**await welcome.view(db, current_user))
     )

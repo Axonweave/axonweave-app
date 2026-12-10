@@ -6,3 +6,9 @@ export type TodayScreen = components["schemas"]["ExperienceTodayOut"];
 export const experienceApi = {
   today: () => api.get<TodayScreen>("/intelligence/experience/today").then((r) => r.data),
 };
+
+export type WelcomeCard = components["schemas"]["ExperienceWelcomeOut"];
+
+export const welcomeApi = {
+  get: () => api.get<WelcomeCard>("/intelligence/experience/welcome").then((r) => r.data),
+};

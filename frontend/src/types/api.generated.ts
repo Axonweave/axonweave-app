@@ -4930,6 +4930,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/welcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Welcome
+         * @description The first card shown when the app opens, from the Today ranking and the last session.
+         */
+        get: operations["get_welcome_api_v1_intelligence_experience_welcome_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7075,6 +7095,22 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ExperienceTodayOut"];
+        };
+        /** ExperienceWelcomeOut */
+        ExperienceWelcomeOut: {
+            /** Message */
+            message: string | null;
+            /** Href */
+            href: string | null;
+        };
+        /** ExperienceWelcomeResponse */
+        ExperienceWelcomeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWelcomeOut"];
         };
         /** ExportOut */
         ExportOut: {
@@ -26203,6 +26239,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceTodayResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_welcome_api_v1_intelligence_experience_welcome_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWelcomeResponse"];
                 };
             };
             /** @description Validation Error */

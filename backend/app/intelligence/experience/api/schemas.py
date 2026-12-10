@@ -20,3 +20,13 @@ class ExperienceTodayOut(BaseModel):
 class ExperienceTodayResponse(BaseModel):
     success: bool = True
     data: ExperienceTodayOut
+
+
+class ExperienceWelcomeOut(BaseModel):
+    message: str | None  # None when there is nothing worth saying
+    href: str | None
+
+
+class ExperienceWelcomeResponse(BaseModel):
+    success: bool = True
+    data: ExperienceWelcomeOut
