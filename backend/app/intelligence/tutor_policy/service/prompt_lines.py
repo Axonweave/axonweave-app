@@ -13,6 +13,7 @@ import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.intelligence.flags import is_enabled
+from app.intelligence.trust.service import experiments
 from app.intelligence.tutor_policy.service import (
     explanation_style,
     frustration,
@@ -30,6 +31,12 @@ async def extra_prompt(
 ) -> str:
     """A string to append to the system prompt ("" when no policy has anything to add)."""
     uid = str(user_id)
+    if is_enabled("trust.personal_experiments", uid):
+        try:  # put a finished experiment's setting back before it is read
+            await experiments.settle(db, user_id)
+        except Exception as exc:
+            await db.rollback()
+            logger.warning("experiment_settle_failed", error_type=type(exc).__name__)
     lines: list[str] = []
     steps: tuple[tuple[str, Callable[[], Awaitable[str | None]]], ...] = (
         (

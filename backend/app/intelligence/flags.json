@@ -632,5 +632,16 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "trust.personal_experiments": {
+    "enabled": false,
+    "description": "Lets a learner try a feature for a week without it and see an honest comparison of their own recall.",
+    "risk": "Switches the learner's own setting off for a week with explicit consent; always put back.",
+    "requires": [
+      "trust.privacy_dashboard",
+      "tutor_policy.try_first"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

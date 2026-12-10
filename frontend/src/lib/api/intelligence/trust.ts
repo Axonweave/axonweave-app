@@ -19,3 +19,16 @@ export const trustApi = {
       .delete<{ deleted: number }>(`/intelligence/trust/privacy/signals/${enc(key)}`)
       .then((r) => r.data),
 };
+
+export type TrustExperiments = S["TrustExperimentOut"];
+export type TrustExperimentResult = S["TrustExperimentResultOut"];
+
+export const experimentsApi = {
+  get: () => api.get<TrustExperiments>("/intelligence/trust/experiments").then((r) => r.data),
+  start: (feature: string, consent: boolean) =>
+    api
+      .post<TrustExperiments>("/intelligence/trust/experiments", { feature, consent })
+      .then((r) => r.data),
+  stop: () =>
+    api.post<TrustExperiments>("/intelligence/trust/experiments/stop").then((r) => r.data),
+};

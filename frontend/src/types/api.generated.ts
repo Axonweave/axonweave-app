@@ -4674,6 +4674,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/trust/experiments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Experiments
+         * @description What can be tried, the running experiment, and the latest result with its uncertainty.
+         */
+        get: operations["get_experiments_api_v1_intelligence_trust_experiments_get"];
+        put?: never;
+        /**
+         * Post Experiment
+         * @description Start a week without one feature (needs the learner's consent). Switched back on after.
+         */
+        post: operations["post_experiment_api_v1_intelligence_trust_experiments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/experiments/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Experiment Stop
+         * @description Stop early. The feature is switched back on and the result so far is shown.
+         */
+        post: operations["post_experiment_stop_api_v1_intelligence_trust_experiments_stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/learner_model/onboarding": {
         parameters: {
             query?: never;
@@ -13981,6 +14025,74 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["DeletedOut"];
+        };
+        /** TrustExperimentFeatureOut */
+        TrustExperimentFeatureOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** TrustExperimentOut */
+        TrustExperimentOut: {
+            /** Features */
+            features: components["schemas"]["TrustExperimentFeatureOut"][];
+            running: components["schemas"]["TrustExperimentRunningOut"] | null;
+            result: components["schemas"]["TrustExperimentResultOut"] | null;
+        };
+        /** TrustExperimentResponse */
+        TrustExperimentResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustExperimentOut"];
+        };
+        /** TrustExperimentResultOut */
+        TrustExperimentResultOut: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Stopped Early */
+            stopped_early: boolean;
+            /** Verdict */
+            verdict: string;
+            /** Baseline Accuracy */
+            baseline_accuracy: number | null;
+            /** Trial Accuracy */
+            trial_accuracy: number | null;
+            /** Difference */
+            difference: number | null;
+            /** Low */
+            low: number | null;
+            /** High */
+            high: number | null;
+            /** Baseline Answers */
+            baseline_answers: number;
+            /** Trial Answers */
+            trial_answers: number;
+            /** Note */
+            note: string;
+        };
+        /** TrustExperimentRunningOut */
+        TrustExperimentRunningOut: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Day */
+            day: number;
+            /** Days */
+            days: number;
+        };
+        /** TrustExperimentStartIn */
+        TrustExperimentStartIn: {
+            /** Feature */
+            feature: string;
+            /** Consent */
+            consent: boolean;
         };
         /** TrustPrivacyOut */
         TrustPrivacyOut: {
@@ -26286,6 +26398,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrustDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_experiments_api_v1_intelligence_trust_experiments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_experiment_api_v1_intelligence_trust_experiments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustExperimentStartIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_experiment_stop_api_v1_intelligence_trust_experiments_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
                 };
             };
             /** @description Validation Error */

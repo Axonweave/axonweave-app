@@ -7,10 +7,14 @@ from app.intelligence.flags import require_flag
 from app.intelligence.shared.schemas import DeletedOut
 from app.intelligence.trust.api.schemas import (
     TrustDeleteResponse,
+    TrustExperimentOut,
+    TrustExperimentResponse,
+    TrustExperimentStartIn,
     TrustPrivacyOut,
     TrustPrivacyResponse,
     TrustSignalSwitchIn,
 )
+from app.intelligence.trust.service import experiments
 from app.intelligence.trust.service.privacy import dashboard, delete_signal_data, set_signal
 
 router = APIRouter(prefix="/trust", tags=["trust"])
@@ -37,3 +41,31 @@ async def delete_signal(key: str, current_user: ActiveUser, db: DbSession) -> Tr
     """Delete what was recorded under one signal."""
     deleted = await delete_signal_data(db, current_user.id, key)
     return TrustDeleteResponse(data=DeletedOut(deleted=deleted))
+
+
+_experiments = [Depends(require_flag("trust.personal_experiments"))]
+
+
+@router.get("/experiments", response_model=TrustExperimentResponse, dependencies=_experiments)
+async def get_experiments(current_user: ActiveUser, db: DbSession) -> TrustExperimentResponse:
+    """What can be tried, the running experiment, and the latest result with its uncertainty."""
+    return TrustExperimentResponse(
+        data=TrustExperimentOut(**await experiments.state(db, current_user.id))
+    )
+
+
+@router.post("/experiments", response_model=TrustExperimentResponse, dependencies=_experiments)
+async def post_experiment(
+    body: TrustExperimentStartIn, current_user: ActiveUser, db: DbSession
+) -> TrustExperimentResponse:
+    """Start a week without one feature (needs the learner's consent). Switched back on after."""
+    data = await experiments.start(db, current_user.id, body.feature, body.consent)
+    return TrustExperimentResponse(data=TrustExperimentOut(**data))
+
+
+@router.post("/experiments/stop", response_model=TrustExperimentResponse, dependencies=_experiments)
+async def post_experiment_stop(current_user: ActiveUser, db: DbSession) -> TrustExperimentResponse:
+    """Stop early. The feature is switched back on and the result so far is shown."""
+    return TrustExperimentResponse(
+        data=TrustExperimentOut(**await experiments.stop(db, current_user.id))
+    )

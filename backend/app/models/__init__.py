@@ -11,6 +11,7 @@ from app.intelligence.models import (
     LearnerLinkChoice,
     MisconceptionCluster,
     NoteRewrite,
+    PersonalExperiment,
     SubjectExam,
     TutorSettings,
 )
@@ -94,6 +95,7 @@ __all__ = [
     "SubjectExam",
     "CalendarBlock",
     "ConceptMilestone",
+    "PersonalExperiment",
     "LearnerLinkChoice",
     "DoubtCheck",
     "FlawExercise",
