@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
+import { WeeklyReportLink } from "@/features/intelligence/experience/weekly-report-link";
 import { SessionWrapup } from "@/features/intelligence/experience/session-wrapup";
 import { Warmup } from "@/features/intelligence/experience/warmup";
 import { SessionComposer } from "@/features/intelligence/experience/session-composer";
@@ -41,6 +42,7 @@ export default function DashboardPage() {
         <SessionComposer />
         <Warmup />
         <SessionWrapup />
+        <WeeklyReportLink />
         <ExamWeekBanner />
         <ReadinessCard />
         <WeekPlan />

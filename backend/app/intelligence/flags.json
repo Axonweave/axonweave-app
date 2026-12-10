@@ -573,5 +573,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.weekly_report": {
+    "enabled": false,
+    "description": "A weekly summary for the learner: strongest and weakest topics, best study times, what changed and one suggestion.",
+    "risk": "Display only; in-app only; compares the learner with their own previous week.",
+    "requires": [
+      "learner_model.insight_cards",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

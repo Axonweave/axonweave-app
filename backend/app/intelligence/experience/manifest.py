@@ -13,5 +13,6 @@ MANIFEST = Manifest(
         "experience.session_wrapup",
         "experience.win_moments",
         "experience.gentle_return",
+        "experience.weekly_report",
     ),
 )

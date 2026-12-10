@@ -5050,6 +5050,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/weekly-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Weekly Report
+         * @description This week against last week, for the learner alone, with one suggestion.
+         */
+        get: operations["get_weekly_report_api_v1_intelligence_experience_weekly_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7186,6 +7206,38 @@ export interface components {
             href: string;
             /** Minutes */
             minutes: number;
+        };
+        /** ExperienceReportOut */
+        ExperienceReportOut: {
+            /** Answers */
+            answers: number;
+            /** Accuracy */
+            accuracy: number | null;
+            /** Prev Answers */
+            prev_answers: number;
+            /** Prev Accuracy */
+            prev_accuracy: number | null;
+            /** Days Active */
+            days_active: number;
+            /** Best Hours */
+            best_hours: number[];
+            /** Strongest */
+            strongest: string[];
+            /** Weakest */
+            weakest: string[];
+            /** Changes */
+            changes: string[];
+            /** Suggestion */
+            suggestion: string;
+        };
+        /** ExperienceReportResponse */
+        ExperienceReportResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceReportOut"];
         };
         /** ExperienceReturnOut */
         ExperienceReturnOut: {
@@ -26660,6 +26712,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceReturnResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weekly_report_api_v1_intelligence_experience_weekly_report_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceReportResponse"];
                 };
             };
             /** @description Validation Error */

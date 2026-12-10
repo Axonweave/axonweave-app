@@ -45,3 +45,9 @@ export type GentleReturn = components["schemas"]["ExperienceReturnOut"];
 export const returnApi = {
   get: () => api.get<GentleReturn>("/intelligence/experience/gentle-return").then((r) => r.data),
 };
+
+export type WeeklyReport = components["schemas"]["ExperienceReportOut"];
+
+export const reportApi = {
+  get: () => api.get<WeeklyReport>("/intelligence/experience/weekly-report").then((r) => r.data),
+};

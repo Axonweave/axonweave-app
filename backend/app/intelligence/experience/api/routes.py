@@ -6,6 +6,8 @@ from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.experience.api.schemas import (
     ExperienceActionOut,
     ExperienceNextOut,
+    ExperienceReportOut,
+    ExperienceReportResponse,
     ExperienceReturnOut,
     ExperienceReturnResponse,
     ExperienceSessionOut,
@@ -29,6 +31,7 @@ from app.intelligence.experience.service import (
     session,
     today,
     warmup,
+    weekly_report,
     welcome,
     win_moments,
     wrapup,
@@ -139,4 +142,16 @@ async def get_gentle_return(current_user: ActiveUser, db: DbSession) -> Experien
         data=ExperienceReturnOut(
             **{**data, "cards": [ExperienceWarmupCardOut(**c) for c in data["cards"]]}
         )
+    )
+
+
+@router.get(
+    "/weekly-report",
+    response_model=ExperienceReportResponse,
+    dependencies=[Depends(require_flag("experience.weekly_report"))],
+)
+async def get_weekly_report(current_user: ActiveUser, db: DbSession) -> ExperienceReportResponse:
+    """This week against last week, for the learner alone, with one suggestion."""
+    return ExperienceReportResponse(
+        data=ExperienceReportOut(**await weekly_report.view(db, current_user.id))
     )

@@ -114,3 +114,21 @@ class ExperienceReturnOut(BaseModel):
 class ExperienceReturnResponse(BaseModel):
     success: bool = True
     data: ExperienceReturnOut
+
+
+class ExperienceReportOut(BaseModel):
+    answers: int
+    accuracy: float | None
+    prev_answers: int
+    prev_accuracy: float | None
+    days_active: int
+    best_hours: list[int]  # local hours of the day when most answers happened
+    strongest: list[str]
+    weakest: list[str]
+    changes: list[str]
+    suggestion: str
+
+
+class ExperienceReportResponse(BaseModel):
+    success: bool = True
+    data: ExperienceReportOut
