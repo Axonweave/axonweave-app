@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import RateLimiter
 from app.intelligence.flags import is_enabled
+from app.intelligence.graph_learning.service import layout_from_recall as learned
 from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.knowledge.learner_evidence import LearnerEvidenceService
 from app.models.revision_studio import LAYOUT_TYPES, RevisionNote, RevisionTopic
@@ -225,6 +226,12 @@ class RevisionStudioService:
             t for t in await repo.topics(user_id, subject_id) if t.parent_topic_id == topic.id
         ]
         child_notes = await repo.notes(user_id, [c.id for c in children])
+        layout, reason = effective_layout(topic), topic.layout_reason
+        if topic.layout_override is None and learned.enabled(user_id):
+            choice = await learned.learned_layout(self._db, user_id, topic.id, topic.layout_type)
+            if choice.basis == "history" and choice.layout != topic.layout_type:
+                layout = choice.layout
+                reason = "your own recall has been better on this shape"
         counts: dict[uuid.UUID, int] = defaultdict(int)
         for n in child_notes:
             counts[n.topic_id] += 1
@@ -234,9 +241,9 @@ class RevisionStudioService:
             "key": topic.key,
             "title": topic.title,
             "parent_topic_id": topic.parent_topic_id,
-            "layout_type": effective_layout(topic),
+            "layout_type": layout,
             "computed_layout": topic.layout_type,
-            "layout_reason": topic.layout_reason,
+            "layout_reason": reason,
             "layout_override": topic.layout_override,
             "status": topic.status,
             "updated_at": topic.updated_at,

@@ -584,5 +584,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "graph_learning.layout_from_recall": {
+    "enabled": false,
+    "description": "Opens each Revision Studio board in the shape that has helped this learner recall most; the override stays.",
+    "risk": "Changes only the default shape shown; the learner's override always wins.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
