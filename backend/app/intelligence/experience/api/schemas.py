@@ -65,3 +65,28 @@ class ExperienceWarmupOut(BaseModel):
 class ExperienceWarmupResponse(BaseModel):
     success: bool = True
     data: ExperienceWarmupOut
+
+
+class ExperienceSummaryOut(BaseModel):
+    answered: int
+    correct: int
+    doubts: int
+    minutes: int
+    strongest: str | None  # a concept answered correctly several times in a row
+    strongest_streak: int
+
+
+class ExperienceNextOut(BaseModel):
+    title: str
+    href: str
+    minutes: int
+
+
+class ExperienceWrapupOut(BaseModel):
+    summary: ExperienceSummaryOut | None  # None when the session was too short to summarise
+    next: ExperienceNextOut | None
+
+
+class ExperienceWrapupResponse(BaseModel):
+    success: bool = True
+    data: ExperienceWrapupOut

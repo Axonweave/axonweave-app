@@ -27,3 +27,9 @@ export type Warmup = components["schemas"]["ExperienceWarmupOut"];
 export const warmupApi = {
   get: () => api.get<Warmup>("/intelligence/experience/warmup").then((r) => r.data),
 };
+
+export type Wrapup = components["schemas"]["ExperienceWrapupOut"];
+
+export const wrapupApi = {
+  get: () => api.get<Wrapup>("/intelligence/experience/wrapup").then((r) => r.data),
+};

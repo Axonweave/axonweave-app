@@ -543,5 +543,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.session_wrapup": {
+    "enabled": false,
+    "description": "A short wrap-up of the latest session: what was done, the strongest moment, and the next step.",
+    "risk": "Display only; reads the learner's own events.",
+    "requires": [
+      "experience.today_screen",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

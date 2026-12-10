@@ -4990,6 +4990,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/wrapup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Wrapup
+         * @description What the learner did in their latest session, the strongest moment, and the next step.
+         */
+        get: operations["get_wrapup_api_v1_intelligence_experience_wrapup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7118,6 +7138,15 @@ export interface components {
             /** Why */
             why: string | null;
         };
+        /** ExperienceNextOut */
+        ExperienceNextOut: {
+            /** Title */
+            title: string;
+            /** Href */
+            href: string;
+            /** Minutes */
+            minutes: number;
+        };
         /** ExperienceSessionOut */
         ExperienceSessionOut: {
             /** Minutes */
@@ -7146,6 +7175,21 @@ export interface components {
             minutes: number;
             /** Href */
             href: string;
+        };
+        /** ExperienceSummaryOut */
+        ExperienceSummaryOut: {
+            /** Answered */
+            answered: number;
+            /** Correct */
+            correct: number;
+            /** Doubts */
+            doubts: number;
+            /** Minutes */
+            minutes: number;
+            /** Strongest */
+            strongest: string | null;
+            /** Strongest Streak */
+            strongest_streak: number;
         };
         /** ExperienceTodayOut */
         ExperienceTodayOut: {
@@ -7206,6 +7250,20 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ExperienceWelcomeOut"];
+        };
+        /** ExperienceWrapupOut */
+        ExperienceWrapupOut: {
+            summary: components["schemas"]["ExperienceSummaryOut"] | null;
+            next: components["schemas"]["ExperienceNextOut"] | null;
+        };
+        /** ExperienceWrapupResponse */
+        ExperienceWrapupResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWrapupOut"];
         };
         /** ExportOut */
         ExportOut: {
@@ -26429,6 +26487,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceWarmupResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_wrapup_api_v1_intelligence_experience_wrapup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWrapupResponse"];
                 };
             };
             /** @description Validation Error */

@@ -5,9 +5,11 @@ from fastapi import APIRouter, Depends, Query
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.experience.api.schemas import (
     ExperienceActionOut,
+    ExperienceNextOut,
     ExperienceSessionOut,
     ExperienceSessionResponse,
     ExperienceStepOut,
+    ExperienceSummaryOut,
     ExperienceTodayOut,
     ExperienceTodayResponse,
     ExperienceWarmupCardOut,
@@ -15,8 +17,10 @@ from app.intelligence.experience.api.schemas import (
     ExperienceWarmupResponse,
     ExperienceWelcomeOut,
     ExperienceWelcomeResponse,
+    ExperienceWrapupOut,
+    ExperienceWrapupResponse,
 )
-from app.intelligence.experience.service import session, today, warmup, welcome
+from app.intelligence.experience.service import session, today, warmup, welcome, wrapup
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -80,4 +84,20 @@ async def get_warmup(current_user: ActiveUser, db: DbSession) -> ExperienceWarmu
     data = await warmup.view(db, current_user)
     return ExperienceWarmupResponse(
         data=ExperienceWarmupOut(cards=[ExperienceWarmupCardOut(**c) for c in data["cards"]])
+    )
+
+
+@router.get(
+    "/wrapup",
+    response_model=ExperienceWrapupResponse,
+    dependencies=[Depends(require_flag("experience.session_wrapup"))],
+)
+async def get_wrapup(current_user: ActiveUser, db: DbSession) -> ExperienceWrapupResponse:
+    """What the learner did in their latest session, the strongest moment, and the next step."""
+    data = await wrapup.view(db, current_user)
+    return ExperienceWrapupResponse(
+        data=ExperienceWrapupOut(
+            summary=ExperienceSummaryOut(**data["summary"]) if data["summary"] else None,
+            next=ExperienceNextOut(**data["next"]) if data["next"] else None,
+        )
     )

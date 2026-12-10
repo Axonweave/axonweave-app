@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
+import { SessionWrapup } from "@/features/intelligence/experience/session-wrapup";
 import { Warmup } from "@/features/intelligence/experience/warmup";
 import { SessionComposer } from "@/features/intelligence/experience/session-composer";
 import { TodayScreen } from "@/features/intelligence/experience/today-screen";
@@ -37,6 +38,7 @@ export default function DashboardPage() {
         <TodayScreen />
         <SessionComposer />
         <Warmup />
+        <SessionWrapup />
         <ExamWeekBanner />
         <ReadinessCard />
         <WeekPlan />
