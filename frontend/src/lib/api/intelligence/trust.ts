@@ -32,3 +32,18 @@ export const experimentsApi = {
   stop: () =>
     api.post<TrustExperiments>("/intelligence/trust/experiments/stop").then((r) => r.data),
 };
+
+export type TrustLocalProfile = S["TrustLocalProfileOut"];
+
+export const localProfileApi = {
+  get: () => api.get<TrustLocalProfile>("/intelligence/trust/local-profile").then((r) => r.data),
+  setEnabled: (enabled: boolean) =>
+    api
+      .put<TrustLocalProfile>("/intelligence/trust/local-profile", { enabled })
+      .then((r) => r.data),
+  sendDays: (days: { day: string; events: number }[]) =>
+    api
+      .put<TrustLocalProfile>("/intelligence/trust/local-profile/days", { days })
+      .then((r) => r.data),
+  deleteDays: () => api.delete<{ deleted: number }>("/intelligence/trust/local-profile/days"),
+};

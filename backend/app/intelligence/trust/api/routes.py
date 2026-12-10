@@ -10,11 +10,15 @@ from app.intelligence.trust.api.schemas import (
     TrustExperimentOut,
     TrustExperimentResponse,
     TrustExperimentStartIn,
+    TrustLocalDaysIn,
+    TrustLocalProfileOut,
+    TrustLocalProfileResponse,
+    TrustLocalSwitchIn,
     TrustPrivacyOut,
     TrustPrivacyResponse,
     TrustSignalSwitchIn,
 )
-from app.intelligence.trust.service import experiments
+from app.intelligence.trust.service import experiments, local_profile
 from app.intelligence.trust.service.privacy import dashboard, delete_signal_data, set_signal
 
 router = APIRouter(prefix="/trust", tags=["trust"])
@@ -68,4 +72,42 @@ async def post_experiment_stop(current_user: ActiveUser, db: DbSession) -> Trust
     """Stop early. The feature is switched back on and the result so far is shown."""
     return TrustExperimentResponse(
         data=TrustExperimentOut(**await experiments.stop(db, current_user.id))
+    )
+
+
+_local = [Depends(require_flag("trust.local_profile"))]
+
+
+@router.get("/local-profile", response_model=TrustLocalProfileResponse, dependencies=_local)
+async def get_local_profile(current_user: ActiveUser, db: DbSession) -> TrustLocalProfileResponse:
+    """Whether the profile is built on this device, and the daily counts it has sent."""
+    return TrustLocalProfileResponse(
+        data=TrustLocalProfileOut(**await local_profile.view(db, current_user.id))
+    )
+
+
+@router.put("/local-profile", response_model=TrustLocalProfileResponse, dependencies=_local)
+async def put_local_profile(
+    body: TrustLocalSwitchIn, current_user: ActiveUser, db: DbSession
+) -> TrustLocalProfileResponse:
+    """Switch local-first on or off. While on, raw study events are not stored on the server."""
+    data = await local_profile.set_enabled(db, current_user.id, body.enabled)
+    return TrustLocalProfileResponse(data=TrustLocalProfileOut(**data))
+
+
+@router.put("/local-profile/days", response_model=TrustLocalProfileResponse, dependencies=_local)
+async def put_local_days(
+    body: TrustLocalDaysIn, current_user: ActiveUser, db: DbSession
+) -> TrustLocalProfileResponse:
+    """Daily counts built on the device (study marks per day). Refused while switched off."""
+    rows = [(d.day, d.events) for d in body.days]
+    data = await local_profile.send_days(db, current_user.id, rows)
+    return TrustLocalProfileResponse(data=TrustLocalProfileOut(**data))
+
+
+@router.delete("/local-profile/days", response_model=TrustDeleteResponse, dependencies=_local)
+async def delete_local_days(current_user: ActiveUser, db: DbSession) -> TrustDeleteResponse:
+    """Delete the daily counts this device has sent."""
+    return TrustDeleteResponse(
+        data=DeletedOut(deleted=await local_profile.delete_days(db, current_user.id))
     )

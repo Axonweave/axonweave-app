@@ -4718,6 +4718,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/trust/local-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Local Profile
+         * @description Whether the profile is built on this device, and the daily counts it has sent.
+         */
+        get: operations["get_local_profile_api_v1_intelligence_trust_local_profile_get"];
+        /**
+         * Put Local Profile
+         * @description Switch local-first on or off. While on, raw study events are not stored on the server.
+         */
+        put: operations["put_local_profile_api_v1_intelligence_trust_local_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/local-profile/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Local Days
+         * @description Daily counts built on the device (study marks per day). Refused while switched off.
+         */
+        put: operations["put_local_days_api_v1_intelligence_trust_local_profile_days_put"];
+        post?: never;
+        /**
+         * Delete Local Days
+         * @description Delete the daily counts this device has sent.
+         */
+        delete: operations["delete_local_days_api_v1_intelligence_trust_local_profile_days_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/learner_model/onboarding": {
         parameters: {
             query?: never;
@@ -14093,6 +14141,52 @@ export interface components {
             feature: string;
             /** Consent */
             consent: boolean;
+        };
+        /** TrustLocalDayIn */
+        TrustLocalDayIn: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Events */
+            events: number;
+        };
+        /** TrustLocalDayOut */
+        TrustLocalDayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Events */
+            events: number;
+        };
+        /** TrustLocalDaysIn */
+        TrustLocalDaysIn: {
+            /** Days */
+            days: components["schemas"]["TrustLocalDayIn"][];
+        };
+        /** TrustLocalProfileOut */
+        TrustLocalProfileOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Days */
+            days: components["schemas"]["TrustLocalDayOut"][];
+        };
+        /** TrustLocalProfileResponse */
+        TrustLocalProfileResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustLocalProfileOut"];
+        };
+        /** TrustLocalSwitchIn */
+        TrustLocalSwitchIn: {
+            /** Enabled */
+            enabled: boolean;
         };
         /** TrustPrivacyOut */
         TrustPrivacyOut: {
@@ -26495,6 +26589,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_local_profile_api_v1_intelligence_trust_local_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_local_profile_api_v1_intelligence_trust_local_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustLocalSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_local_days_api_v1_intelligence_trust_local_profile_days_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustLocalDaysIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_local_days_api_v1_intelligence_trust_local_profile_days_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustDeleteResponse"];
                 };
             };
             /** @description Validation Error */

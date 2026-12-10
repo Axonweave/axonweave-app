@@ -1,5 +1,7 @@
 """Shapes of the trust endpoints (names prefixed `Trust`)."""
 
+import datetime as dt
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.intelligence.shared.schemas import DeletedOut
@@ -75,3 +77,31 @@ class TrustExperimentResponse(BaseModel):
 class TrustExperimentStartIn(BaseModel):
     feature: str = Field(min_length=1, max_length=32)
     consent: bool  # the learner agrees to compare their own recall in the two weeks
+
+
+class TrustLocalDayOut(BaseModel):
+    day: dt.date
+    events: int
+
+
+class TrustLocalProfileOut(BaseModel):
+    enabled: bool
+    days: list[TrustLocalDayOut]  # the counts this device has sent
+
+
+class TrustLocalProfileResponse(BaseModel):
+    success: bool = True
+    data: TrustLocalProfileOut
+
+
+class TrustLocalSwitchIn(BaseModel):
+    enabled: bool
+
+
+class TrustLocalDayIn(BaseModel):
+    day: dt.date
+    events: int = Field(ge=0, le=5000)
+
+
+class TrustLocalDaysIn(BaseModel):
+    days: list[TrustLocalDayIn] = Field(max_length=60)

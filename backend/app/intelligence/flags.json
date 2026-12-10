@@ -643,5 +643,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "trust.local_profile": {
+    "enabled": false,
+    "description": "Builds the learner's profile on their device and sends only daily counts; raw study events are not stored on the server while on.",
+    "risk": "Off by default per learner; stops raw event storage for that learner, so event-based features see no new data.",
+    "requires": [
+      "trust.privacy_dashboard",
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

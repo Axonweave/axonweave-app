@@ -54,4 +54,9 @@ class UserPreferences(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
     )
 
+    # Local-first profile: raw study events stay on the device; only daily counts are sent.
+    local_profile: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=expression.false()
+    )
+
     user: Mapped["User"] = relationship("User", back_populates="preferences")

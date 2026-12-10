@@ -1,9 +1,19 @@
 """Tables of the trust module."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, text
+from sqlalchemy import (
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -36,3 +46,19 @@ class PersonalExperiment(UUIDPrimaryKeyMixin, Base):
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     previous_value: Mapped[str] = mapped_column(String(16), nullable=False)
+
+
+class LocalProfileDay(UUIDPrimaryKeyMixin, Base):
+    """One day's count sent by a learner's device in local-first mode. Counts only."""
+
+    __tablename__ = "local_profile_days"
+    __table_args__ = (
+        UniqueConstraint("user_id", "day", name="uq_local_profile_days_day"),
+        CheckConstraint("events >= 0", name="ck_local_profile_counts"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    events: Mapped[int] = mapped_column(Integer, nullable=False)

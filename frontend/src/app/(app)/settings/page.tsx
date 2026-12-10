@@ -15,6 +15,7 @@ import { MyDoubts } from "@/features/intelligence/usage-signals/my-doubts";
 import { LanguageSetting } from "@/features/intelligence/tutor-policy/language-setting";
 import { TryFirstSetting } from "@/features/intelligence/tutor-policy/try-first-setting";
 import { OnboardingCard } from "@/features/intelligence/learner-model/onboarding-card";
+import { LocalProfileSetting } from "@/features/intelligence/trust/local-profile-setting";
 import { PrivacyDashboard } from "@/features/intelligence/trust/privacy-dashboard";
 import { PreferencesForm } from "@/features/study/preferences-form";
 import { profileApi } from "@/lib/api/profile";
@@ -553,6 +554,7 @@ export default function SettingsPage() {
             <ReviewTimingCard />
             <MyDoubts />
             <PrivacyDashboard />
+            <LocalProfileSetting />
           </div>
         )}
         {tab === "security" && <SecurityTab />}

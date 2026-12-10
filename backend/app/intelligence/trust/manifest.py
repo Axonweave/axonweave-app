@@ -9,5 +9,6 @@ MANIFEST = Manifest(
         "trust.explain_why",
         "trust.privacy_dashboard",
         "trust.personal_experiments",
+        "trust.local_profile",
     ),
 )
