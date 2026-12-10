@@ -1,0 +1,9 @@
+"""Manifest of the experience module."""
+
+from app.intelligence.shared.manifest import Manifest
+
+MANIFEST = Manifest(
+    name="experience",
+    version="1.0.0",
+    flags=("experience.today_screen",),
+)

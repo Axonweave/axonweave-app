@@ -4910,6 +4910,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Today
+         * @description The best three next steps by value per minute, each with how long it takes and why.
+         */
+        get: operations["get_today_api_v1_intelligence_experience_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7024,6 +7044,37 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["EvidenceSummaryOut"];
+        };
+        /** ExperienceActionOut */
+        ExperienceActionOut: {
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+            /** Href */
+            href: string;
+            /** Minutes */
+            minutes: number;
+            /** Why */
+            why: string | null;
+        };
+        /** ExperienceTodayOut */
+        ExperienceTodayOut: {
+            /** Actions */
+            actions: components["schemas"]["ExperienceActionOut"][];
+            /** Exam Days */
+            exam_days: number | null;
+            /** Exam Subject */
+            exam_subject: string | null;
+        };
+        /** ExperienceTodayResponse */
+        ExperienceTodayResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceTodayOut"];
         };
         /** ExportOut */
         ExportOut: {
@@ -26121,6 +26172,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_today_api_v1_intelligence_experience_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceTodayResponse"];
                 };
             };
             /** @description Validation Error */

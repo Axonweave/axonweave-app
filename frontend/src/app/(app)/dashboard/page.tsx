@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
+import { TodayScreen } from "@/features/intelligence/experience/today-screen";
 import { ExamWeekBanner } from "@/features/intelligence/planning/exam-week-banner";
 import { CalendarSlots } from "@/features/intelligence/planning/calendar-slots";
 import { WeekPlan } from "@/features/intelligence/planning/week-plan";
@@ -31,6 +32,7 @@ export default function DashboardPage() {
       <QuickActions onCreateWorkspace={() => setCreateOpen(true)} />
       <div key={version} className="space-y-8">
         <StatsStrip />
+        <TodayScreen />
         <ExamWeekBanner />
         <ReadinessCard />
         <WeekPlan />

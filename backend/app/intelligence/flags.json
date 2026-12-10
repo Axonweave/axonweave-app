@@ -497,5 +497,18 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.today_screen": {
+    "enabled": false,
+    "description": "A Today screen with the best three next steps, ranked by value per minute, each with its time and reason.",
+    "risk": "Display only; reads the learner's own data.",
+    "requires": [
+      "learner_model.onboarding",
+      "planning.readiness_forecast",
+      "trust.explain_why",
+      "learner_model.insight_cards"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
