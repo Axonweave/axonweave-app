@@ -654,5 +654,13 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "social.rooms": {
+    "enabled": false,
+    "description": "Invite-link quiet study rooms that show how many people are studying now, with no chat and no names.",
+    "risk": "Opt-in presence only; invite link only, no public rooms; leave and revoke at any time.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

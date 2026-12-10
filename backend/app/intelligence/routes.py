@@ -16,6 +16,7 @@ from app.intelligence.learner_lab.api.routes import router as learner_lab_router
 from app.intelligence.learner_model.api.routes import router as learner_model_router
 from app.intelligence.planning.api.routes import router as planning_router
 from app.intelligence.practice.api.routes import router as practice_router
+from app.intelligence.social.api.routes import router as social_router
 from app.intelligence.trust.api.routes import router as trust_router
 from app.intelligence.tutor_policy.api.routes import router as tutor_policy_router
 from app.intelligence.usage_signals.api.routes import router as usage_signals_router
@@ -30,6 +31,7 @@ router.include_router(planning_router)
 router.include_router(practice_router)
 router.include_router(graph_learning_router)
 router.include_router(inputs_router)
+router.include_router(social_router)
 router.include_router(tutor_policy_router)
 
 

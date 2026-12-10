@@ -13,6 +13,8 @@ from app.intelligence.models import (
     MisconceptionCluster,
     NoteRewrite,
     PersonalExperiment,
+    StudyRoom,
+    StudyRoomMember,
     SubjectExam,
     TutorSettings,
 )
@@ -96,6 +98,8 @@ __all__ = [
     "SubjectExam",
     "CalendarBlock",
     "ConceptMilestone",
+    "StudyRoom",
+    "StudyRoomMember",
     "LocalProfileDay",
     "PersonalExperiment",
     "LearnerLinkChoice",

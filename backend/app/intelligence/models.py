@@ -12,6 +12,7 @@ from app.intelligence.learner_model.data.models import (
 )
 from app.intelligence.planning.data.models import CalendarBlock
 from app.intelligence.practice.data.models import FlawExercise, NoteRewrite
+from app.intelligence.social.data.models import StudyRoom, StudyRoomMember
 from app.intelligence.trust.data.models import LocalProfileDay, PersonalExperiment
 from app.intelligence.tutor_policy.data.models import DoubtCheck, TutorSettings
 from app.intelligence.usage_signals.data.models import DoubtedPassage
@@ -19,6 +20,8 @@ from app.intelligence.usage_signals.data.models import DoubtedPassage
 __all__ = [
     "CalendarBlock",
     "ConceptMilestone",
+    "StudyRoom",
+    "StudyRoomMember",
     "LocalProfileDay",
     "PersonalExperiment",
     "LearnerLinkChoice",
