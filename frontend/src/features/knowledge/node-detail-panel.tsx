@@ -11,6 +11,7 @@ import { ConceptResearchSection } from "@/features/research/concept-research";
 import { EvidenceSource } from "./evidence-source";
 import { VoiceViva } from "@/features/intelligence/practice/voice-viva";
 import { SpotMistake } from "@/features/intelligence/practice/spot-mistake";
+import { LinkEditor } from "@/features/intelligence/graph-learning/link-editor";
 import { TeachBack } from "@/features/intelligence/tutor-policy/teach-back";
 import { ShakyBadge } from "@/features/intelligence/usage-signals/shaky-badge";
 import { WhyStuck } from "@/features/intelligence/learner-lab/why-stuck";
@@ -272,6 +273,7 @@ export function NodeDetailPanel({
       <ConceptResearchSection nodeId={nodeId} />
 
       <ShakyBadge conceptId={nodeId} />
+      <LinkEditor conceptId={nodeId} />
       <TeachBack conceptId={nodeId} />
       <SpotMistake conceptId={nodeId} />
       <VoiceViva conceptId={nodeId} />

@@ -2,6 +2,7 @@
 `app/models/__init__.py` imports this one file; each new module's models get one line here."""
 
 from app.intelligence.experience.data.models import ConceptMilestone
+from app.intelligence.graph_learning.data.models import LearnerLinkChoice
 from app.intelligence.learner_lab.data.models import LearnerEvent
 from app.intelligence.learner_model.data.models import (
     InsightDismissal,
@@ -17,6 +18,7 @@ from app.intelligence.usage_signals.data.models import DoubtedPassage
 __all__ = [
     "CalendarBlock",
     "ConceptMilestone",
+    "LearnerLinkChoice",
     "FlawExercise",
     "NoteRewrite",
     "DoubtedPassage",

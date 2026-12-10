@@ -5480,6 +5480,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Links
+         * @description The links around a concept with the learner's own choices on top (404 if not theirs).
+         */
+        get: operations["get_links_api_v1_intelligence_graph_learning_concepts__concept_id__links_get"];
+        /**
+         * Put Link
+         * @description Accept, reject or add a link, optionally with the learner's own wording. The shared
+         *     extracted graph is never changed.
+         */
+        put: operations["put_link_api_v1_intelligence_graph_learning_concepts__concept_id__links_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/links/{choice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Link Choice
+         * @description Undo one of the learner's choices.
+         */
+        delete: operations["delete_link_choice_api_v1_intelligence_graph_learning_concepts__concept_id__links__choice_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -7900,6 +7945,71 @@ export interface components {
             settings_schema: {
                 [key: string]: unknown;
             };
+        };
+        /** GraphChoiceIn */
+        GraphChoiceIn: {
+            /**
+             * Other Id
+             * Format: uuid
+             */
+            other_id: string;
+            /** Relationship Type */
+            relationship_type: string;
+            /**
+             * Outgoing
+             * @default true
+             */
+            outgoing: boolean;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "accept" | "reject" | "add";
+            /** Label */
+            label?: string | null;
+        };
+        /** GraphLinkOut */
+        GraphLinkOut: {
+            /** Choice Id */
+            choice_id: string | null;
+            /**
+             * Other Id
+             * Format: uuid
+             */
+            other_id: string;
+            /** Other Name */
+            other_name: string;
+            /** Relationship Type */
+            relationship_type: string;
+            /** Outgoing */
+            outgoing: boolean;
+            /** Status */
+            status: string;
+            /** Origin */
+            origin: string;
+            /** Label */
+            label: string | null;
+        };
+        /** GraphLinksOut */
+        GraphLinksOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Links */
+            links: components["schemas"]["GraphLinkOut"][];
+        };
+        /** GraphLinksResponse */
+        GraphLinksResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["GraphLinksOut"];
         };
         /** GraphOut */
         GraphOut: {
@@ -27468,6 +27578,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeVivaResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_links_api_v1_intelligence_graph_learning_concepts__concept_id__links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_link_api_v1_intelligence_graph_learning_concepts__concept_id__links_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GraphChoiceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_link_choice_api_v1_intelligence_graph_learning_concepts__concept_id__links__choice_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+                choice_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
                 };
             };
             /** @description Validation Error */

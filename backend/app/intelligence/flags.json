@@ -592,5 +592,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "graph_learning.learner_graph": {
+    "enabled": false,
+    "description": "The learner can accept, reject, add and reword links on their own map.",
+    "risk": "Stores the learner's own choices only; the extracted graph is never changed.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
