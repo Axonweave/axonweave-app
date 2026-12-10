@@ -16,5 +16,6 @@ MANIFEST = Manifest(
         "practice.adaptive_quiz",
         "practice.rewrite_forgotten",
         "practice.spot_mistake",
+        "practice.recall_feed",
     ),
 )

@@ -2,7 +2,7 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.ai.orchestration.runtime import Runtime
 from app.core.config import get_settings
@@ -17,6 +17,9 @@ from app.intelligence.practice.api.schemas import (
     PracticeFadeIn,
     PracticeFadeOut,
     PracticeFadeResponse,
+    PracticeFeedCardOut,
+    PracticeFeedOut,
+    PracticeFeedResponse,
     PracticeFlawAnswerIn,
     PracticeFlawAnswerOut,
     PracticeFlawAnswerResponse,
@@ -41,6 +44,7 @@ from app.intelligence.practice.service import (
     fading,
     interleaving,
     personal_review_timing,
+    recall_feed,
     rewrite_forgotten,
     spot_mistake,
     streak_recovery,
@@ -202,3 +206,24 @@ async def post_spot_mistake_answer(
     """Mark the learner's choice and show the corrected sentence."""
     data = await spot_mistake.answer(db, current_user.id, exercise_id, body.choice)
     return PracticeFlawAnswerResponse(data=PracticeFlawAnswerOut(**data))
+
+
+@router.get(
+    "/recall-feed",
+    response_model=PracticeFeedResponse,
+    dependencies=[Depends(require_flag("practice.recall_feed"))],
+)
+async def get_recall_feed(
+    current_user: ActiveUser,
+    db: DbSession,
+    size: int | None = Query(default=None, ge=1, le=20),
+) -> PracticeFeedResponse:
+    """A short, finite list of the learner's due cards, most likely forgotten first."""
+    data = await recall_feed.feed(db, current_user, size)
+    return PracticeFeedResponse(
+        data=PracticeFeedOut(
+            cards=[PracticeFeedCardOut(**c) for c in data["cards"]],
+            total_due=data["total_due"],
+            size=data["size"],
+        )
+    )

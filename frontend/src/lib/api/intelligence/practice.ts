@@ -82,3 +82,9 @@ export const spotApi = {
       .post<FlawResult>(`/intelligence/practice/spot-mistake/${id}/answer`, { choice })
       .then((r) => r.data),
 };
+
+export type RecallFeed = components["schemas"]["PracticeFeedOut"];
+
+export const feedApi = {
+  get: () => api.get<RecallFeed>("/intelligence/practice/recall-feed").then((r) => r.data),
+};

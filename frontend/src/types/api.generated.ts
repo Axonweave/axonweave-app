@@ -5219,6 +5219,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/recall-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Recall Feed
+         * @description A short, finite list of the learner's due cards, most likely forgotten first.
+         */
+        get: operations["get_recall_feed_api_v1_intelligence_practice_recall_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9651,6 +9671,42 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeFadeOut"];
+        };
+        /** PracticeFeedCardOut */
+        PracticeFeedCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+            /** Topic */
+            topic: string | null;
+            /** Material Title */
+            material_title: string;
+            /** Subject Id */
+            subject_id: string | null;
+        };
+        /** PracticeFeedOut */
+        PracticeFeedOut: {
+            /** Cards */
+            cards: components["schemas"]["PracticeFeedCardOut"][];
+            /** Total Due */
+            total_due: number;
+            /** Size */
+            size: number;
+        };
+        /** PracticeFeedResponse */
+        PracticeFeedResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFeedOut"];
         };
         /** PracticeFlawAnswerIn */
         PracticeFlawAnswerIn: {
@@ -26457,6 +26513,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeFlawAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_recall_feed_api_v1_intelligence_practice_recall_feed_get: {
+        parameters: {
+            query?: {
+                size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFeedResponse"];
                 };
             };
             /** @description Validation Error */

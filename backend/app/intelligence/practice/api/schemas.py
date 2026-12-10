@@ -159,3 +159,23 @@ class PracticeFlawAnswerOut(BaseModel):
 class PracticeFlawAnswerResponse(BaseModel):
     success: bool = True
     data: PracticeFlawAnswerOut
+
+
+class PracticeFeedCardOut(BaseModel):
+    id: uuid.UUID
+    front: str
+    back: str
+    topic: str | None
+    material_title: str
+    subject_id: uuid.UUID | None
+
+
+class PracticeFeedOut(BaseModel):
+    cards: list[PracticeFeedCardOut]
+    total_due: int  # all due cards; the feed shows only the first few
+    size: int
+
+
+class PracticeFeedResponse(BaseModel):
+    success: bool = True
+    data: PracticeFeedOut

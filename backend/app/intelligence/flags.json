@@ -455,5 +455,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.recall_feed": {
+    "enabled": false,
+    "description": "A short, finite feed of recall cards from the learner's own flashcards, most likely forgotten first.",
+    "risk": "Reads the learner's due cards; reviews use the existing review endpoint.",
+    "requires": [
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }
