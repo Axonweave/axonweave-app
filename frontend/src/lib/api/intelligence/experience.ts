@@ -39,3 +39,9 @@ export type WinMoment = components["schemas"]["ExperienceWinOut"];
 export const winApi = {
   check: () => api.post<WinMoment>("/intelligence/experience/win/check").then((r) => r.data),
 };
+
+export type GentleReturn = components["schemas"]["ExperienceReturnOut"];
+
+export const returnApi = {
+  get: () => api.get<GentleReturn>("/intelligence/experience/gentle-return").then((r) => r.data),
+};

@@ -5030,6 +5030,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/gentle-return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Gentle Return
+         * @description After days away: the few overdue cards worth saving first, and a pace for the rest.
+         */
+        get: operations["get_gentle_return_api_v1_intelligence_experience_gentle_return_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7166,6 +7186,30 @@ export interface components {
             href: string;
             /** Minutes */
             minutes: number;
+        };
+        /** ExperienceReturnOut */
+        ExperienceReturnOut: {
+            /** Applies */
+            applies: boolean;
+            /** Days Away */
+            days_away: number | null;
+            /** Overdue */
+            overdue: number;
+            /** Cards */
+            cards: components["schemas"]["ExperienceWarmupCardOut"][];
+            /** Remaining */
+            remaining: number;
+            /** Per Day */
+            per_day: number;
+        };
+        /** ExperienceReturnResponse */
+        ExperienceReturnResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceReturnOut"];
         };
         /** ExperienceSessionOut */
         ExperienceSessionOut: {
@@ -26585,6 +26629,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceWinResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_gentle_return_api_v1_intelligence_experience_gentle_return_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceReturnResponse"];
                 };
             };
             /** @description Validation Error */

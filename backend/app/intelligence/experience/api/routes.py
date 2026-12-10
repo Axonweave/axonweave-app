@@ -6,6 +6,8 @@ from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.experience.api.schemas import (
     ExperienceActionOut,
     ExperienceNextOut,
+    ExperienceReturnOut,
+    ExperienceReturnResponse,
     ExperienceSessionOut,
     ExperienceSessionResponse,
     ExperienceStepOut,
@@ -22,7 +24,15 @@ from app.intelligence.experience.api.schemas import (
     ExperienceWrapupOut,
     ExperienceWrapupResponse,
 )
-from app.intelligence.experience.service import session, today, warmup, welcome, win_moments, wrapup
+from app.intelligence.experience.service import (
+    gentle_return,
+    session,
+    today,
+    warmup,
+    welcome,
+    win_moments,
+    wrapup,
+)
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -114,4 +124,19 @@ async def post_win_check(current_user: ActiveUser, db: DbSession) -> ExperienceW
     """Look for a new mastery milestone; records it and returns at most one message a day."""
     return ExperienceWinResponse(
         data=ExperienceWinOut(**await win_moments.check(db, current_user.id))
+    )
+
+
+@router.get(
+    "/gentle-return",
+    response_model=ExperienceReturnResponse,
+    dependencies=[Depends(require_flag("experience.gentle_return"))],
+)
+async def get_gentle_return(current_user: ActiveUser, db: DbSession) -> ExperienceReturnResponse:
+    """After days away: the few overdue cards worth saving first, and a pace for the rest."""
+    data = await gentle_return.view(db, current_user)
+    return ExperienceReturnResponse(
+        data=ExperienceReturnOut(
+            **{**data, "cards": [ExperienceWarmupCardOut(**c) for c in data["cards"]]}
+        )
     )

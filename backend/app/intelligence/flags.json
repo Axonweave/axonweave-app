@@ -562,5 +562,16 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.gentle_return": {
+    "enabled": false,
+    "description": "After days away, offers a short easy restart instead of a wall of overdue cards.",
+    "risk": "Display only; the review schedule is unchanged.",
+    "requires": [
+      "experience.today_screen",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

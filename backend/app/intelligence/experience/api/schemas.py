@@ -100,3 +100,17 @@ class ExperienceWinOut(BaseModel):
 class ExperienceWinResponse(BaseModel):
     success: bool = True
     data: ExperienceWinOut
+
+
+class ExperienceReturnOut(BaseModel):
+    applies: bool  # True after a few days away with many overdue cards
+    days_away: int | None
+    overdue: int
+    cards: list[ExperienceWarmupCardOut]  # the few worth saving first
+    remaining: int  # the rest, to be spread over the next days
+    per_day: int
+
+
+class ExperienceReturnResponse(BaseModel):
+    success: bool = True
+    data: ExperienceReturnOut
