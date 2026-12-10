@@ -7,13 +7,23 @@ from fastapi import APIRouter, Depends
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.flags import require_flag
 from app.intelligence.social.api.schemas import (
+    SocialAnswerIn,
+    SocialAnswerOut,
+    SocialAnswerResponse,
+    SocialChallengeCreateIn,
+    SocialChallengeListResponse,
+    SocialChallengeOut,
+    SocialChallengeResponse,
+    SocialOpenIn,
+    SocialOpenOut,
+    SocialOpenResponse,
     SocialRoomCreateIn,
     SocialRoomJoinIn,
     SocialRoomListResponse,
     SocialRoomOut,
     SocialRoomResponse,
 )
-from app.intelligence.social.service import rooms
+from app.intelligence.social.service import challenges, rooms
 
 router = APIRouter(prefix="/social", tags=["social"])
 _rooms = [Depends(require_flag("social.rooms"))]
@@ -77,3 +87,62 @@ async def post_revoke(
     return SocialRoomListResponse(
         data=[SocialRoomOut(**r) for r in await rooms.mine(db, current_user.id)]
     )
+
+
+_challenges = [Depends(require_flag("social.challenges"))]
+
+
+@router.get("/challenges", response_model=SocialChallengeListResponse, dependencies=_challenges)
+async def get_challenges(current_user: ActiveUser, db: DbSession) -> SocialChallengeListResponse:
+    """The learner's own challenges with the scores friends got (scores only, no names)."""
+    return SocialChallengeListResponse(
+        data=[SocialChallengeOut(**c) for c in await challenges.mine(db, current_user.id)]
+    )
+
+
+@router.post("/challenges", response_model=SocialChallengeResponse, dependencies=_challenges)
+async def post_challenge(
+    body: SocialChallengeCreateIn, current_user: ActiveUser, db: DbSession
+) -> SocialChallengeResponse:
+    """Make a 3-question challenge from one of the learner's subjects. Only the questions, options
+    and right answer are copied; the token is returned once."""
+    data = await challenges.create(db, current_user.id, body.subject_id)
+    return SocialChallengeResponse(data=SocialChallengeOut(**data))
+
+
+@router.delete(
+    "/challenges/{challenge_id}",
+    response_model=SocialChallengeListResponse,
+    dependencies=_challenges,
+)
+async def delete_challenge(
+    challenge_id: uuid.UUID, current_user: ActiveUser, db: DbSession
+) -> SocialChallengeListResponse:
+    """Revoke a challenge: its link stops working."""
+    await challenges.revoke(db, current_user.id, challenge_id)
+    return SocialChallengeListResponse(
+        data=[SocialChallengeOut(**c) for c in await challenges.mine(db, current_user.id)]
+    )
+
+
+@router.post("/challenges/open", response_model=SocialOpenResponse, dependencies=_challenges)
+async def post_open(
+    body: SocialOpenIn, current_user: ActiveUser, db: DbSession
+) -> SocialOpenResponse:
+    """The questions for a friend holding the token, without the answer key (404 if invalid)."""
+    return SocialOpenResponse(
+        data=SocialOpenOut(**await challenges.open_challenge(db, current_user.id, body.token))
+    )
+
+
+@router.post(
+    "/challenges/{challenge_id}/answer",
+    response_model=SocialAnswerResponse,
+    dependencies=_challenges,
+)
+async def post_answer(
+    challenge_id: uuid.UUID, body: SocialAnswerIn, current_user: ActiveUser, db: DbSession
+) -> SocialAnswerResponse:
+    """Score a friend's answers on the server. One attempt each; the key is shown afterwards."""
+    data = await challenges.answer(db, current_user.id, challenge_id, body.answers)
+    return SocialAnswerResponse(data=SocialAnswerOut(**data))

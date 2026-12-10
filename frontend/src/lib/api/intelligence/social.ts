@@ -18,3 +18,23 @@ export const roomsApi = {
   revoke: (id: string) =>
     api.post<StudyRoom[]>(`/intelligence/social/rooms/${enc(id)}/revoke`).then((r) => r.data),
 };
+
+export type Challenge = components["schemas"]["SocialChallengeOut"];
+export type OpenChallenge = components["schemas"]["SocialOpenOut"];
+export type ChallengeAnswer = components["schemas"]["SocialAnswerOut"];
+
+export const challengesApi = {
+  list: () => api.get<Challenge[]>("/intelligence/social/challenges").then((r) => r.data),
+  create: (subjectId: string) =>
+    api
+      .post<Challenge>("/intelligence/social/challenges", { subject_id: subjectId })
+      .then((r) => r.data),
+  revoke: (id: string) =>
+    api.delete<Challenge[]>(`/intelligence/social/challenges/${enc(id)}`).then((r) => r.data),
+  open: (token: string) =>
+    api.post<OpenChallenge>("/intelligence/social/challenges/open", { token }).then((r) => r.data),
+  answer: (id: string, answers: (string | null)[]) =>
+    api
+      .post<ChallengeAnswer>(`/intelligence/social/challenges/${enc(id)}/answer`, { answers })
+      .then((r) => r.data),
+};

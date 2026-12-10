@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CreateWorkspaceDialog } from "@/features/workspaces/create-workspace-dialog";
 import { PersonalExperiments } from "@/features/intelligence/trust/personal-experiments";
+import { ChallengesLink } from "@/features/intelligence/social/challenges-link";
 import { RoomsLink } from "@/features/intelligence/social/rooms-link";
 import { WeeklyReportLink } from "@/features/intelligence/experience/weekly-report-link";
 import { SessionWrapup } from "@/features/intelligence/experience/session-wrapup";
@@ -46,6 +47,7 @@ export default function DashboardPage() {
         <SessionWrapup />
         <WeeklyReportLink />
         <RoomsLink />
+        <ChallengesLink />
         <PersonalExperiments />
         <ExamWeekBanner />
         <ReadinessCard />

@@ -662,5 +662,13 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "social.challenges": {
+    "enabled": false,
+    "description": "Send a friend a 3-question challenge from a subject through a link; they are scored on the server.",
+    "risk": "Shares only three questions with options and the right answer; never notes or sources; link is revocable and expires.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

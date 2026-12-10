@@ -5802,6 +5802,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/social/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Challenges
+         * @description The learner's own challenges with the scores friends got (scores only, no names).
+         */
+        get: operations["get_challenges_api_v1_intelligence_social_challenges_get"];
+        put?: never;
+        /**
+         * Post Challenge
+         * @description Make a 3-question challenge from one of the learner's subjects. Only the questions, options
+         *     and right answer are copied; the token is returned once.
+         */
+        post: operations["post_challenge_api_v1_intelligence_social_challenges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/{challenge_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Challenge
+         * @description Revoke a challenge: its link stops working.
+         */
+        delete: operations["delete_challenge_api_v1_intelligence_social_challenges__challenge_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Open
+         * @description The questions for a friend holding the token, without the answer key (404 if invalid).
+         */
+        post: operations["post_open_api_v1_intelligence_social_challenges_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/{challenge_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Answer
+         * @description Score a friend's answers on the server. One attempt each; the key is shown afterwards.
+         */
+        post: operations["post_answer_api_v1_intelligence_social_challenges__challenge_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -13395,6 +13480,121 @@ export interface components {
             /** Next Due At */
             next_due_at: string | null;
         };
+        /** SocialAnswerIn */
+        SocialAnswerIn: {
+            /** Answers */
+            answers: (string | null)[];
+        };
+        /** SocialAnswerOut */
+        SocialAnswerOut: {
+            /** Correct */
+            correct: number;
+            /** Total */
+            total: number;
+            /** Key */
+            key: string[];
+        };
+        /** SocialAnswerResponse */
+        SocialAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialAnswerOut"];
+        };
+        /** SocialChallengeCreateIn */
+        SocialChallengeCreateIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+        };
+        /** SocialChallengeListResponse */
+        SocialChallengeListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialChallengeOut"][];
+        };
+        /** SocialChallengeOut */
+        SocialChallengeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Questions */
+            questions: number;
+            /** Scores */
+            scores: components["schemas"]["SocialScoreOut"][];
+            /** Token */
+            token: string | null;
+        };
+        /** SocialChallengeResponse */
+        SocialChallengeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialChallengeOut"];
+        };
+        /** SocialOpenIn */
+        SocialOpenIn: {
+            /** Token */
+            token: string;
+        };
+        /** SocialOpenOut */
+        SocialOpenOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Questions */
+            questions: components["schemas"]["SocialQuestionOut"][];
+            /** Already Answered */
+            already_answered: boolean;
+            result: components["schemas"]["SocialScoreOut"] | null;
+        };
+        /** SocialOpenResponse */
+        SocialOpenResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialOpenOut"];
+        };
+        /** SocialOptionOut */
+        SocialOptionOut: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        };
+        /** SocialQuestionOut */
+        SocialQuestionOut: {
+            /** Text */
+            text: string;
+            /** Options */
+            options: components["schemas"]["SocialOptionOut"][];
+        };
         /** SocialRoomCreateIn */
         SocialRoomCreateIn: {
             /** Name */
@@ -13441,6 +13641,13 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["SocialRoomOut"];
+        };
+        /** SocialScoreOut */
+        SocialScoreOut: {
+            /** Correct */
+            correct: number;
+            /** Total */
+            total: number;
         };
         /** SourcePassageOut */
         SourcePassageOut: {
@@ -28731,6 +28938,177 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SocialRoomListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_challenges_api_v1_intelligence_social_challenges_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_challenge_api_v1_intelligence_social_challenges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialChallengeCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_challenge_api_v1_intelligence_social_challenges__challenge_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_open_api_v1_intelligence_social_challenges_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialOpenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialOpenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_answer_api_v1_intelligence_social_challenges__challenge_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialAnswerResponse"];
                 };
             };
             /** @description Validation Error */
