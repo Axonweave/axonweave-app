@@ -101,3 +101,9 @@ export const pressureApi = {
       )
       .then((r) => r.data.message),
 };
+
+export type StudyFormat = components["schemas"]["PracticeFormatOut"];
+
+export const formatApi = {
+  get: () => api.get<StudyFormat>("/intelligence/practice/format").then((r) => r.data),
+};

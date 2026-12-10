@@ -5279,6 +5279,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/practice/format": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Format
+         * @description Which study format to try today, learned from how this learner's later recall went.
+         */
+        get: operations["get_format_api_v1_intelligence_practice_format_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -9813,6 +9833,30 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["PracticeFlawOut"];
+        };
+        /** PracticeFormatOut */
+        PracticeFormatOut: {
+            /** Format */
+            format: string;
+            /** Basis */
+            basis: string;
+            /** Trials */
+            trials: {
+                [key: string]: number;
+            };
+            /** Mean Reward */
+            mean_reward: {
+                [key: string]: number;
+            };
+        };
+        /** PracticeFormatResponse */
+        PracticeFormatResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFormatOut"];
         };
         /** PracticeMixResponse */
         PracticeMixResponse: {
@@ -26699,6 +26743,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeDebriefResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_format_api_v1_intelligence_practice_format_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFormatResponse"];
                 };
             };
             /** @description Validation Error */

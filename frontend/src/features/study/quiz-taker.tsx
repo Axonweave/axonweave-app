@@ -1,5 +1,6 @@
 "use client";
 
+import { useStudyMode } from "@/features/intelligence/shared/use-study-mode";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -36,6 +37,8 @@ const SAVE_DELAY_MS = 700;
  * closed tab or a skewed clock cannot extend the time.
  */
 export function QuizTaker({ materialId }: { materialId: string }) {
+  useStudyMode("quiz");
+
   const router = useRouter();
   const routerRef = useRef(router);
   useEffect(() => {

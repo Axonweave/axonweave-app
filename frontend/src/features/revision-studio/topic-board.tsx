@@ -1,5 +1,6 @@
 "use client";
 
+import { useStudyMode } from "@/features/intelligence/shared/use-study-mode";
 import { ArrowRight, HelpCircle, Pencil, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
@@ -43,6 +44,8 @@ export function TopicBoard({
   /** Called after a recall result is saved, so the overview colours can refresh. */
   onResult: () => void;
 }) {
+  useStudyMode(mode === "read" ? "reread" : null);
+
   const [topic, setTopic] = useState<StudioTopic | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);

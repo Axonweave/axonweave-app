@@ -476,5 +476,16 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "practice.format_bandit": {
+    "enabled": false,
+    "description": "Learns whether quizzes, flashcards or rereading work better for this learner and suggests a format.",
+    "risk": "Display only; shows the evidence behind the suggestion.",
+    "requires": [
+      "usage_signals.events",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

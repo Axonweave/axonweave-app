@@ -205,3 +205,15 @@ class PracticeDebriefOut(BaseModel):
 class PracticeDebriefResponse(BaseModel):
     success: bool = True
     data: PracticeDebriefOut
+
+
+class PracticeFormatOut(BaseModel):
+    format: str  # "quiz", "flashcards" or "reread"
+    basis: str  # "default" (not enough history) or "history"
+    trials: dict[str, int]  # rewarded sessions per format
+    mean_reward: dict[str, float]  # average share of later answers right, per format
+
+
+class PracticeFormatResponse(BaseModel):
+    success: bool = True
+    data: PracticeFormatOut

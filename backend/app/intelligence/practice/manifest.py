@@ -18,5 +18,6 @@ MANIFEST = Manifest(
         "practice.spot_mistake",
         "practice.recall_feed",
         "practice.pressure_rehearsal",
+        "practice.format_bandit",
     ),
 )

@@ -28,6 +28,8 @@ from app.intelligence.practice.api.schemas import (
     PracticeFlawIn,
     PracticeFlawOut,
     PracticeFlawResponse,
+    PracticeFormatOut,
+    PracticeFormatResponse,
     PracticeMixResponse,
     PracticePickOut,
     PracticePressureCardOut,
@@ -47,6 +49,7 @@ from app.intelligence.practice.service import (
     adaptive_quiz,
     effort_rewards,
     fading,
+    format_bandit,
     interleaving,
     personal_review_timing,
     pressure_rehearsal,
@@ -266,4 +269,16 @@ async def get_pressure_debrief(
     """A calm debrief line for a finished rehearsal (the counts come from the page)."""
     return PracticeDebriefResponse(
         data=PracticeDebriefOut(message=pressure_rehearsal.summary(total, got, unanswered))
+    )
+
+
+@router.get(
+    "/format",
+    response_model=PracticeFormatResponse,
+    dependencies=[Depends(require_flag("practice.format_bandit"))],
+)
+async def get_format(current_user: ActiveUser, db: DbSession) -> PracticeFormatResponse:
+    """Which study format to try today, learned from how this learner's later recall went."""
+    return PracticeFormatResponse(
+        data=PracticeFormatOut(**await format_bandit.view(db, current_user.id))
     )
