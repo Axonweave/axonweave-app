@@ -4970,6 +4970,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/warmup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Warmup
+         * @description Three cards from recent sessions that are most likely to have faded.
+         */
+        get: operations["get_warmup_api_v1_intelligence_experience_warmup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7144,6 +7164,32 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ExperienceTodayOut"];
+        };
+        /** ExperienceWarmupCardOut */
+        ExperienceWarmupCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+        };
+        /** ExperienceWarmupOut */
+        ExperienceWarmupOut: {
+            /** Cards */
+            cards: components["schemas"]["ExperienceWarmupCardOut"][];
+        };
+        /** ExperienceWarmupResponse */
+        ExperienceWarmupResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWarmupOut"];
         };
         /** ExperienceWelcomeOut */
         ExperienceWelcomeOut: {
@@ -26352,6 +26398,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceSessionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_warmup_api_v1_intelligence_experience_warmup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWarmupResponse"];
                 };
             };
             /** @description Validation Error */

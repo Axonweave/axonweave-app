@@ -21,3 +21,9 @@ export const sessionApi = {
       .get<ComposedSession>(`/intelligence/experience/session?minutes=${minutes}`)
       .then((r) => r.data),
 };
+
+export type Warmup = components["schemas"]["ExperienceWarmupOut"];
+
+export const warmupApi = {
+  get: () => api.get<Warmup>("/intelligence/experience/warmup").then((r) => r.data),
+};

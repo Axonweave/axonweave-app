@@ -9,5 +9,6 @@ MANIFEST = Manifest(
         "experience.today_screen",
         "experience.welcome_card",
         "experience.session_composer",
+        "experience.warmup",
     ),
 )

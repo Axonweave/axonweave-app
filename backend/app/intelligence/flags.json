@@ -533,5 +533,15 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.warmup": {
+    "enabled": false,
+    "description": "Starts a session with 3 questions from last time, the ones most likely to have faded.",
+    "risk": "Display only; reviews use the normal review endpoint.",
+    "requires": [
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

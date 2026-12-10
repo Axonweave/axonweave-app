@@ -10,10 +10,13 @@ from app.intelligence.experience.api.schemas import (
     ExperienceStepOut,
     ExperienceTodayOut,
     ExperienceTodayResponse,
+    ExperienceWarmupCardOut,
+    ExperienceWarmupOut,
+    ExperienceWarmupResponse,
     ExperienceWelcomeOut,
     ExperienceWelcomeResponse,
 )
-from app.intelligence.experience.service import session, today, welcome
+from app.intelligence.experience.service import session, today, warmup, welcome
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -64,4 +67,17 @@ async def get_session(
             asked=data["asked"],
             steps=[ExperienceStepOut(**s) for s in data["steps"]],
         )
+    )
+
+
+@router.get(
+    "/warmup",
+    response_model=ExperienceWarmupResponse,
+    dependencies=[Depends(require_flag("experience.warmup"))],
+)
+async def get_warmup(current_user: ActiveUser, db: DbSession) -> ExperienceWarmupResponse:
+    """Three cards from recent sessions that are most likely to have faded."""
+    data = await warmup.view(db, current_user)
+    return ExperienceWarmupResponse(
+        data=ExperienceWarmupOut(cards=[ExperienceWarmupCardOut(**c) for c in data["cards"]])
     )

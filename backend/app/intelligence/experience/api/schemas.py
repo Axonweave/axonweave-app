@@ -1,5 +1,7 @@
 """Shapes of the experience endpoints (names prefixed `Experience`)."""
 
+import uuid
+
 from pydantic import BaseModel
 
 
@@ -48,3 +50,18 @@ class ExperienceSessionOut(BaseModel):
 class ExperienceSessionResponse(BaseModel):
     success: bool = True
     data: ExperienceSessionOut
+
+
+class ExperienceWarmupCardOut(BaseModel):
+    id: uuid.UUID
+    front: str
+    back: str
+
+
+class ExperienceWarmupOut(BaseModel):
+    cards: list[ExperienceWarmupCardOut]
+
+
+class ExperienceWarmupResponse(BaseModel):
+    success: bool = True
+    data: ExperienceWarmupOut
