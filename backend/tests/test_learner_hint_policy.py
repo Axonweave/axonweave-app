@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tests.learner_lab_helpers import make_learner, make_world
 
-PATH = "/api/v1/learner/hint-policy"
+PATH = "/api/v1/intelligence/learner_lab/hint-policy"
 NOW = datetime.now(UTC)
 
 

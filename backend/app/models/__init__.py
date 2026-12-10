@@ -1,4 +1,27 @@
 # Import all models so Alembic autogenerate sees the full metadata.
+from app.intelligence.models import (
+    CalendarBlock,
+    ConceptMilestone,
+    DoubtCheck,
+    DoubtedPassage,
+    FlawExercise,
+    FriendChallenge,
+    FriendChallengeResult,
+    InsightDismissal,
+    LearnerEvent,
+    LearnerGoal,
+    LearnerLinkChoice,
+    LocalProfileDay,
+    MentorDigest,
+    MisconceptionCluster,
+    NoteRewrite,
+    PersonalExperiment,
+    SharedMap,
+    StudyRoom,
+    StudyRoomMember,
+    SubjectExam,
+    TutorSettings,
+)
 from app.models.activity_log import ActivityLog
 from app.models.ai_usage_record import AiUsageRecord
 from app.models.chapter import Chapter
@@ -26,7 +49,6 @@ from app.models.learner import (
     LearnerMisconception,
     LearnerMisconceptionEvidence,
 )
-from app.models.learner_event import LearnerEvent
 from app.models.llm_provider import LLMModel, LLMModelPrice, LLMProvider
 from app.models.message import Message, MessageFeedback
 from app.models.message_citation import MessageCitation
@@ -72,7 +94,27 @@ from app.models.workspace import Workspace
 
 __all__ = [
     "RevisionNote",
+    "DoubtedPassage",
     "LearnerEvent",
+    "InsightDismissal",
+    "LearnerGoal",
+    "MisconceptionCluster",
+    "SubjectExam",
+    "CalendarBlock",
+    "ConceptMilestone",
+    "FriendChallenge",
+    "FriendChallengeResult",
+    "MentorDigest",
+    "SharedMap",
+    "StudyRoom",
+    "StudyRoomMember",
+    "LocalProfileDay",
+    "PersonalExperiment",
+    "LearnerLinkChoice",
+    "DoubtCheck",
+    "FlawExercise",
+    "NoteRewrite",
+    "TutorSettings",
     "RevisionStudioVisit",
     "RevisionTopic",
     "KnowledgeConceptLink",

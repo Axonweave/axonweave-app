@@ -12,7 +12,7 @@ NOW = datetime.now(UTC)
 
 
 def url(subject_id: uuid.UUID, concept_id: uuid.UUID) -> str:
-    return f"/api/v1/learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis"
+    return f"/api/v1/intelligence/learner_lab/subjects/{subject_id}/concepts/{concept_id}/diagnosis"
 
 
 async def test_flag_off_is_404(client: AsyncClient, db_session: AsyncSession) -> None:

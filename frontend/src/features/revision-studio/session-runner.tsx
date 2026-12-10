@@ -11,6 +11,8 @@ import {
   type StudioSession,
   type StudioSessionItem,
 } from "@/lib/api/revision-studio";
+import { ConfidenceTap } from "@/features/intelligence/learner-model/confidence-tap";
+import type { Confidence } from "@/lib/api/revision-studio";
 import { STATE_META, STATE_ORDER, StateTag } from "./state-meta";
 
 type Result = { item: StudioSessionItem; result: "got_it" | "forgot" };
@@ -38,6 +40,7 @@ export function SessionRunner({
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const [after, setAfter] = useState<StudioOverview | null>(null);
   const [tick, setTick] = useState(0);
@@ -169,10 +172,11 @@ export function SessionRunner({
   const answer = async (result: "got_it" | "forgot") => {
     setBusy(true);
     try {
-      await studioApi.recall(subjectId, note.id, result);
+      await studioApi.recall(subjectId, note.id, result, confidence ?? undefined);
       setResults((r) => [...r, { item, result }]);
       onResult();
       setRevealed(false);
+      setConfidence(null);
       setIndex((i) => i + 1);
     } catch {
       setError("Could not save that result. Try again.");
@@ -223,9 +227,12 @@ export function SessionRunner({
             </div>
           </>
         ) : (
-          <Button size="sm" variant="outline" onClick={() => setRevealed(true)}>
-            Tap to recall
-          </Button>
+          <div className="space-y-2">
+            <ConfidenceTap value={confidence} onChange={setConfidence} />
+            <Button size="sm" variant="outline" onClick={() => setRevealed(true)}>
+              Tap to recall
+            </Button>
+          </div>
         )}
       </div>
     </section>

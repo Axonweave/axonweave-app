@@ -184,12 +184,10 @@ def celery_eager() -> Generator[None, None, None]:
 
 
 @pytest.fixture
-def lab_on(monkeypatch: pytest.MonkeyPatch) -> Generator[None, None, None]:
-    """Switch the Learner Lab on (it is off by default) for one test."""
-    from app.core.config import get_settings
+def lab_on() -> Generator[None, None, None]:
+    """Switch every Learner Lab flag on for one test (they are all off by default)."""
+    from app.intelligence.flags import override_flags
+    from app.intelligence.learner_lab.manifest import MANIFEST
 
-    monkeypatch.setenv("LEARNER_LAB_ENABLED", "true")
-    get_settings.cache_clear()
-    yield
-    monkeypatch.undo()
-    get_settings.cache_clear()
+    with override_flags(dict.fromkeys(MANIFEST.flags, True)):
+        yield

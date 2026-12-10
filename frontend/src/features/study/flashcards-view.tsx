@@ -1,5 +1,6 @@
 "use client";
 
+import { useStudyMode } from "@/features/intelligence/shared/use-study-mode";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, RefreshCw, Shuffle, Star, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,8 @@ export function shuffled<T>(items: T[], random: () => number = Math.random): T[]
 /* ───────── study mode ───────── */
 
 export function StudyMode({ cards, unavailable }: { cards: Flashcard[]; unavailable: string[] }) {
+  useStudyMode("flashcards");
+
   const [order, setOrder] = useState(cards);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);

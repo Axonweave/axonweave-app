@@ -4265,7 +4265,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/settings": {
+    "/api/v1/intelligence/learner_lab/settings": {
         parameters: {
             query?: never;
             header?: never;
@@ -4276,12 +4276,12 @@ export interface paths {
          * Get Settings View
          * @description Whether study tracking exists on this server and whether this learner has allowed it.
          */
-        get: operations["get_settings_view_api_v1_learner_settings_get"];
+        get: operations["get_settings_view_api_v1_intelligence_learner_lab_settings_get"];
         /**
          * Put Settings
          * @description The consent card and the "Learn from how I study" switch.
          */
-        put: operations["put_settings_api_v1_learner_settings_put"];
+        put: operations["put_settings_api_v1_intelligence_learner_lab_settings_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4289,7 +4289,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/events/batch": {
+    "/api/v1/intelligence/learner_lab/events/batch": {
         parameters: {
             query?: never;
             header?: never;
@@ -4302,14 +4302,14 @@ export interface paths {
          * Record Events
          * @description Session marks from the browser. Stores nothing unless the learner has allowed tracking.
          */
-        post: operations["record_events_api_v1_learner_events_batch_post"];
+        post: operations["record_events_api_v1_intelligence_learner_lab_events_batch_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/profile": {
+    "/api/v1/intelligence/learner_lab/profile": {
         parameters: {
             query?: never;
             header?: never;
@@ -4320,7 +4320,7 @@ export interface paths {
          * Get Profile
          * @description A plain-English summary of how this learner studies, from their own recorded events.
          */
-        get: operations["get_profile_api_v1_learner_profile_get"];
+        get: operations["get_profile_api_v1_intelligence_learner_lab_profile_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4329,7 +4329,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/events": {
+    "/api/v1/intelligence/learner_lab/events": {
         parameters: {
             query?: never;
             header?: never;
@@ -4343,13 +4343,13 @@ export interface paths {
          * Delete Events
          * @description Hard-delete every study event of this learner.
          */
-        delete: operations["delete_events_api_v1_learner_events_delete"];
+        delete: operations["delete_events_api_v1_intelligence_learner_lab_events_delete"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/mastery-shadow": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/mastery-shadow": {
         parameters: {
             query?: never;
             header?: never;
@@ -4360,7 +4360,7 @@ export interface paths {
          * Get Mastery Shadow
          * @description Shadow mode only: the lab's mastery next to the app's own. Nothing else reads or uses it.
          */
-        get: operations["get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get"];
+        get: operations["get_mastery_shadow_api_v1_intelligence_learner_lab_subjects__subject_id__mastery_shadow_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4369,7 +4369,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/concepts/{concept_id}/diagnosis": {
         parameters: {
             query?: never;
             header?: never;
@@ -4380,7 +4380,7 @@ export interface paths {
          * Get Diagnosis
          * @description Earlier concepts most likely behind a struggle with this one. Possibilities, not findings.
          */
-        get: operations["get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get"];
+        get: operations["get_diagnosis_api_v1_intelligence_learner_lab_subjects__subject_id__concepts__concept_id__diagnosis_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4389,7 +4389,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/subjects/{subject_id}/revision-plan": {
+    "/api/v1/intelligence/learner_lab/subjects/{subject_id}/revision-plan": {
         parameters: {
             query?: never;
             header?: never;
@@ -4400,7 +4400,7 @@ export interface paths {
          * Get Revision Plan
          * @description What to revise in the minutes you have. Read-only: nothing is scheduled.
          */
-        get: operations["get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get"];
+        get: operations["get_revision_plan_api_v1_intelligence_learner_lab_subjects__subject_id__revision_plan_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4409,7 +4409,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/hint-policy": {
+    "/api/v1/intelligence/learner_lab/hint-policy": {
         parameters: {
             query?: never;
             header?: never;
@@ -4422,14 +4422,14 @@ export interface paths {
          * Post Hint Policy
          * @description How much help to give now. A pure decision: nothing is stored and no access is granted.
          */
-        post: operations["post_hint_policy_api_v1_learner_hint_policy_post"];
+        post: operations["post_hint_policy_api_v1_intelligence_learner_lab_hint_policy_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/ability": {
+    "/api/v1/intelligence/learner_lab/ability": {
         parameters: {
             query?: never;
             header?: never;
@@ -4440,7 +4440,7 @@ export interface paths {
          * Get Ability
          * @description A rough rating per quiz topic from the caller's own graded answers. Never a grade.
          */
-        get: operations["get_ability_api_v1_learner_ability_get"];
+        get: operations["get_ability_api_v1_intelligence_learner_lab_ability_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4449,7 +4449,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/learner/nudge-preview": {
+    "/api/v1/intelligence/learner_lab/nudge-preview": {
         parameters: {
             query?: never;
             header?: never;
@@ -4460,7 +4460,1725 @@ export interface paths {
          * Get Nudge Preview
          * @description What the reminder scheduler would decide now. A preview: nothing is ever sent.
          */
-        get: operations["get_nudge_preview_api_v1_learner_nudge_preview_get"];
+        get: operations["get_nudge_preview_api_v1_intelligence_learner_lab_nudge_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Events
+         * @description Usage marks from the browser. Stores nothing unless the learner has allowed tracking and the
+         *     signal is on; never stores free text.
+         */
+        post: operations["post_events_api_v1_intelligence_usage_signals_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Signals
+         * @description Every signal the app can record, and whether this learner has it switched on.
+         */
+        get: operations["get_signals_api_v1_intelligence_usage_signals_signals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/response-time": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Response Time
+         * @description Concepts the learner answers correctly but slowly, compared with their own usual pace.
+         */
+        get: operations["get_response_time_api_v1_intelligence_usage_signals_response_time_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/enactment-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Enactment Check
+         * @description Should the app offer a short recall now? Recorded, so at most once per session.
+         */
+        post: operations["post_enactment_check_api_v1_intelligence_usage_signals_enactment_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Attention
+         * @description How long a piece of study to offer, from the learner's own focus history.
+         */
+        get: operations["get_attention_api_v1_intelligence_usage_signals_attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/repair-styles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Repair Styles
+         * @description Which explanation styles need fewer re-asks for this learner.
+         */
+        get: operations["get_repair_styles_api_v1_intelligence_usage_signals_repair_styles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/doubted-passages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Doubts
+         * @description "My doubts": the learner's newest doubted passages.
+         */
+        get: operations["get_my_doubts_api_v1_intelligence_usage_signals_doubted_passages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/usage_signals/doubted-passages/messages/{message_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Message Doubts
+         * @description Doubted ranges of one answer, for the underline. Only the owner's; empty otherwise.
+         */
+        get: operations["get_message_doubts_api_v1_intelligence_usage_signals_doubted_passages_messages__message_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Privacy
+         * @description Every signal the app can record, whether it is on, and how much has been recorded.
+         */
+        get: operations["get_privacy_api_v1_intelligence_trust_privacy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/privacy/signals/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Signal
+         * @description Switch one signal on or off. A switched-off signal records nothing.
+         */
+        put: operations["put_signal_api_v1_intelligence_trust_privacy_signals__key__put"];
+        post?: never;
+        /**
+         * Delete Signal
+         * @description Delete what was recorded under one signal.
+         */
+        delete: operations["delete_signal_api_v1_intelligence_trust_privacy_signals__key__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/experiments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Experiments
+         * @description What can be tried, the running experiment, and the latest result with its uncertainty.
+         */
+        get: operations["get_experiments_api_v1_intelligence_trust_experiments_get"];
+        put?: never;
+        /**
+         * Post Experiment
+         * @description Start a week without one feature (needs the learner's consent). Switched back on after.
+         */
+        post: operations["post_experiment_api_v1_intelligence_trust_experiments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/experiments/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Experiment Stop
+         * @description Stop early. The feature is switched back on and the result so far is shown.
+         */
+        post: operations["post_experiment_stop_api_v1_intelligence_trust_experiments_stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/local-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Local Profile
+         * @description Whether the profile is built on this device, and the daily counts it has sent.
+         */
+        get: operations["get_local_profile_api_v1_intelligence_trust_local_profile_get"];
+        /**
+         * Put Local Profile
+         * @description Switch local-first on or off. While on, raw study events are not stored on the server.
+         */
+        put: operations["put_local_profile_api_v1_intelligence_trust_local_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/trust/local-profile/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Local Days
+         * @description Daily counts built on the device (study marks per day). Refused while switched off.
+         */
+        put: operations["put_local_days_api_v1_intelligence_trust_local_profile_days_put"];
+        post?: never;
+        /**
+         * Delete Local Days
+         * @description Delete the daily counts this device has sent.
+         */
+        delete: operations["delete_local_days_api_v1_intelligence_trust_local_profile_days_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Onboarding */
+        get: operations["get_onboarding_api_v1_intelligence_learner_model_onboarding_get"];
+        /** Put Onboarding */
+        put: operations["put_onboarding_api_v1_intelligence_learner_model_onboarding_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/onboarding/skip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Skip */
+        post: operations["post_skip_api_v1_intelligence_learner_model_onboarding_skip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/onboarding/exams/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Exam */
+        put: operations["put_exam_api_v1_intelligence_learner_model_onboarding_exams__subject_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/calibration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Calibration
+         * @description How well the learner's stated confidence matches how often they are right.
+         */
+        get: operations["get_calibration_api_v1_intelligence_learner_model_calibration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/hidden-strengths": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Hidden Strengths
+         * @description Concepts the learner feels unsure about but usually answers correctly.
+         */
+        get: operations["get_hidden_strengths_api_v1_intelligence_learner_model_hidden_strengths_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/concept-memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Concept Memory
+         * @description Predicted recall per concept, from the learner's flashcard review schedule.
+         */
+        get: operations["get_concept_memory_api_v1_intelligence_learner_model_concept_memory_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/interference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Interference
+         * @description Concept pairs in a subject the learner tends to mix up (404 if the subject is not theirs).
+         */
+        get: operations["get_interference_api_v1_intelligence_learner_model_subjects__subject_id__interference_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/misconceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Misconceptions
+         * @description Groups of concepts the learner mixes up, with labels where they have been written.
+         */
+        get: operations["get_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/subjects/{subject_id}/misconceptions/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Misconceptions
+         * @description Ask the model to name groups with no label yet. They stay unnamed if no model answers.
+         */
+        post: operations["refresh_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Insights
+         * @description Up to three notes about the learner's own patterns, each with its evidence.
+         */
+        get: operations["get_insights_api_v1_intelligence_learner_model_insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/insights/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Dismiss Insight
+         * @description Hide one insight card from now on.
+         */
+        delete: operations["dismiss_insight_api_v1_intelligence_learner_model_insights__key__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/learner_model/energy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Energy
+         * @description Today's energy tap and what it means for a session. Level is null when there is none.
+         */
+        get: operations["get_energy_api_v1_intelligence_learner_model_energy_get"];
+        /**
+         * Put Energy
+         * @description Save a 1 to 5 tap. Stored only when the learner has allowed tracking.
+         */
+        put: operations["put_energy_api_v1_intelligence_learner_model_energy_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Today
+         * @description The best three next steps by value per minute, each with how long it takes and why.
+         */
+        get: operations["get_today_api_v1_intelligence_experience_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/welcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Welcome
+         * @description The first card shown when the app opens, from the Today ranking and the last session.
+         */
+        get: operations["get_welcome_api_v1_intelligence_experience_welcome_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Session
+         * @description A session for the minutes given: warm-up, practice, new material and a wrap-up.
+         */
+        get: operations["get_session_api_v1_intelligence_experience_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/warmup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Warmup
+         * @description Three cards from recent sessions that are most likely to have faded.
+         */
+        get: operations["get_warmup_api_v1_intelligence_experience_warmup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/wrapup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Wrapup
+         * @description What the learner did in their latest session, the strongest moment, and the next step.
+         */
+        get: operations["get_wrapup_api_v1_intelligence_experience_wrapup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/win/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Win Check
+         * @description Look for a new mastery milestone; records it and returns at most one message a day.
+         */
+        post: operations["post_win_check_api_v1_intelligence_experience_win_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/gentle-return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Gentle Return
+         * @description After days away: the few overdue cards worth saving first, and a pace for the rest.
+         */
+        get: operations["get_gentle_return_api_v1_intelligence_experience_gentle_return_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/experience/weekly-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Weekly Report
+         * @description This week against last week, for the learner alone, with one suggestion.
+         */
+        get: operations["get_weekly_report_api_v1_intelligence_experience_weekly_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Forecast
+         * @description Forecast readiness on exam day, as a range, for each subject with a future exam date.
+         */
+        get: operations["get_forecast_api_v1_intelligence_planning_forecast_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/exam-week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exam Week
+         * @description Whether to show exam-week mode for the nearest exam, with a compact revision length.
+         */
+        get: operations["get_exam_week_api_v1_intelligence_planning_exam_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Week
+         * @description A weekly plan: minutes per subject with an upcoming exam, for the minutes given.
+         */
+        get: operations["get_week_api_v1_intelligence_planning_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Calendar
+         * @description Replace the learner's calendar with the busy times in an uploaded .ics file.
+         */
+        put: operations["put_calendar_api_v1_intelligence_planning_calendar_put"];
+        post?: never;
+        /**
+         * Delete Calendar
+         * @description Forget the stored calendar blocks.
+         */
+        delete: operations["delete_calendar_api_v1_intelligence_planning_calendar_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/planning/calendar/slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Slots
+         * @description Suggested study slots in the next week that avoid the busy times.
+         */
+        get: operations["get_slots_api_v1_intelligence_planning_calendar_slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/review-timing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Review Timing
+         * @description The review target retention fitted to this learner, and what it rests on.
+         */
+        get: operations["get_review_timing_api_v1_intelligence_practice_review_timing_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/fade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Fade
+         * @description A Revision Studio note with more words hidden as mastery rises (404 if not the learner's).
+         */
+        post: operations["post_fade_api_v1_intelligence_practice_fade_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/subjects/{subject_id}/interleaving": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Interleaving
+         * @description Which concepts of a subject are practised mixed with others and which in blocks.
+         */
+        get: operations["get_interleaving_api_v1_intelligence_practice_subjects__subject_id__interleaving_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/conversations/{conversation_id}/thinking-ratio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Thinking Ratio
+         * @description Who wrote how much in a tutor conversation (counts only). Not the learner's: 404.
+         */
+        get: operations["get_thinking_ratio_api_v1_intelligence_practice_conversations__conversation_id__thinking_ratio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/streak": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Streak
+         * @description Today's gentle goal: it shrinks after missed days and never shames.
+         */
+        get: operations["get_streak_api_v1_intelligence_practice_streak_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/effort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Effort
+         * @description Points for recall attempts and spaced reviews today and this week. Time spent earns none.
+         */
+        get: operations["get_effort_api_v1_intelligence_practice_effort_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/quizzes/{quiz_id}/adaptive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Adaptive
+         * @description The ten questions of one of the learner's quizzes that tell the most about what they know.
+         */
+        get: operations["get_adaptive_api_v1_intelligence_practice_quizzes__quiz_id__adaptive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/notes/{note_id}/rewrite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Rewrite
+         * @description The latest rewrite of a note and whether another is due (404 if not the learner's note).
+         */
+        get: operations["get_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_get"];
+        put?: never;
+        /**
+         * Post Rewrite
+         * @description Write a fresh version of a note forgotten twice. The original note is never changed.
+         */
+        post: operations["post_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/spot-mistake": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Spot Mistake
+         * @description A short explanation of one of the learner's concepts with one deliberate mistake. Which
+         *     sentence is wrong is not returned until the learner answers.
+         */
+        post: operations["post_spot_mistake_api_v1_intelligence_practice_spot_mistake_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/spot-mistake/{exercise_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Spot Mistake Answer
+         * @description Mark the learner's choice and show the corrected sentence.
+         */
+        post: operations["post_spot_mistake_answer_api_v1_intelligence_practice_spot_mistake__exercise_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/recall-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Recall Feed
+         * @description A short, finite list of the learner's due cards, most likely forgotten first.
+         */
+        get: operations["get_recall_feed_api_v1_intelligence_practice_recall_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/pressure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pressure
+         * @description A timed set of the learner's weakest reviewed cards for the minutes chosen.
+         */
+        get: operations["get_pressure_api_v1_intelligence_practice_pressure_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/pressure/debrief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pressure Debrief
+         * @description A calm debrief line for a finished rehearsal (the counts come from the page).
+         */
+        get: operations["get_pressure_debrief_api_v1_intelligence_practice_pressure_debrief_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/format": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Format
+         * @description Which study format to try today, learned from how this learner's later recall went.
+         */
+        get: operations["get_format_api_v1_intelligence_practice_format_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/practice/viva/question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Viva Question
+         * @description One spoken-exam question about one of the learner's concepts (404 if not theirs). The
+         *     answer is marked by the teach-back endpoint; no audio is stored or sent.
+         */
+        post: operations["post_viva_question_api_v1_intelligence_practice_viva_question_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Links
+         * @description The links around a concept with the learner's own choices on top (404 if not theirs).
+         */
+        get: operations["get_links_api_v1_intelligence_graph_learning_concepts__concept_id__links_get"];
+        /**
+         * Put Link
+         * @description Accept, reject or add a link, optionally with the learner's own wording. The shared
+         *     extracted graph is never changed.
+         */
+        put: operations["put_link_api_v1_intelligence_graph_learning_concepts__concept_id__links_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/links/{choice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Link Choice
+         * @description Undo one of the learner's choices.
+         */
+        delete: operations["delete_link_choice_api_v1_intelligence_graph_learning_concepts__concept_id__links__choice_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/graph-learning/concepts/{concept_id}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Related
+         * @description Concepts of the learner's other subjects that look related (suggestions only; 404 if the
+         *     concept is not theirs).
+         */
+        get: operations["get_related_api_v1_intelligence_graph_learning_concepts__concept_id__related_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/inputs/screenshot-doubt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Screenshot Doubt
+         * @description Whether a screenshot can be asked about with the AI provider in use.
+         */
+        get: operations["get_screenshot_doubt_api_v1_intelligence_inputs_screenshot_doubt_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/inputs/handwritten-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Handwritten Notes
+         * @description Whether a photo of handwritten notes can be read with the AI provider in use.
+         */
+        get: operations["get_handwritten_notes_api_v1_intelligence_inputs_handwritten_notes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/inputs/lecture-audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Lecture Audio
+         * @description Whether a lecture recording can be turned into notes with the AI provider in use.
+         */
+        get: operations["get_lecture_audio_api_v1_intelligence_inputs_lecture_audio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Rooms
+         * @description The learner's rooms with how many people are studying now (never who).
+         */
+        get: operations["get_rooms_api_v1_intelligence_social_rooms_get"];
+        put?: never;
+        /**
+         * Post Room
+         * @description Make a room. The invite token is returned once; only its hash is stored.
+         */
+        post: operations["post_room_api_v1_intelligence_social_rooms_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/rooms/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Join
+         * @description Join with an invite token. A wrong, revoked or closed link is 404.
+         */
+        post: operations["post_join_api_v1_intelligence_social_rooms_join_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/rooms/{room_id}/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Heartbeat
+         * @description "I am studying now" (404 if the learner is not in the room).
+         */
+        post: operations["post_heartbeat_api_v1_intelligence_social_rooms__room_id__heartbeat_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/rooms/{room_id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Leave
+         * @description Leave a room at any time (the owner leaving ends it).
+         */
+        post: operations["post_leave_api_v1_intelligence_social_rooms__room_id__leave_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/rooms/{room_id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Revoke
+         * @description The owner ends the room: the invite stops working and everyone is removed.
+         */
+        post: operations["post_revoke_api_v1_intelligence_social_rooms__room_id__revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Challenges
+         * @description The learner's own challenges with the scores friends got (scores only, no names).
+         */
+        get: operations["get_challenges_api_v1_intelligence_social_challenges_get"];
+        put?: never;
+        /**
+         * Post Challenge
+         * @description Make a 3-question challenge from one of the learner's subjects. Only the questions, options
+         *     and right answer are copied; the token is returned once.
+         */
+        post: operations["post_challenge_api_v1_intelligence_social_challenges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/{challenge_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Challenge
+         * @description Revoke a challenge: its link stops working.
+         */
+        delete: operations["delete_challenge_api_v1_intelligence_social_challenges__challenge_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Open
+         * @description The questions for a friend holding the token, without the answer key (404 if invalid).
+         */
+        post: operations["post_open_api_v1_intelligence_social_challenges_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/challenges/{challenge_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Answer
+         * @description Score a friend's answers on the server. One attempt each; the key is shown afterwards.
+         */
+        post: operations["post_answer_api_v1_intelligence_social_challenges__challenge_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/maps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Maps
+         * @description The learner's active share links.
+         */
+        get: operations["get_maps_api_v1_intelligence_social_maps_get"];
+        put?: never;
+        /**
+         * Post Map
+         * @description Share a read-only snapshot of a subject's revision map (titles and links; note text only
+         *     if asked). The token is returned once and expires.
+         */
+        post: operations["post_map_api_v1_intelligence_social_maps_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/maps/{map_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Map
+         * @description Revoke a share link.
+         */
+        delete: operations["delete_map_api_v1_intelligence_social_maps__map_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/maps/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Map View
+         * @description The shared snapshot for a signed-in holder of a valid token (404 otherwise).
+         */
+        post: operations["post_map_view_api_v1_intelligence_social_maps_view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/mentor-digest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Digests
+         * @description The learner's active mentor links.
+         */
+        get: operations["get_digests_api_v1_intelligence_social_mentor_digest_get"];
+        put?: never;
+        /**
+         * Post Digest
+         * @description Share this week's doubts as titles and a status only (never text). The learner triggers it;
+         *     the token is returned once and expires.
+         */
+        post: operations["post_digest_api_v1_intelligence_social_mentor_digest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/mentor-digest/{digest_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Digest
+         * @description Revoke a mentor link.
+         */
+        delete: operations["delete_digest_api_v1_intelligence_social_mentor_digest__digest_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/social/mentor-digest/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Digest View
+         * @description The digest for a signed-in holder of a valid token (404 otherwise).
+         */
+        post: operations["post_digest_view_api_v1_intelligence_social_mentor_digest_view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/try-first": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Try First
+         * @description The learner's try-first setting and whether to show the "Show me the answer" link.
+         */
+        get: operations["get_try_first_api_v1_intelligence_tutor_policy_try_first_get"];
+        /**
+         * Put Try First
+         * @description Set try-first to on, light or off.
+         */
+        put: operations["put_try_first_api_v1_intelligence_tutor_policy_try_first_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/language": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Language
+         * @description The learner's preferred language mix and the choices.
+         */
+        get: operations["get_language_api_v1_intelligence_tutor_policy_language_get"];
+        /**
+         * Put Language
+         * @description Set the language mix (must be one of the listed choices, else 422).
+         */
+        put: operations["put_language_api_v1_intelligence_tutor_policy_language_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/doubt-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Check
+         * @description One check question from the passage of the learner's own answer (404 if not theirs, 503 if
+         *     no question could be written). The answer key is not returned.
+         */
+        post: operations["post_doubt_check_api_v1_intelligence_tutor_policy_doubt_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/doubt-check/{check_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Check Answer
+         * @description Mark the choice. The first answer counts; it is recorded as the learner's evidence.
+         */
+        post: operations["post_doubt_check_answer_api_v1_intelligence_tutor_policy_doubt_check__check_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/card-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Card Sets
+         * @description The learner's own flashcard sets, to choose where a card goes.
+         */
+        get: operations["get_card_sets_api_v1_intelligence_tutor_policy_card_sets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/doubt-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Doubt Card
+         * @description Add a flashcard made from a cleared doubt to one of the learner's own sets.
+         */
+        post: operations["post_doubt_card_api_v1_intelligence_tutor_policy_doubt_card_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/tutor_policy/teach-back": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Teach Back
+         * @description Grade the learner's own explanation of one of their concepts against its source (404 if not
+         *     theirs). Only the score is recorded; the explanation text is dropped.
+         */
+        post: operations["post_teach_back_api_v1_intelligence_tutor_policy_teach_back_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Flags
+         * @description The feature flags that are on for the current learner.
+         */
+        get: operations["get_flags_api_v1_intelligence_flags_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5545,6 +7263,11 @@ export interface components {
             success: boolean;
             data: components["schemas"]["DeleteOut"];
         };
+        /** DeletedOut */
+        DeletedOut: {
+            /** Deleted */
+            deleted: number;
+        };
         /** DetectOut */
         DetectOut: {
             /** Outcome */
@@ -5999,6 +7722,218 @@ export interface components {
             success: boolean;
             data: components["schemas"]["EvidenceSummaryOut"];
         };
+        /** ExperienceActionOut */
+        ExperienceActionOut: {
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+            /** Href */
+            href: string;
+            /** Minutes */
+            minutes: number;
+            /** Why */
+            why: string | null;
+        };
+        /** ExperienceNextOut */
+        ExperienceNextOut: {
+            /** Title */
+            title: string;
+            /** Href */
+            href: string;
+            /** Minutes */
+            minutes: number;
+        };
+        /** ExperienceReportOut */
+        ExperienceReportOut: {
+            /** Answers */
+            answers: number;
+            /** Accuracy */
+            accuracy: number | null;
+            /** Prev Answers */
+            prev_answers: number;
+            /** Prev Accuracy */
+            prev_accuracy: number | null;
+            /** Days Active */
+            days_active: number;
+            /** Best Hours */
+            best_hours: number[];
+            /** Strongest */
+            strongest: string[];
+            /** Weakest */
+            weakest: string[];
+            /** Changes */
+            changes: string[];
+            /** Suggestion */
+            suggestion: string;
+        };
+        /** ExperienceReportResponse */
+        ExperienceReportResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceReportOut"];
+        };
+        /** ExperienceReturnOut */
+        ExperienceReturnOut: {
+            /** Applies */
+            applies: boolean;
+            /** Days Away */
+            days_away: number | null;
+            /** Overdue */
+            overdue: number;
+            /** Cards */
+            cards: components["schemas"]["ExperienceWarmupCardOut"][];
+            /** Remaining */
+            remaining: number;
+            /** Per Day */
+            per_day: number;
+        };
+        /** ExperienceReturnResponse */
+        ExperienceReturnResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceReturnOut"];
+        };
+        /** ExperienceSessionOut */
+        ExperienceSessionOut: {
+            /** Minutes */
+            minutes: number;
+            /** Asked */
+            asked: number;
+            /** Steps */
+            steps: components["schemas"]["ExperienceStepOut"][];
+        };
+        /** ExperienceSessionResponse */
+        ExperienceSessionResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceSessionOut"];
+        };
+        /** ExperienceStepOut */
+        ExperienceStepOut: {
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+            /** Minutes */
+            minutes: number;
+            /** Href */
+            href: string;
+        };
+        /** ExperienceSummaryOut */
+        ExperienceSummaryOut: {
+            /** Answered */
+            answered: number;
+            /** Correct */
+            correct: number;
+            /** Doubts */
+            doubts: number;
+            /** Minutes */
+            minutes: number;
+            /** Strongest */
+            strongest: string | null;
+            /** Strongest Streak */
+            strongest_streak: number;
+        };
+        /** ExperienceTodayOut */
+        ExperienceTodayOut: {
+            /** Actions */
+            actions: components["schemas"]["ExperienceActionOut"][];
+            /** Exam Days */
+            exam_days: number | null;
+            /** Exam Subject */
+            exam_subject: string | null;
+        };
+        /** ExperienceTodayResponse */
+        ExperienceTodayResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceTodayOut"];
+        };
+        /** ExperienceWarmupCardOut */
+        ExperienceWarmupCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+        };
+        /** ExperienceWarmupOut */
+        ExperienceWarmupOut: {
+            /** Cards */
+            cards: components["schemas"]["ExperienceWarmupCardOut"][];
+        };
+        /** ExperienceWarmupResponse */
+        ExperienceWarmupResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWarmupOut"];
+        };
+        /** ExperienceWelcomeOut */
+        ExperienceWelcomeOut: {
+            /** Message */
+            message: string | null;
+            /** Href */
+            href: string | null;
+        };
+        /** ExperienceWelcomeResponse */
+        ExperienceWelcomeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWelcomeOut"];
+        };
+        /** ExperienceWinOut */
+        ExperienceWinOut: {
+            /** Message */
+            message: string | null;
+            /** Kind */
+            kind: string | null;
+        };
+        /** ExperienceWinResponse */
+        ExperienceWinResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWinOut"];
+        };
+        /** ExperienceWrapupOut */
+        ExperienceWrapupOut: {
+            summary: components["schemas"]["ExperienceSummaryOut"] | null;
+            next: components["schemas"]["ExperienceNextOut"] | null;
+        };
+        /** ExperienceWrapupResponse */
+        ExperienceWrapupResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceWrapupOut"];
+        };
         /** ExportOut */
         ExportOut: {
             /**
@@ -6208,6 +8143,20 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["FeedbackOut"];
+        };
+        /** FlagsOut */
+        FlagsOut: {
+            /** Enabled */
+            enabled: string[];
+        };
+        /** FlagsResponse */
+        FlagsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FlagsOut"];
         };
         /** FlashcardListResponse */
         FlashcardListResponse: {
@@ -6489,6 +8438,71 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** GraphChoiceIn */
+        GraphChoiceIn: {
+            /**
+             * Other Id
+             * Format: uuid
+             */
+            other_id: string;
+            /** Relationship Type */
+            relationship_type: string;
+            /**
+             * Outgoing
+             * @default true
+             */
+            outgoing: boolean;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "accept" | "reject" | "add";
+            /** Label */
+            label?: string | null;
+        };
+        /** GraphLinkOut */
+        GraphLinkOut: {
+            /** Choice Id */
+            choice_id: string | null;
+            /**
+             * Other Id
+             * Format: uuid
+             */
+            other_id: string;
+            /** Other Name */
+            other_name: string;
+            /** Relationship Type */
+            relationship_type: string;
+            /** Outgoing */
+            outgoing: boolean;
+            /** Status */
+            status: string;
+            /** Origin */
+            origin: string;
+            /** Label */
+            label: string | null;
+        };
+        /** GraphLinksOut */
+        GraphLinksOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Links */
+            links: components["schemas"]["GraphLinkOut"][];
+        };
+        /** GraphLinksResponse */
+        GraphLinksResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["GraphLinksOut"];
+        };
         /** GraphOut */
         GraphOut: {
             /** Nodes */
@@ -6525,6 +8539,46 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["GraphOverviewOut"];
+        };
+        /** GraphRelatedListOut */
+        GraphRelatedListOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Suggestions */
+            suggestions: components["schemas"]["GraphRelatedOut"][];
+        };
+        /** GraphRelatedOut */
+        GraphRelatedOut: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject Name */
+            subject_name: string;
+            /** Similarity */
+            similarity: number;
+            /** Quote */
+            quote: string;
+        };
+        /** GraphRelatedResponse */
+        GraphRelatedResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["GraphRelatedListOut"];
         };
         /** GraphResponse */
         GraphResponse: {
@@ -6616,6 +8670,22 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["HistoryOut"];
+        };
+        /** InputsAvailabilityOut */
+        InputsAvailabilityOut: {
+            /** Available */
+            available: boolean;
+            /** Reason */
+            reason: string | null;
+        };
+        /** InputsAvailabilityResponse */
+        InputsAvailabilityResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["InputsAvailabilityOut"];
         };
         /** JobOut */
         JobOut: {
@@ -6899,7 +8969,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup";
+            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup" | "app";
             /** Subject Id */
             subject_id?: string | null;
             /** Concept Id */
@@ -7015,6 +9085,8 @@ export interface components {
             predicted_recall: number;
             /** Reason */
             reason: string;
+            /** Why */
+            why?: string | null;
         };
         /** LearnerLabPlanOut */
         LearnerLabPlanOut: {
@@ -7141,6 +9213,232 @@ export interface components {
             path: string[];
             /** Reason */
             reason: string;
+            /** Why */
+            why?: string | null;
+        };
+        /** LearnerModelCalibrationOut */
+        LearnerModelCalibrationOut: {
+            /** Answers */
+            answers: number;
+            /** Brier */
+            brier: number | null;
+            /** Sure Wrong Rate */
+            sure_wrong_rate: number | null;
+            /** Unsure Right Rate */
+            unsure_right_rate: number | null;
+            /** Overconfident */
+            overconfident: boolean;
+            /** Underconfident */
+            underconfident: boolean;
+            /** Fewer Direct Answers */
+            fewer_direct_answers: boolean;
+            /** Basis */
+            basis: string;
+        };
+        /** LearnerModelCalibrationResponse */
+        LearnerModelCalibrationResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelCalibrationOut"];
+        };
+        /** LearnerModelClusterConceptOut */
+        LearnerModelClusterConceptOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** LearnerModelClusterOut */
+        LearnerModelClusterOut: {
+            /** Key */
+            key: string;
+            /** Concepts */
+            concepts: components["schemas"]["LearnerModelClusterConceptOut"][];
+            /** Label */
+            label: string | null;
+            /** Example */
+            example: string | null;
+        };
+        /** LearnerModelClustersResponse */
+        LearnerModelClustersResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelClusterOut"][];
+        };
+        /** LearnerModelEnergyIn */
+        LearnerModelEnergyIn: {
+            /** Level */
+            level: number;
+        };
+        /** LearnerModelEnergyOut */
+        LearnerModelEnergyOut: {
+            /** Level */
+            level: number | null;
+            /** Minutes Factor */
+            minutes_factor: number;
+            /** Ease */
+            ease: boolean;
+        };
+        /** LearnerModelEnergyResponse */
+        LearnerModelEnergyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelEnergyOut"];
+        };
+        /** LearnerModelExamIn */
+        LearnerModelExamIn: {
+            /** Exam Date */
+            exam_date?: string | null;
+        };
+        /** LearnerModelExamOut */
+        LearnerModelExamOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject Name */
+            subject_name: string;
+            /**
+             * Exam Date
+             * Format: date
+             */
+            exam_date: string;
+            /** Days Left */
+            days_left: number;
+        };
+        /** LearnerModelInsightOut */
+        LearnerModelInsightOut: {
+            /** Key */
+            key: string;
+            /** Text */
+            text: string;
+            /** Evidence */
+            evidence: string;
+            /** Why */
+            why: string | null;
+        };
+        /** LearnerModelInsightsResponse */
+        LearnerModelInsightsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelInsightOut"][];
+        };
+        /** LearnerModelMemoryOut */
+        LearnerModelMemoryOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Stability Days */
+            stability_days: number;
+            /** Recall */
+            recall: number;
+            /** Cards */
+            cards: number;
+        };
+        /** LearnerModelMemoryResponse */
+        LearnerModelMemoryResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelMemoryOut"][];
+        };
+        /** LearnerModelOnboardingIn */
+        LearnerModelOnboardingIn: {
+            /** Goal */
+            goal?: ("exam" | "mastery" | "catch_up" | "curiosity") | null;
+            /** Preferred Start Hour */
+            preferred_start_hour?: number | null;
+            /** Preferred End Hour */
+            preferred_end_hour?: number | null;
+        };
+        /** LearnerModelOnboardingOut */
+        LearnerModelOnboardingOut: {
+            /** Answered */
+            answered: boolean;
+            /** Skipped */
+            skipped: boolean;
+            /** Goal */
+            goal: ("exam" | "mastery" | "catch_up" | "curiosity") | null;
+            /** Preferred Start Hour */
+            preferred_start_hour: number | null;
+            /** Preferred End Hour */
+            preferred_end_hour: number | null;
+            /** Exams */
+            exams: components["schemas"]["LearnerModelExamOut"][];
+        };
+        /** LearnerModelOnboardingResponse */
+        LearnerModelOnboardingResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["LearnerModelOnboardingOut"];
+        };
+        /** LearnerModelPairOut */
+        LearnerModelPairOut: {
+            /** A Id */
+            a_id: string;
+            /** A Name */
+            a_name: string;
+            /** B Id */
+            b_id: string;
+            /** B Name */
+            b_name: string;
+            /** Similarity */
+            similarity: number;
+            /** Together */
+            together: number;
+        };
+        /** LearnerModelPairsResponse */
+        LearnerModelPairsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelPairOut"][];
+        };
+        /** LearnerModelStrengthOut */
+        LearnerModelStrengthOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Answers */
+            answers: number;
+            /** Correct */
+            correct: number;
+        };
+        /** LearnerModelStrengthsResponse */
+        LearnerModelStrengthsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["LearnerModelStrengthOut"][];
         };
         /** LearnerOverviewOut */
         LearnerOverviewOut: {
@@ -8246,6 +10544,541 @@ export interface components {
             /** Chapter Id */
             chapter_id?: string | null;
         };
+        /** PlanningCalendarIn */
+        PlanningCalendarIn: {
+            /** Ics */
+            ics: string;
+        };
+        /** PlanningCalendarOut */
+        PlanningCalendarOut: {
+            /** Blocks */
+            blocks: number;
+            /** Ignored Recurring */
+            ignored_recurring: number;
+            /** Ignored All Day */
+            ignored_all_day: number;
+        };
+        /** PlanningCalendarResponse */
+        PlanningCalendarResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningCalendarOut"];
+        };
+        /** PlanningExamWeekOut */
+        PlanningExamWeekOut: {
+            /** Active */
+            active: boolean;
+            /** Reason */
+            reason: string;
+            /** Days Left */
+            days_left: number | null;
+            /** Suggested Minutes */
+            suggested_minutes: number;
+            /** Message */
+            message: string;
+            /** Subject Id */
+            subject_id: string | null;
+            /** Subject */
+            subject: string | null;
+        };
+        /** PlanningExamWeekResponse */
+        PlanningExamWeekResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningExamWeekOut"];
+        };
+        /** PlanningForecastOut */
+        PlanningForecastOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject */
+            subject: string;
+            /**
+             * Exam Date
+             * Format: date
+             */
+            exam_date: string;
+            /** Days Left */
+            days_left: number;
+            /** Topics */
+            topics: number;
+            /** Practised */
+            practised: number;
+            /** Ready Low */
+            ready_low: number;
+            /** Ready High */
+            ready_high: number;
+            /** Topics To Fix */
+            topics_to_fix: number;
+            /** Target Topics Per Day */
+            target_topics_per_day: number;
+            /** Target Minutes Per Day */
+            target_minutes_per_day: number;
+            /** Feasible */
+            feasible: boolean;
+        };
+        /** PlanningForecastResponse */
+        PlanningForecastResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PlanningForecastOut"][];
+        };
+        /** PlanningSliceOut */
+        PlanningSliceOut: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject */
+            subject: string;
+            /** Minutes */
+            minutes: number;
+            /** Topics */
+            topics: number;
+            /** Days Left */
+            days_left: number;
+        };
+        /** PlanningSlotOut */
+        PlanningSlotOut: {
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Fit */
+            fit: number;
+        };
+        /** PlanningSlotsOut */
+        PlanningSlotsOut: {
+            /** Has Calendar */
+            has_calendar: boolean;
+            /** Slots */
+            slots: components["schemas"]["PlanningSlotOut"][];
+        };
+        /** PlanningSlotsResponse */
+        PlanningSlotsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningSlotsOut"];
+        };
+        /** PlanningWeekOut */
+        PlanningWeekOut: {
+            /** Week Minutes */
+            week_minutes: number;
+            /** Planned Minutes */
+            planned_minutes: number;
+            /** Items */
+            items: components["schemas"]["PlanningSliceOut"][];
+        };
+        /** PlanningWeekResponse */
+        PlanningWeekResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanningWeekOut"];
+        };
+        /** PracticeAdaptiveOut */
+        PracticeAdaptiveOut: {
+            /** Total */
+            total: number;
+            /** Picks */
+            picks: components["schemas"]["PracticePickOut"][];
+        };
+        /** PracticeAdaptiveResponse */
+        PracticeAdaptiveResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeAdaptiveOut"];
+        };
+        /** PracticeConceptMixOut */
+        PracticeConceptMixOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Prerequisites */
+            prerequisites: number;
+            /** Depth */
+            depth: number;
+            /** Mode */
+            mode: string;
+        };
+        /** PracticeDebriefOut */
+        PracticeDebriefOut: {
+            /** Message */
+            message: string;
+        };
+        /** PracticeDebriefResponse */
+        PracticeDebriefResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeDebriefOut"];
+        };
+        /** PracticeEffortOut */
+        PracticeEffortOut: {
+            /** Today */
+            today: number;
+            /** Cap */
+            cap: number;
+            /** Capped */
+            capped: boolean;
+            /** Week */
+            week: number;
+            /** Spaced Today */
+            spaced_today: number;
+        };
+        /** PracticeEffortResponse */
+        PracticeEffortResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeEffortOut"];
+        };
+        /** PracticeFadeIn */
+        PracticeFadeIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Note Id
+             * Format: uuid
+             */
+            note_id: string;
+        };
+        /** PracticeFadeOut */
+        PracticeFadeOut: {
+            /** Mastery */
+            mastery: number | null;
+            /** Hidden Words */
+            hidden_words: number;
+            /** Segments */
+            segments: components["schemas"]["PracticeSegmentOut"][];
+        };
+        /** PracticeFadeResponse */
+        PracticeFadeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFadeOut"];
+        };
+        /** PracticeFeedCardOut */
+        PracticeFeedCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+            /** Topic */
+            topic: string | null;
+            /** Material Title */
+            material_title: string;
+            /** Subject Id */
+            subject_id: string | null;
+        };
+        /** PracticeFeedOut */
+        PracticeFeedOut: {
+            /** Cards */
+            cards: components["schemas"]["PracticeFeedCardOut"][];
+            /** Total Due */
+            total_due: number;
+            /** Size */
+            size: number;
+        };
+        /** PracticeFeedResponse */
+        PracticeFeedResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFeedOut"];
+        };
+        /** PracticeFlawAnswerIn */
+        PracticeFlawAnswerIn: {
+            /** Choice */
+            choice: number;
+        };
+        /** PracticeFlawAnswerOut */
+        PracticeFlawAnswerOut: {
+            /** Correct */
+            correct: boolean;
+            /** Flaw Index */
+            flaw_index: number;
+            /** Correction */
+            correction: string;
+        };
+        /** PracticeFlawAnswerResponse */
+        PracticeFlawAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFlawAnswerOut"];
+        };
+        /** PracticeFlawIn */
+        PracticeFlawIn: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+        };
+        /** PracticeFlawOut */
+        PracticeFlawOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Concept */
+            concept: string;
+            /** Sentences */
+            sentences: string[];
+        };
+        /** PracticeFlawResponse */
+        PracticeFlawResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFlawOut"];
+        };
+        /** PracticeFormatOut */
+        PracticeFormatOut: {
+            /** Format */
+            format: string;
+            /** Basis */
+            basis: string;
+            /** Trials */
+            trials: {
+                [key: string]: number;
+            };
+            /** Mean Reward */
+            mean_reward: {
+                [key: string]: number;
+            };
+        };
+        /** PracticeFormatResponse */
+        PracticeFormatResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeFormatOut"];
+        };
+        /** PracticeMixResponse */
+        PracticeMixResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PracticeConceptMixOut"][];
+        };
+        /** PracticePickOut */
+        PracticePickOut: {
+            /**
+             * Question Id
+             * Format: uuid
+             */
+            question_id: string;
+            /** Number */
+            number: number;
+            /** Topic */
+            topic: string;
+            /** Chance */
+            chance: number;
+            /** Reason */
+            reason: string;
+        };
+        /** PracticePressureCardOut */
+        PracticePressureCardOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+        };
+        /** PracticePressureOut */
+        PracticePressureOut: {
+            /** Minutes */
+            minutes: number;
+            /** Seconds Per Card */
+            seconds_per_card: number;
+            /** Cards */
+            cards: components["schemas"]["PracticePressureCardOut"][];
+        };
+        /** PracticePressureResponse */
+        PracticePressureResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticePressureOut"];
+        };
+        /** PracticeRatioOut */
+        PracticeRatioOut: {
+            /** Learner Chars */
+            learner_chars: number;
+            /** Ai Chars */
+            ai_chars: number;
+            /** Ratio */
+            ratio: number | null;
+            /** Band */
+            band: string;
+        };
+        /** PracticeRatioResponse */
+        PracticeRatioResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeRatioOut"];
+        };
+        /** PracticeRewriteOut */
+        PracticeRewriteOut: {
+            /** Style */
+            style: string;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** PracticeRewriteResponse */
+        PracticeRewriteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeRewriteStateOut"];
+        };
+        /** PracticeRewriteStateOut */
+        PracticeRewriteStateOut: {
+            /** Eligible */
+            eligible: boolean;
+            latest: components["schemas"]["PracticeRewriteOut"] | null;
+        };
+        /** PracticeSegmentOut */
+        PracticeSegmentOut: {
+            /** Text */
+            text: string;
+            /** Hidden */
+            hidden: boolean;
+        };
+        /** PracticeStreakOut */
+        PracticeStreakOut: {
+            /** Goal */
+            goal: number;
+            /** State */
+            state: string;
+            /** Message */
+            message: string;
+            /** Days Since Active */
+            days_since_active: number | null;
+            /** Rhythm Days */
+            rhythm_days: number;
+        };
+        /** PracticeStreakResponse */
+        PracticeStreakResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeStreakOut"];
+        };
+        /** PracticeTimingOut */
+        PracticeTimingOut: {
+            /** Default Retention */
+            default_retention: number;
+            /** Retention */
+            retention: number;
+            /** Basis */
+            basis: string;
+            /** Reviews */
+            reviews: number;
+            /** Observed */
+            observed: number | null;
+        };
+        /** PracticeTimingResponse */
+        PracticeTimingResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeTimingOut"];
+        };
+        /** PracticeVivaQuestionOut */
+        PracticeVivaQuestionOut: {
+            /** Concept */
+            concept: string;
+            /** Question */
+            question: string;
+        };
+        /** PracticeVivaResponse */
+        PracticeVivaResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PracticeVivaQuestionOut"];
+        };
         /**
          * PreferencesIn
          * @description Replaces the stored preferences; a field left out (or null) is cleared.
@@ -8903,6 +11736,11 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["RecommendationOut"];
+        };
+        /** RecordedOut */
+        RecordedOut: {
+            /** Recorded */
+            recorded: number;
         };
         /**
          * RegenerateCardsRequest
@@ -10772,6 +13610,365 @@ export interface components {
             /** Next Due At */
             next_due_at: string | null;
         };
+        /** SocialAnswerIn */
+        SocialAnswerIn: {
+            /** Answers */
+            answers: (string | null)[];
+        };
+        /** SocialAnswerOut */
+        SocialAnswerOut: {
+            /** Correct */
+            correct: number;
+            /** Total */
+            total: number;
+            /** Key */
+            key: string[];
+        };
+        /** SocialAnswerResponse */
+        SocialAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialAnswerOut"];
+        };
+        /** SocialChallengeCreateIn */
+        SocialChallengeCreateIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+        };
+        /** SocialChallengeListResponse */
+        SocialChallengeListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialChallengeOut"][];
+        };
+        /** SocialChallengeOut */
+        SocialChallengeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Questions */
+            questions: number;
+            /** Scores */
+            scores: components["schemas"]["SocialScoreOut"][];
+            /** Token */
+            token: string | null;
+        };
+        /** SocialChallengeResponse */
+        SocialChallengeResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialChallengeOut"];
+        };
+        /** SocialDigestItemOut */
+        SocialDigestItemOut: {
+            /** Title */
+            title: string;
+            /** Status */
+            status: string;
+            /** Doubts */
+            doubts: number;
+        };
+        /** SocialDigestListResponse */
+        SocialDigestListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialDigestOut"][];
+        };
+        /** SocialDigestOut */
+        SocialDigestOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Open */
+            open: number;
+            /** Token */
+            token: string | null;
+        };
+        /** SocialDigestResponse */
+        SocialDigestResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialDigestOut"];
+        };
+        /** SocialDigestViewOut */
+        SocialDigestViewOut: {
+            /** Open */
+            open: number;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Items */
+            items: components["schemas"]["SocialDigestItemOut"][];
+        };
+        /** SocialDigestViewResponse */
+        SocialDigestViewResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialDigestViewOut"];
+        };
+        /** SocialMapCreateIn */
+        SocialMapCreateIn: {
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Include Notes
+             * @default false
+             */
+            include_notes: boolean;
+            /** Days */
+            days?: number | null;
+        };
+        /** SocialMapLinkOut */
+        SocialMapLinkOut: {
+            /** From */
+            from: number;
+            /** To */
+            to: number;
+            /** Relation */
+            relation: string;
+        };
+        /** SocialMapListResponse */
+        SocialMapListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialMapOut"][];
+        };
+        /** SocialMapNoteOut */
+        SocialMapNoteOut: {
+            /** No */
+            no: number;
+            /** Topic */
+            topic: number;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string | null;
+        };
+        /** SocialMapOut */
+        SocialMapOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Includes Notes */
+            includes_notes: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Token */
+            token: string | null;
+        };
+        /** SocialMapResponse */
+        SocialMapResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialMapOut"];
+        };
+        /** SocialMapSnapshotOut */
+        SocialMapSnapshotOut: {
+            /** Name */
+            name: string;
+            /** Includes Notes */
+            includes_notes: boolean;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Topics */
+            topics: components["schemas"]["SocialMapTopicOut"][];
+            /** Notes */
+            notes: components["schemas"]["SocialMapNoteOut"][];
+            /** Links */
+            links: components["schemas"]["SocialMapLinkOut"][];
+        };
+        /** SocialMapSnapshotResponse */
+        SocialMapSnapshotResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialMapSnapshotOut"];
+        };
+        /** SocialMapTopicOut */
+        SocialMapTopicOut: {
+            /** No */
+            no: number;
+            /** Title */
+            title: string;
+            /** Layout */
+            layout: string;
+        };
+        /** SocialMapViewIn */
+        SocialMapViewIn: {
+            /** Token */
+            token: string;
+        };
+        /** SocialOpenIn */
+        SocialOpenIn: {
+            /** Token */
+            token: string;
+        };
+        /** SocialOpenOut */
+        SocialOpenOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Questions */
+            questions: components["schemas"]["SocialQuestionOut"][];
+            /** Already Answered */
+            already_answered: boolean;
+            result: components["schemas"]["SocialScoreOut"] | null;
+        };
+        /** SocialOpenResponse */
+        SocialOpenResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialOpenOut"];
+        };
+        /** SocialOptionOut */
+        SocialOptionOut: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        };
+        /** SocialQuestionOut */
+        SocialQuestionOut: {
+            /** Text */
+            text: string;
+            /** Options */
+            options: components["schemas"]["SocialOptionOut"][];
+        };
+        /** SocialRoomCreateIn */
+        SocialRoomCreateIn: {
+            /** Name */
+            name?: string | null;
+        };
+        /** SocialRoomJoinIn */
+        SocialRoomJoinIn: {
+            /** Token */
+            token: string;
+        };
+        /** SocialRoomListResponse */
+        SocialRoomListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SocialRoomOut"][];
+        };
+        /** SocialRoomOut */
+        SocialRoomOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Role */
+            role: string;
+            /** Members */
+            members: number;
+            /** Studying Now */
+            studying_now: number;
+            /** Invite Token */
+            invite_token: string | null;
+        };
+        /** SocialRoomResponse */
+        SocialRoomResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SocialRoomOut"];
+        };
+        /** SocialScoreOut */
+        SocialScoreOut: {
+            /** Correct */
+            correct: number;
+            /** Total */
+            total: number;
+        };
         /** SourcePassageOut */
         SourcePassageOut: {
             /**
@@ -11015,6 +14212,8 @@ export interface components {
              * @enum {string}
              */
             result: "got_it" | "forgot";
+            /** Confidence */
+            confidence?: ("sure" | "unsure" | "guess") | null;
         };
         /** StudioRecallResponse */
         StudioRecallResponse: {
@@ -11544,6 +14743,362 @@ export interface components {
             /** Percentage */
             percentage: number | null;
         };
+        /** TrustDeleteResponse */
+        TrustDeleteResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["DeletedOut"];
+        };
+        /** TrustExperimentFeatureOut */
+        TrustExperimentFeatureOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** TrustExperimentOut */
+        TrustExperimentOut: {
+            /** Features */
+            features: components["schemas"]["TrustExperimentFeatureOut"][];
+            running: components["schemas"]["TrustExperimentRunningOut"] | null;
+            result: components["schemas"]["TrustExperimentResultOut"] | null;
+        };
+        /** TrustExperimentResponse */
+        TrustExperimentResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustExperimentOut"];
+        };
+        /** TrustExperimentResultOut */
+        TrustExperimentResultOut: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Stopped Early */
+            stopped_early: boolean;
+            /** Verdict */
+            verdict: string;
+            /** Baseline Accuracy */
+            baseline_accuracy: number | null;
+            /** Trial Accuracy */
+            trial_accuracy: number | null;
+            /** Difference */
+            difference: number | null;
+            /** Low */
+            low: number | null;
+            /** High */
+            high: number | null;
+            /** Baseline Answers */
+            baseline_answers: number;
+            /** Trial Answers */
+            trial_answers: number;
+            /** Note */
+            note: string;
+        };
+        /** TrustExperimentRunningOut */
+        TrustExperimentRunningOut: {
+            /** Feature */
+            feature: string;
+            /** Label */
+            label: string;
+            /** Day */
+            day: number;
+            /** Days */
+            days: number;
+        };
+        /** TrustExperimentStartIn */
+        TrustExperimentStartIn: {
+            /** Feature */
+            feature: string;
+            /** Consent */
+            consent: boolean;
+        };
+        /** TrustLocalDayIn */
+        TrustLocalDayIn: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Events */
+            events: number;
+        };
+        /** TrustLocalDayOut */
+        TrustLocalDayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Events */
+            events: number;
+        };
+        /** TrustLocalDaysIn */
+        TrustLocalDaysIn: {
+            /** Days */
+            days: components["schemas"]["TrustLocalDayIn"][];
+        };
+        /** TrustLocalProfileOut */
+        TrustLocalProfileOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Days */
+            days: components["schemas"]["TrustLocalDayOut"][];
+        };
+        /** TrustLocalProfileResponse */
+        TrustLocalProfileResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustLocalProfileOut"];
+        };
+        /** TrustLocalSwitchIn */
+        TrustLocalSwitchIn: {
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** TrustPrivacyOut */
+        TrustPrivacyOut: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Total Recorded */
+            total_recorded: number;
+            /** Signals */
+            signals: components["schemas"]["TrustSignalOut"][];
+        };
+        /** TrustPrivacyResponse */
+        TrustPrivacyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TrustPrivacyOut"];
+        };
+        /** TrustSignalOut */
+        TrustSignalOut: {
+            /** Key */
+            key: string;
+            /** Description */
+            description: string;
+            /** On */
+            on: boolean;
+            /** Recorded */
+            recorded: number;
+        };
+        /** TrustSignalSwitchIn */
+        TrustSignalSwitchIn: {
+            /** On */
+            on: boolean;
+        };
+        /** TutorPolicyCardIn */
+        TutorPolicyCardIn: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Set Id
+             * Format: uuid
+             */
+            set_id: string;
+            /** Passage */
+            passage: string;
+            /** Explanation */
+            explanation: string;
+        };
+        /** TutorPolicyCardOut */
+        TutorPolicyCardOut: {
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /**
+             * Set Id
+             * Format: uuid
+             */
+            set_id: string;
+        };
+        /** TutorPolicyCardResponse */
+        TutorPolicyCardResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCardOut"];
+        };
+        /** TutorPolicyCheckAnswerIn */
+        TutorPolicyCheckAnswerIn: {
+            /** Choice */
+            choice: number;
+        };
+        /** TutorPolicyCheckAnswerOut */
+        TutorPolicyCheckAnswerOut: {
+            /** Correct */
+            correct: boolean;
+            /** Correct Index */
+            correct_index: number;
+        };
+        /** TutorPolicyCheckAnswerResponse */
+        TutorPolicyCheckAnswerResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCheckAnswerOut"];
+        };
+        /** TutorPolicyCheckIn */
+        TutorPolicyCheckIn: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Selected Text
+             * @default
+             */
+            selected_text: string;
+        };
+        /** TutorPolicyCheckOut */
+        TutorPolicyCheckOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: string[];
+        };
+        /** TutorPolicyCheckResponse */
+        TutorPolicyCheckResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyCheckOut"];
+        };
+        /** TutorPolicyLanguageIn */
+        TutorPolicyLanguageIn: {
+            /** Mix */
+            mix: string;
+        };
+        /** TutorPolicyLanguageOut */
+        TutorPolicyLanguageOut: {
+            /** Mix */
+            mix: string;
+            /** Options */
+            options: string[];
+        };
+        /** TutorPolicyLanguageResponse */
+        TutorPolicyLanguageResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyLanguageOut"];
+        };
+        /** TutorPolicyMissingOut */
+        TutorPolicyMissingOut: {
+            /** Id */
+            id: number;
+            /** Point */
+            point: string;
+        };
+        /** TutorPolicySetOut */
+        TutorPolicySetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** TutorPolicySetsResponse */
+        TutorPolicySetsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["TutorPolicySetOut"][];
+        };
+        /** TutorPolicyTeachBackIn */
+        TutorPolicyTeachBackIn: {
+            /**
+             * Concept Id
+             * Format: uuid
+             */
+            concept_id: string;
+            /** Explanation */
+            explanation: string;
+        };
+        /** TutorPolicyTeachBackOut */
+        TutorPolicyTeachBackOut: {
+            /** Score */
+            score: number;
+            /** Covered */
+            covered: string[];
+            /** Missing */
+            missing: components["schemas"]["TutorPolicyMissingOut"][];
+        };
+        /** TutorPolicyTeachBackResponse */
+        TutorPolicyTeachBackResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyTeachBackOut"];
+        };
+        /** TutorPolicyTryFirstIn */
+        TutorPolicyTryFirstIn: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "on" | "light" | "off";
+        };
+        /** TutorPolicyTryFirstOut */
+        TutorPolicyTryFirstOut: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "on" | "light" | "off";
+            /** Last Level */
+            last_level: number | null;
+            /** Show Answer Link */
+            show_answer_link: boolean;
+        };
+        /** TutorPolicyTryFirstResponse */
+        TutorPolicyTryFirstResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TutorPolicyTryFirstOut"];
+        };
         /** UpcomingDayOut */
         UpcomingDayOut: {
             /**
@@ -11773,6 +15328,226 @@ export interface components {
             pricing_version: string | null;
             /** Duration Ms */
             duration_ms: number | null;
+        };
+        /** UsageSignalsAttentionOut */
+        UsageSignalsAttentionOut: {
+            /** Chunk Minutes */
+            chunk_minutes: number;
+            /** Break After Minutes */
+            break_after_minutes: number;
+            /** Basis */
+            basis: string;
+            /** Spans */
+            spans: number;
+        };
+        /** UsageSignalsAttentionResponse */
+        UsageSignalsAttentionResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsAttentionOut"];
+        };
+        /** UsageSignalsBatchIn */
+        UsageSignalsBatchIn: {
+            /** Events */
+            events: components["schemas"]["UsageSignalsEventIn"][];
+        };
+        /** UsageSignalsBatchResponse */
+        UsageSignalsBatchResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["RecordedOut"];
+        };
+        /** UsageSignalsDoubtOut */
+        UsageSignalsDoubtOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /** Snippet */
+            snippet: string;
+        };
+        /** UsageSignalsDoubtsResponse */
+        UsageSignalsDoubtsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["UsageSignalsDoubtOut"][];
+        };
+        /** UsageSignalsEnactmentOut */
+        UsageSignalsEnactmentOut: {
+            /** Offer */
+            offer: boolean;
+            /** Reason */
+            reason: string;
+            /** Questions Available */
+            questions_available: boolean;
+        };
+        /** UsageSignalsEnactmentResponse */
+        UsageSignalsEnactmentResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsEnactmentOut"];
+        };
+        /** UsageSignalsEventIn */
+        UsageSignalsEventIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "page_open" | "feature_open" | "session_start" | "session_end" | "session_abandon" | "revision_open" | "doubt" | "hint_request" | "study_mode";
+            /**
+             * Source
+             * @default app
+             * @enum {string}
+             */
+            source: "quiz" | "flashcard" | "tutor" | "revision_studio" | "doubt_popup" | "app";
+            /** Subject Id */
+            subject_id?: string | null;
+            /** Concept Id */
+            concept_id?: string | null;
+            /** Latency Ms */
+            latency_ms?: number | null;
+            /**
+             * Hints Used
+             * @default 0
+             */
+            hints_used: number;
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            };
+        };
+        /** UsageSignalsListOut */
+        UsageSignalsListOut: {
+            /** Tracking Enabled */
+            tracking_enabled: boolean;
+            /** Signals */
+            signals: components["schemas"]["UsageSignalsSignalOut"][];
+        };
+        /** UsageSignalsListResponse */
+        UsageSignalsListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsListOut"];
+        };
+        /** UsageSignalsRangeOut */
+        UsageSignalsRangeOut: {
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
+        /** UsageSignalsRangesResponse */
+        UsageSignalsRangesResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["UsageSignalsRangeOut"][];
+        };
+        /** UsageSignalsRepairOut */
+        UsageSignalsRepairOut: {
+            /** Preferred */
+            preferred: string | null;
+            /** Basis */
+            basis: string;
+            /** Styles */
+            styles: components["schemas"]["UsageSignalsStyleOut"][];
+        };
+        /** UsageSignalsRepairResponse */
+        UsageSignalsRepairResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsRepairOut"];
+        };
+        /** UsageSignalsShakyOut */
+        UsageSignalsShakyOut: {
+            /** Evidence Weight */
+            evidence_weight: number;
+            /** Concepts */
+            concepts: components["schemas"]["UsageSignalsTimingOut"][];
+        };
+        /** UsageSignalsShakyResponse */
+        UsageSignalsShakyResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["UsageSignalsShakyOut"];
+        };
+        /** UsageSignalsSignalOut */
+        UsageSignalsSignalOut: {
+            /** Key */
+            key: string;
+            /** Description */
+            description: string;
+            /** Module */
+            module: string;
+            /** On */
+            on: boolean;
+            /** Kinds */
+            kinds: string[];
+        };
+        /** UsageSignalsStyleOut */
+        UsageSignalsStyleOut: {
+            /** Style */
+            style: string;
+            /** Uses */
+            uses: number;
+            /** Repairs */
+            repairs: number;
+            /** Repair Rate */
+            repair_rate: number;
+        };
+        /** UsageSignalsTimingOut */
+        UsageSignalsTimingOut: {
+            /** Concept Id */
+            concept_id: string;
+            /** Name */
+            name: string;
+            /** Answers */
+            answers: number;
+            /** Median Ms */
+            median_ms: number;
+            /** Slow Correct */
+            slow_correct: number;
+            /** Correct */
+            correct: number;
+            /** Shaky */
+            shaky: boolean;
+            /** Basis */
+            basis: string;
         };
         /** UsageSummaryOut */
         UsageSummaryOut: {
@@ -22691,7 +26466,7 @@ export interface operations {
             };
         };
     };
-    get_settings_view_api_v1_learner_settings_get: {
+    get_settings_view_api_v1_intelligence_learner_lab_settings_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22722,7 +26497,7 @@ export interface operations {
             };
         };
     };
-    put_settings_api_v1_learner_settings_put: {
+    put_settings_api_v1_intelligence_learner_lab_settings_put: {
         parameters: {
             query?: never;
             header?: never;
@@ -22757,7 +26532,7 @@ export interface operations {
             };
         };
     };
-    record_events_api_v1_learner_events_batch_post: {
+    record_events_api_v1_intelligence_learner_lab_events_batch_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -22792,7 +26567,7 @@ export interface operations {
             };
         };
     };
-    get_profile_api_v1_learner_profile_get: {
+    get_profile_api_v1_intelligence_learner_lab_profile_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22823,7 +26598,7 @@ export interface operations {
             };
         };
     };
-    delete_events_api_v1_learner_events_delete: {
+    delete_events_api_v1_intelligence_learner_lab_events_delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -22854,7 +26629,7 @@ export interface operations {
             };
         };
     };
-    get_mastery_shadow_api_v1_learner_subjects__subject_id__mastery_shadow_get: {
+    get_mastery_shadow_api_v1_intelligence_learner_lab_subjects__subject_id__mastery_shadow_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22887,7 +26662,7 @@ export interface operations {
             };
         };
     };
-    get_diagnosis_api_v1_learner_subjects__subject_id__concepts__concept_id__diagnosis_get: {
+    get_diagnosis_api_v1_intelligence_learner_lab_subjects__subject_id__concepts__concept_id__diagnosis_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -22921,7 +26696,7 @@ export interface operations {
             };
         };
     };
-    get_revision_plan_api_v1_learner_subjects__subject_id__revision_plan_get: {
+    get_revision_plan_api_v1_intelligence_learner_lab_subjects__subject_id__revision_plan_get: {
         parameters: {
             query?: {
                 minutes?: number;
@@ -22956,7 +26731,7 @@ export interface operations {
             };
         };
     };
-    post_hint_policy_api_v1_learner_hint_policy_post: {
+    post_hint_policy_api_v1_intelligence_learner_lab_hint_policy_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -22991,7 +26766,7 @@ export interface operations {
             };
         };
     };
-    get_ability_api_v1_learner_ability_get: {
+    get_ability_api_v1_intelligence_learner_lab_ability_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -23022,7 +26797,7 @@ export interface operations {
             };
         };
     };
-    get_nudge_preview_api_v1_learner_nudge_preview_get: {
+    get_nudge_preview_api_v1_intelligence_learner_lab_nudge_preview_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -23040,6 +26815,3220 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LearnerLabNudgeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_events_api_v1_intelligence_usage_signals_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UsageSignalsBatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsBatchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_signals_api_v1_intelligence_usage_signals_signals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_response_time_api_v1_intelligence_usage_signals_response_time_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsShakyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_enactment_check_api_v1_intelligence_usage_signals_enactment_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsEnactmentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_attention_api_v1_intelligence_usage_signals_attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsAttentionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_repair_styles_api_v1_intelligence_usage_signals_repair_styles_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsRepairResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_doubts_api_v1_intelligence_usage_signals_doubted_passages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsDoubtsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_message_doubts_api_v1_intelligence_usage_signals_doubted_passages_messages__message_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                message_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSignalsRangesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_privacy_api_v1_intelligence_trust_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustPrivacyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_signal_api_v1_intelligence_trust_privacy_signals__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustSignalSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustPrivacyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_signal_api_v1_intelligence_trust_privacy_signals__key__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_experiments_api_v1_intelligence_trust_experiments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_experiment_api_v1_intelligence_trust_experiments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustExperimentStartIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_experiment_stop_api_v1_intelligence_trust_experiments_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustExperimentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_local_profile_api_v1_intelligence_trust_local_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_local_profile_api_v1_intelligence_trust_local_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustLocalSwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_local_days_api_v1_intelligence_trust_local_profile_days_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrustLocalDaysIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustLocalProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_local_days_api_v1_intelligence_trust_local_profile_days_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustDeleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_onboarding_api_v1_intelligence_learner_model_onboarding_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_onboarding_api_v1_intelligence_learner_model_onboarding_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelOnboardingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_skip_api_v1_intelligence_learner_model_onboarding_skip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_exam_api_v1_intelligence_learner_model_onboarding_exams__subject_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelExamIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelOnboardingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_calibration_api_v1_intelligence_learner_model_calibration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelCalibrationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_hidden_strengths_api_v1_intelligence_learner_model_hidden_strengths_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelStrengthsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_concept_memory_api_v1_intelligence_learner_model_concept_memory_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelMemoryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interference_api_v1_intelligence_learner_model_subjects__subject_id__interference_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelPairsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelClustersResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_misconceptions_api_v1_intelligence_learner_model_subjects__subject_id__misconceptions_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelClustersResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_insights_api_v1_intelligence_learner_model_insights_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelInsightsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_insight_api_v1_intelligence_learner_model_insights__key__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_energy_api_v1_intelligence_learner_model_energy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_energy_api_v1_intelligence_learner_model_energy_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearnerModelEnergyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerModelEnergyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_today_api_v1_intelligence_experience_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceTodayResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_welcome_api_v1_intelligence_experience_welcome_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWelcomeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_session_api_v1_intelligence_experience_session_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceSessionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_warmup_api_v1_intelligence_experience_warmup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWarmupResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_wrapup_api_v1_intelligence_experience_wrapup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWrapupResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_win_check_api_v1_intelligence_experience_win_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceWinResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_gentle_return_api_v1_intelligence_experience_gentle_return_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceReturnResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weekly_report_api_v1_intelligence_experience_weekly_report_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_forecast_api_v1_intelligence_planning_forecast_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningForecastResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exam_week_api_v1_intelligence_planning_exam_week_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningExamWeekResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_week_api_v1_intelligence_planning_week_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningWeekResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_calendar_api_v1_intelligence_planning_calendar_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanningCalendarIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningCalendarResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_calendar_api_v1_intelligence_planning_calendar_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_slots_api_v1_intelligence_planning_calendar_slots_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningSlotsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_review_timing_api_v1_intelligence_practice_review_timing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTimingResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_fade_api_v1_intelligence_practice_fade_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFadeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFadeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interleaving_api_v1_intelligence_practice_subjects__subject_id__interleaving_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeMixResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_thinking_ratio_api_v1_intelligence_practice_conversations__conversation_id__thinking_ratio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRatioResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_streak_api_v1_intelligence_practice_streak_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeStreakResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_effort_api_v1_intelligence_practice_effort_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeEffortResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_adaptive_api_v1_intelligence_practice_quizzes__quiz_id__adaptive_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quiz_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeAdaptiveResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRewriteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_rewrite_api_v1_intelligence_practice_notes__note_id__rewrite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeRewriteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_spot_mistake_api_v1_intelligence_practice_spot_mistake_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFlawResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_spot_mistake_answer_api_v1_intelligence_practice_spot_mistake__exercise_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFlawAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_recall_feed_api_v1_intelligence_practice_recall_feed_get: {
+        parameters: {
+            query?: {
+                size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFeedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pressure_api_v1_intelligence_practice_pressure_get: {
+        parameters: {
+            query?: {
+                minutes?: number | null;
+                subject_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticePressureResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pressure_debrief_api_v1_intelligence_practice_pressure_debrief_get: {
+        parameters: {
+            query: {
+                total: number;
+                got: number;
+                unanswered?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeDebriefResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_format_api_v1_intelligence_practice_format_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFormatResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_viva_question_api_v1_intelligence_practice_viva_question_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeFlawIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeVivaResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_links_api_v1_intelligence_graph_learning_concepts__concept_id__links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_link_api_v1_intelligence_graph_learning_concepts__concept_id__links_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GraphChoiceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_link_choice_api_v1_intelligence_graph_learning_concepts__concept_id__links__choice_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+                choice_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphLinksResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_related_api_v1_intelligence_graph_learning_concepts__concept_id__related_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concept_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphRelatedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_screenshot_doubt_api_v1_intelligence_inputs_screenshot_doubt_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_handwritten_notes_api_v1_intelligence_inputs_handwritten_notes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_lecture_audio_api_v1_intelligence_inputs_lecture_audio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_rooms_api_v1_intelligence_social_rooms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_room_api_v1_intelligence_social_rooms_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialRoomCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_join_api_v1_intelligence_social_rooms_join_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialRoomJoinIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_heartbeat_api_v1_intelligence_social_rooms__room_id__heartbeat_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_leave_api_v1_intelligence_social_rooms__room_id__leave_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_revoke_api_v1_intelligence_social_rooms__room_id__revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialRoomListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_challenges_api_v1_intelligence_social_challenges_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_challenge_api_v1_intelligence_social_challenges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialChallengeCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_challenge_api_v1_intelligence_social_challenges__challenge_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChallengeListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_open_api_v1_intelligence_social_challenges_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialOpenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialOpenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_answer_api_v1_intelligence_social_challenges__challenge_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_maps_api_v1_intelligence_social_maps_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_map_api_v1_intelligence_social_maps_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_map_api_v1_intelligence_social_maps__map_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                map_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_map_view_api_v1_intelligence_social_maps_view_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapViewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialMapSnapshotResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_digests_api_v1_intelligence_social_mentor_digest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_digest_api_v1_intelligence_social_mentor_digest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_digest_api_v1_intelligence_social_mentor_digest__digest_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                digest_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_digest_view_api_v1_intelligence_social_mentor_digest_view_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialMapViewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDigestViewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_try_first_api_v1_intelligence_tutor_policy_try_first_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTryFirstResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_try_first_api_v1_intelligence_tutor_policy_try_first_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyTryFirstIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTryFirstResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_language_api_v1_intelligence_tutor_policy_language_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyLanguageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_language_api_v1_intelligence_tutor_policy_language_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyLanguageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyLanguageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_check_api_v1_intelligence_tutor_policy_doubt_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCheckIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCheckResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_check_answer_api_v1_intelligence_tutor_policy_doubt_check__check_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                check_id: string;
+            };
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCheckAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCheckAnswerResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_card_sets_api_v1_intelligence_tutor_policy_card_sets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicySetsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_doubt_card_api_v1_intelligence_tutor_policy_doubt_card_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyCardIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyCardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_teach_back_api_v1_intelligence_tutor_policy_teach_back_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorPolicyTeachBackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPolicyTeachBackResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_flags_api_v1_intelligence_flags_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagsResponse"];
                 };
             };
             /** @description Validation Error */

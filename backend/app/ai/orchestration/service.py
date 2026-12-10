@@ -76,6 +76,9 @@ from app.ai.types import (
 from app.ai.usage.pricing import estimate_cost, find_price
 from app.core.logging import get_logger
 from app.core.rate_limit import RateLimiter, get_rate_limiter
+from app.intelligence.flags import is_enabled
+from app.intelligence.tutor_policy.service.aware_retrieval import reorder_hits
+from app.intelligence.tutor_policy.service.prompt_lines import extra_prompt
 from app.models.conversation import Conversation
 from app.models.llm_provider import LLMModel
 from app.models.message import Message
@@ -257,6 +260,8 @@ class AiService:
         catalog_model = await self._catalog_model(model)
         mode = _effective_mode(conversation, answer_mode)
         prompt = active_prompt(_prompt_key(mode))
+        # Learner-aware policies may add a line to the prompt. Done before the lock: it can commit.
+        policy_lines = await extra_prompt(self._db, user.id, conversation_id, content)
 
         locked = await self._lock_for_generation(user.id, conversation_id)
         try:
@@ -290,7 +295,7 @@ class AiService:
             assistant_message=assistant_message,
             model=model,
             catalog_model=catalog_model,
-            system_prompt=prompt.content,
+            system_prompt=prompt.content + policy_lines,
             prompt_version=prompt.version,
             answer_mode=mode,
         )
@@ -487,7 +492,13 @@ class AiService:
         )
         searcher = Searcher(self._db, self._settings, make_query_embedder(self._settings))
         result = await searcher.search(scope, query, mode="hybrid")
-        return tuple(result.hits)
+        hits = list(result.hits)
+        if is_enabled("tutor_policy.aware_retrieval", str(user.id)):
+            try:  # reorder only; any failure keeps the original order
+                hits = await reorder_hits(self._db, user.id, hits, [h.chunk_id for h in hits])
+            except Exception as exc:
+                logger.warning("aware_retrieval_failed", error_type=type(exc).__name__)
+        return tuple(hits)
 
     def make_request(
         self, prepared: Prepared, system_prompt: str, messages: list[LLMMessage]

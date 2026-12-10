@@ -9,7 +9,13 @@ import { useToast } from "@/hooks/use-toast";
 import { ApiRequestError } from "@/lib/api/client";
 import { ConceptResearchSection } from "@/features/research/concept-research";
 import { EvidenceSource } from "./evidence-source";
-import { WhyStuck } from "@/features/learner-lab/why-stuck";
+import { VoiceViva } from "@/features/intelligence/practice/voice-viva";
+import { SpotMistake } from "@/features/intelligence/practice/spot-mistake";
+import { RelatedInOtherSubjects } from "@/features/intelligence/graph-learning/related-in-other-subjects";
+import { LinkEditor } from "@/features/intelligence/graph-learning/link-editor";
+import { TeachBack } from "@/features/intelligence/tutor-policy/teach-back";
+import { ShakyBadge } from "@/features/intelligence/usage-signals/shaky-badge";
+import { WhyStuck } from "@/features/intelligence/learner-lab/why-stuck";
 import {
   NODE_TYPES,
   RELATIONSHIP_LABELS,
@@ -267,6 +273,12 @@ export function NodeDetailPanel({
 
       <ConceptResearchSection nodeId={nodeId} />
 
+      <ShakyBadge conceptId={nodeId} />
+      <LinkEditor conceptId={nodeId} />
+      <RelatedInOtherSubjects conceptId={nodeId} />
+      <TeachBack conceptId={nodeId} />
+      <SpotMistake conceptId={nodeId} />
+      <VoiceViva conceptId={nodeId} />
       {node?.subject_id ? <WhyStuck subjectId={node.subject_id} nodeId={nodeId} /> : null}
 
       <ConfirmDialog

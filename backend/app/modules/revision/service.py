@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import uuid
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -26,7 +27,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import Settings
 from app.core.localtime import day_bounds, day_start_utc, local_date, user_zone
 from app.core.rate_limit import get_rate_limiter
-from app.learner_lab_adapters.recorder import record_study_event
+from app.intelligence.flags import is_enabled
+from app.intelligence.learner_lab.service.recorder import record_study_event
+from app.intelligence.practice.service.personal_review_timing import fit_for
+from app.intelligence.practice.service.sleep_spacing import adjust_first_due
 from app.models.flashcard import Flashcard
 from app.models.revision import FlashcardReview, FlashcardScheduling, RevisionSession
 from app.models.study_material import StudyMaterial
@@ -267,18 +271,29 @@ class RevisionService:
                 raise CardNotInSessionError
             first_in_session = not await self._repo.session_has_review(session.id, card_id, user.id)
 
+        zone = user_zone(user)
         now = _now()
         previous = state_of(sched)
         if previous.last_review is not None and now < previous.last_review:
             now = previous.last_review  # clock skew: never review "before" the last review
+        scheduler = self._scheduler
+        if is_enabled("practice.personal_review_timing", str(user.id)):
+            fit = await fit_for(self._db, user.id, self.retention)
+            if fit.basis == "history":  # otherwise the default schedule, unchanged
+                scheduler = FsrsScheduler(
+                    replace(self._scheduler.config, desired_retention=fit.retention)
+                )
         try:
-            outcome = self._scheduler.review(
+            outcome = scheduler.review(
                 previous, Rating(rating), now, response_time_ms=response_time_ms
             )
         except SchedulerError:
             await self._db.rollback()
             raise InvalidStateError from None
         new = outcome.state
+        if previous.state == "new" and is_enabled("practice.sleep_spacing", str(user.id)):
+            offset = int((zone.utcoffset(now) or timedelta()).total_seconds() // 60)
+            new = replace(new, due=await adjust_first_due(self._db, user.id, now, new.due, offset))
         sched.state = new.state
         sched.step = new.step
         sched.due_at = new.due

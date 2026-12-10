@@ -6,7 +6,7 @@ from httpx import AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.learner_event import LearnerEvent
+from app.intelligence.learner_lab.data.models import LearnerEvent
 from tests.retrieval.test_search import Actor
 from tests.study.conftest import Harness
 from tests.study.test_revision_api import MANY, deck, review_path, set_due, summary
@@ -15,18 +15,26 @@ from tests.test_closeout_users_config import _call
 
 async def allow(client: AsyncClient, who: Actor) -> None:
     assert (
-        await _call(client, who, "PUT", "/learner/settings", json={"tracking_enabled": True})
+        await _call(
+            client,
+            who,
+            "PUT",
+            "/intelligence/learner_lab/settings",
+            json={"tracking_enabled": True},
+        )
     ).status_code == 200
 
 
 async def preview(client: AsyncClient, who: Actor) -> dict:  # type: ignore[type-arg]
-    resp = await _call(client, who, "GET", "/learner/nudge-preview")
+    resp = await _call(client, who, "GET", "/intelligence/learner_lab/nudge-preview")
     assert resp.status_code == 200, resp.text
     return resp.json()["data"]
 
 
 async def test_flag_off_is_404(client: AsyncClient, alice: Actor) -> None:
-    assert (await _call(client, alice, "GET", "/learner/nudge-preview")).status_code == 404
+    assert (
+        await _call(client, alice, "GET", "/intelligence/learner_lab/nudge-preview")
+    ).status_code == 404
 
 
 async def test_nothing_due_means_no_nudge(client: AsyncClient, alice: Actor, lab_on: None) -> None:

@@ -15,6 +15,8 @@ import { formatDate } from "@/lib/activity";
 import { ApiRequestError } from "@/lib/api/client";
 import { documentsApi, type DocumentRecord } from "@/lib/api/documents";
 import { StatusBadge, formatBytes } from "./status-badge";
+import { HandwrittenNotes } from "@/features/intelligence/inputs/handwritten-notes";
+import { LectureAudio } from "@/features/intelligence/inputs/lecture-audio";
 import { UploadZone } from "./upload-zone";
 import { useStatusPolling } from "./use-status-polling";
 
@@ -75,6 +77,8 @@ export function Library() {
   return (
     <div className="space-y-6">
       <UploadZone onUploaded={reload} defaultPlacement={placement} />
+      <HandwrittenNotes />
+      <LectureAudio />
       <div className="flex flex-col gap-3 sm:flex-row">
         <input
           type="search"

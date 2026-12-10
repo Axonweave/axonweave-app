@@ -1,0 +1,692 @@
+{
+  "learner_lab.event_log": {
+    "enabled": false,
+    "description": "Records study events (never free text) behind a consent switch and builds the learner profile.",
+    "risk": "Stores behaviour data; consent is separate and off by default.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.shadow_mastery": {
+    "enabled": false,
+    "description": "Prerequisite-aware mastery computed beside the app's own estimate; read-only.",
+    "risk": "Low: nothing learner-facing uses it.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.diagnosis": {
+    "enabled": false,
+    "description": "Ranks earlier concepts that may explain why the learner is stuck.",
+    "risk": "Low: shown as possibilities, not findings.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.elo_ratings": {
+    "enabled": false,
+    "description": "Per-topic rating from the learner's own quiz answers.",
+    "risk": "Low: relative numbers, backend only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.hint_policy": {
+    "enabled": false,
+    "description": "Decides how much help the tutor should give now.",
+    "risk": "Medium: wording shapes the tutor; rests on invented learner assumptions.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.revision_plan": {
+    "enabled": false,
+    "description": "Picks what to revise in the minutes the learner has.",
+    "risk": "Low: read-only suggestion.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.nudge_preview": {
+    "enabled": false,
+    "description": "Previews what the reminder scheduler would decide; sends nothing.",
+    "risk": "Low: preview only.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_lab.edge_confidence": {
+    "enabled": false,
+    "description": "Adjusts graph-link confidence from learner outcomes. Parked: not built into the app.",
+    "risk": "High: needs a pooling decision.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.events": {
+    "enabled": false,
+    "description": "Records how the app is used (screens, sessions, tutor activity counts, doubt use, study mode), never what was typed.",
+    "risk": "Stores behaviour data; needs the learner's consent and honours per-signal switches.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "trust.explain_why": {
+    "enabled": false,
+    "description": "Adds a one-line 'Suggested because ...' reason to suggestions.",
+    "risk": "Low: wording only, built from the algorithm's own inputs.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "trust.privacy_dashboard": {
+    "enabled": false,
+    "description": "A settings page listing every recorded signal with a switch, a count and a delete button.",
+    "risk": "Low: it only gives the learner control.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.onboarding": {
+    "enabled": false,
+    "description": "Optional 60-second questions: goal, exam date per subject, preferred study time.",
+    "risk": "Low: optional, editable, learner-supplied.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.response_time": {
+    "enabled": false,
+    "description": "Marks concepts answered correctly but much slower than usual as shaky.",
+    "risk": "Low: read-only view of the learner's own answers.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.enactment_gap": {
+    "enabled": false,
+    "description": "Offers a short recall when the learner has only read explanations.",
+    "risk": "Low: one gentle offer per session.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.attention_chunking": {
+    "enabled": false,
+    "description": "Sizes study pieces and break prompts to the learner's own focus history inside the app.",
+    "risk": "Low: uses only session start/end marks.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.repair_signal": {
+    "enabled": false,
+    "description": "Counts re-asks in the doubt popup per explanation style (never text).",
+    "risk": "Low: counts by style only.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "usage_signals.doubted_passages": {
+    "enabled": false,
+    "description": "Remembers which passages of a tutor answer the learner doubted and underlines them.",
+    "risk": "Low: stores character positions only.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.calibration": {
+    "enabled": false,
+    "description": "Optional Sure/Unsure/Guess tap before an answer and a calibration view.",
+    "risk": "Low: optional, stores only the tap level with the answer.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.hidden_strength": {
+    "enabled": false,
+    "description": "Shows concepts the learner feels unsure about but usually gets right.",
+    "risk": "Low: read-only, from the learner's own confidence taps.",
+    "requires": [
+      "learner_model.calibration"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.concept_forgetting": {
+    "enabled": false,
+    "description": "Predicts forgetting per concept from card stability, and uses it in revision plans.",
+    "risk": "Low: read-only over the review schedule.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.interference": {
+    "enabled": false,
+    "description": "Warns about pairs of similar concepts the learner keeps getting wrong together.",
+    "risk": "Low: read-only, minimum evidence before showing.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.misconceptions": {
+    "enabled": false,
+    "description": "Groups the concepts a learner mixes up and has the model name each group with one example.",
+    "risk": "Uses the AI provider (counts toward the daily quota); only concept names are sent.",
+    "requires": [
+      "learner_model.interference"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.insight_cards": {
+    "enabled": false,
+    "description": "Plain-language notes about the learner's own patterns, each with its evidence.",
+    "risk": "Low: read-only over the learner's own events; dismissible.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "learner_model.energy_checkin": {
+    "enabled": false,
+    "description": "Optional 1 to 5 'how do you feel?' tap at the start of a session that shortens or eases it.",
+    "risk": "Low: optional, one number per session.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.personal_review_timing": {
+    "enabled": false,
+    "description": "Schedules flashcard reviews with a target retention fitted to the learner's own history.",
+    "risk": "Changes review dates; falls back to the default below 60 on-time reviews and moves the target at most 5 points.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.fading": {
+    "enabled": false,
+    "description": "Hides more words of Revision Studio notes as mastery rises; the learner can always reveal them.",
+    "risk": "Low: display only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.interleaving": {
+    "enabled": false,
+    "description": "Mixes simple topics in practice sets and keeps complex ones in blocks.",
+    "risk": "Low: only changes the order of a list.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.sleep_spacing": {
+    "enabled": false,
+    "description": "Brings a card first learned in the evening back after a night's sleep.",
+    "risk": "Changes the first review time of newly learned cards.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.thinking_ratio": {
+    "enabled": false,
+    "description": "A small meter in the tutor showing how much the learner wrote versus the AI.",
+    "risk": "Low: counts only, read from existing messages.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.streak_recovery": {
+    "enabled": false,
+    "description": "A calmer streak: missed days shrink the daily goal instead of shaming the learner.",
+    "risk": "Low: wording and a goal number only.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.effort_rewards": {
+    "enabled": false,
+    "description": "Points for recall attempts and spaced reviews only; none for rereading or time spent.",
+    "risk": "Low: display only, with a daily cap.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.try_first": {
+    "enabled": false,
+    "description": "The tutor asks for an attempt before explaining, using the hint policy; the learner can always ask for the answer.",
+    "risk": "Changes tutor behaviour (adds one instruction line to the prompt); never blocks an answer.",
+    "requires": [
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.hint_ladder": {
+    "enabled": false,
+    "description": "Staged hints in the tutor: nudge, stronger hint, worked step, then the answer.",
+    "risk": "Changes how much help the tutor gives per turn; skip is always allowed.",
+    "requires": [
+      "tutor_policy.try_first"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.frustration": {
+    "enabled": false,
+    "description": "The tutor softens its tone or suggests a break after rapid wrong answers, repeated doubts or an abandoned session.",
+    "risk": "Adds one tone line to the tutor prompt; reads only the learner's own recent events.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.explanation_style": {
+    "enabled": false,
+    "description": "The tutor opens answers in the explanation style the learner usually picks.",
+    "risk": "Adds one style line to the tutor prompt; reads only the learner's own quick-action counts.",
+    "requires": [
+      "usage_signals.events",
+      "usage_signals.repair_signal"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.restraint_gate": {
+    "enabled": false,
+    "description": "The tutor decides whether to stay brief, ask a question, hint or explain, from ordered rules over the learner's profile.",
+    "risk": "Adds one line to the tutor prompt; never withholds an answer the learner asks for.",
+    "requires": [
+      "tutor_policy.try_first",
+      "learner_model.calibration",
+      "usage_signals.enactment_gap",
+      "usage_signals.repair_signal"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.reading_level": {
+    "enabled": false,
+    "description": "The tutor matches its wording to the learner's reading level, estimated from simple statistics of their questions.",
+    "risk": "Adds one style line to the tutor prompt; question text is counted and not kept.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.language_mix": {
+    "enabled": false,
+    "description": "The tutor explains in the learner's language mix and glosses the subject's key terms.",
+    "risk": "Adds one line to the tutor prompt from a validated setting and the learner's own concept names.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.aware_retrieval": {
+    "enabled": false,
+    "description": "Scoped tutor answers list first the passages covering concepts the learner is weak on.",
+    "risk": "Reorders retrieved passages only; nothing is added or removed; reads the learner's own mastery.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.doubt_followup": {
+    "enabled": false,
+    "description": "After a doubt is cleared, one quick check question confirms understanding; the answer counts as learner evidence.",
+    "risk": "Calls the AI provider once per check; stores only the question and options.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.doubt_to_card": {
+    "enabled": false,
+    "description": "A 'Make a card' button turns a cleared doubt into a flashcard in one of the learner's own sets.",
+    "risk": "Adds one card to a set the learner chooses; uses the existing flashcard service and its limits.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "tutor_policy.teach_back": {
+    "enabled": false,
+    "description": "An 'Explain it back' task: the learner explains a concept and is told which key ideas are missing.",
+    "risk": "Calls the AI provider once per attempt; the explanation is not stored.",
+    "requires": [
+      "tutor_policy.try_first",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "planning.readiness_forecast": {
+    "enabled": false,
+    "description": "Forecasts readiness on exam day as a range and sets a daily target.",
+    "risk": "Display only; a prediction from a few signals, shown as a range.",
+    "requires": [
+      "learner_model.onboarding"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "planning.exam_week_mode": {
+    "enabled": false,
+    "description": "Shifts to compact, calm revision in the last week before an exam or when study behaviour changes near it.",
+    "risk": "Display and a suggested length only; compares the learner with their own baseline.",
+    "requires": [
+      "learner_model.onboarding",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "planning.multi_subject": {
+    "enabled": false,
+    "description": "A weekly plan that splits study minutes across subjects by exam date and need.",
+    "risk": "Display only; reads the forecast.",
+    "requires": [
+      "planning.readiness_forecast"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "planning.calendar": {
+    "enabled": false,
+    "description": "Suggests study slots in the learner's free time from an uploaded .ics file; only busy blocks are stored.",
+    "risk": "Stores busy/free times only; titles, places and attendees are never read.",
+    "requires": [
+      "planning.multi_subject"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.adaptive_quiz": {
+    "enabled": false,
+    "description": "Suggests the ten questions of a quiz that map the learner's knowledge best, using Elo ratings.",
+    "risk": "Display only; the quiz itself is unchanged.",
+    "requires": [
+      "learner_lab.elo_ratings"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.rewrite_forgotten": {
+    "enabled": false,
+    "description": "After two forgotten recalls a Revision Studio note gets a fresh version in another style; the original is kept.",
+    "risk": "Calls the AI provider once per rewrite; the learner's note is never overwritten.",
+    "requires": [
+      "learner_lab.event_log",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.spot_mistake": {
+    "enabled": false,
+    "description": "A practice mode where the learner finds the mistake in a deliberately flawed explanation.",
+    "risk": "Calls the AI provider once per exercise; stores the generated sentences and the flaw position.",
+    "requires": [
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.recall_feed": {
+    "enabled": false,
+    "description": "A short, finite feed of recall cards from the learner's own flashcards, most likely forgotten first.",
+    "risk": "Reads the learner's due cards; reviews use the existing review endpoint.",
+    "requires": [
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.pressure_rehearsal": {
+    "enabled": false,
+    "description": "Timed, low-stakes practice before an exam, drawn from the learner's weakest cards, with a calm debrief.",
+    "risk": "Reads the learner's own cards; reviews use the normal review endpoint.",
+    "requires": [
+      "practice.recall_feed",
+      "planning.exam_week_mode"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.format_bandit": {
+    "enabled": false,
+    "description": "Learns whether quizzes, flashcards or rereading work better for this learner and suggests a format.",
+    "risk": "Display only; shows the evidence behind the suggestion.",
+    "requires": [
+      "usage_signals.events",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "practice.voice_viva": {
+    "enabled": false,
+    "description": "A spoken oral exam on a concept: the app asks, the learner answers aloud or by typing, then gets feedback.",
+    "risk": "Calls the AI provider; audio is handled only by the browser's own speech recognition and is never stored or sent.",
+    "requires": [
+      "tutor_policy.teach_back"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.today_screen": {
+    "enabled": false,
+    "description": "A Today screen with the best three next steps, ranked by value per minute, each with its time and reason.",
+    "risk": "Display only; reads the learner's own data.",
+    "requires": [
+      "learner_model.onboarding",
+      "planning.readiness_forecast",
+      "trust.explain_why",
+      "learner_model.insight_cards"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.welcome_card": {
+    "enabled": false,
+    "description": "The first card when the app opens, chosen from the learner's state and shown once a day.",
+    "risk": "Display only.",
+    "requires": [
+      "experience.today_screen",
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.session_composer": {
+    "enabled": false,
+    "description": "A 'Start a 25-minute session' button that builds warm-up, practice, new material and wrap-up for the minutes available.",
+    "risk": "Display only; reads the learner's own queue, plan and energy.",
+    "requires": [
+      "experience.today_screen",
+      "learner_model.energy_checkin",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.warmup": {
+    "enabled": false,
+    "description": "Starts a session with 3 questions from last time, the ones most likely to have faded.",
+    "risk": "Display only; reviews use the normal review endpoint.",
+    "requires": [
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.session_wrapup": {
+    "enabled": false,
+    "description": "A short wrap-up of the latest session: what was done, the strongest moment, and the next step.",
+    "risk": "Display only; reads the learner's own events.",
+    "requires": [
+      "experience.today_screen",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.win_moments": {
+    "enabled": false,
+    "description": "A quiet message when a topic first reaches strong or a weak concept is recovered; at most once a day.",
+    "risk": "Writes milestone rows; never triggered by time spent.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.gentle_return": {
+    "enabled": false,
+    "description": "After days away, offers a short easy restart instead of a wall of overdue cards.",
+    "risk": "Display only; the review schedule is unchanged.",
+    "requires": [
+      "experience.today_screen",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "experience.weekly_report": {
+    "enabled": false,
+    "description": "A weekly summary for the learner: strongest and weakest topics, best study times, what changed and one suggestion.",
+    "risk": "Display only; in-app only; compares the learner with their own previous week.",
+    "requires": [
+      "learner_model.insight_cards",
+      "learner_lab.event_log"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "graph_learning.layout_from_recall": {
+    "enabled": false,
+    "description": "Opens each Revision Studio board in the shape that has helped this learner recall most; the override stays.",
+    "risk": "Changes only the default shape shown; the learner's override always wins.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "graph_learning.learner_graph": {
+    "enabled": false,
+    "description": "The learner can accept, reject, add and reword links on their own map.",
+    "risk": "Stores the learner's own choices only; the extracted graph is never changed.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "graph_learning.cross_subject": {
+    "enabled": false,
+    "description": "Shows a 'Related in other subjects' list for a concept, from the learner's own document embeddings and verified quotes.",
+    "risk": "Suggestions only; searches the learner's own subjects; nothing is saved.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "inputs.screenshot_doubt": {
+    "enabled": false,
+    "description": "Lets the learner paste a screenshot into the doubt popup when the AI provider can read images; otherwise says it is not available.",
+    "risk": "Reads a capability only; no image is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "inputs.handwritten_notes": {
+    "enabled": false,
+    "description": "An 'Add a photo of your notes' option when the AI provider can read images; otherwise says it is not available.",
+    "risk": "Reads a capability only; no photo is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "inputs.lecture_audio": {
+    "enabled": false,
+    "description": "An 'Add a lecture recording' option when the AI provider accepts audio; otherwise says it is not available.",
+    "risk": "Reads a capability only; no audio is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "trust.personal_experiments": {
+    "enabled": false,
+    "description": "Lets a learner try a feature for a week without it and see an honest comparison of their own recall.",
+    "risk": "Switches the learner's own setting off for a week with explicit consent; always put back.",
+    "requires": [
+      "trust.privacy_dashboard",
+      "tutor_policy.try_first"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "trust.local_profile": {
+    "enabled": false,
+    "description": "Builds the learner's profile on their device and sends only daily counts; raw study events are not stored on the server while on.",
+    "risk": "Off by default per learner; stops raw event storage for that learner, so event-based features see no new data.",
+    "requires": [
+      "trust.privacy_dashboard",
+      "usage_signals.events"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "social.rooms": {
+    "enabled": false,
+    "description": "Invite-link quiet study rooms that show how many people are studying now, with no chat and no names.",
+    "risk": "Opt-in presence only; invite link only, no public rooms; leave and revoke at any time.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "social.challenges": {
+    "enabled": false,
+    "description": "Send a friend a 3-question challenge from a subject through a link; they are scored on the server.",
+    "risk": "Shares only three questions with options and the right answer; never notes or sources; link is revocable and expires.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "social.shared_maps": {
+    "enabled": false,
+    "description": "Shares a read-only copy of a revision map (titles and links) through a link that expires and can be revoked.",
+    "risk": "Snapshot of titles and links only; note text only if the learner includes it.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "social.mentor_digest": {
+    "enabled": false,
+    "description": "A weekly list of open doubts (titles and status only, no text) the learner can share with a mentor through a revocable link.",
+    "risk": "Learner-triggered; shares titles and a status only; expires and can be revoked.",
+    "requires": [
+      "usage_signals.doubted_passages"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
+  }
+}

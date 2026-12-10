@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.learner_lab_adapters.routes import router as learner_router
+from app.intelligence.routes import router as intelligence_router
 from app.modules.ai.routes import router as ai_router
 from app.modules.analytics.routes import router as analytics_router
 from app.modules.auth.email_routes import router as email_auth_router
@@ -83,4 +83,4 @@ router.include_router(research_draft_router)
 router.include_router(research_concept_router)
 router.include_router(research_dashboard_router)
 router.include_router(revision_studio_router)
-router.include_router(learner_router)
+router.include_router(intelligence_router)

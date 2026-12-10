@@ -7,7 +7,7 @@ from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.learner_event import LearnerEvent
+from app.intelligence.learner_lab.data.models import LearnerEvent
 from tests.retrieval.test_search import Actor
 from tests.study.conftest import Harness
 from tests.study.test_quiz import FILL, MC, MS, TF, get_quiz, make_quiz, start
@@ -18,7 +18,9 @@ QUESTIONS = [{**x, "topic": TOPIC} for x in (MC, MS, TF, FILL)]
 
 
 async def allow(client: AsyncClient, who: Actor) -> None:
-    resp = await _call(client, who, "PUT", "/learner/settings", json={"tracking_enabled": True})
+    resp = await _call(
+        client, who, "PUT", "/intelligence/learner_lab/settings", json={"tracking_enabled": True}
+    )
     assert resp.status_code == 200, resp.text
 
 
@@ -95,7 +97,7 @@ async def test_nothing_is_recorded_while_the_lab_is_off(
 async def test_ability_is_off_without_the_flag_and_empty_without_answers(
     client: AsyncClient, alice: Actor, db_session: AsyncSession, lab_on: None
 ) -> None:
-    data = (await _call(client, alice, "GET", "/learner/ability")).json()["data"]
+    data = (await _call(client, alice, "GET", "/intelligence/learner_lab/ability")).json()["data"]
     assert data["topics"] == [] and data["answers_used"] == 0 and data["baseline"] == 1000
 
 
@@ -109,8 +111,8 @@ async def test_ability_rises_with_right_answers_and_falls_with_wrong_ones(
 ) -> None:
     await take_quiz(client, study, alice, db_session, all_right=True)
     await take_quiz(client, study, bob, db_session, all_right=False)
-    mine = (await _call(client, alice, "GET", "/learner/ability")).json()["data"]
-    theirs = (await _call(client, bob, "GET", "/learner/ability")).json()["data"]
+    mine = (await _call(client, alice, "GET", "/intelligence/learner_lab/ability")).json()["data"]
+    theirs = (await _call(client, bob, "GET", "/intelligence/learner_lab/ability")).json()["data"]
     assert [t["topic"] for t in mine["topics"]] == [TOPIC]
     assert mine["topics"][0]["answers"] == 4 and mine["answers_used"] == 4
     assert mine["topics"][0]["rating"] > 1000 > theirs["topics"][0]["rating"]
@@ -121,4 +123,6 @@ async def test_ability_rises_with_right_answers_and_falls_with_wrong_ones(
 
 
 async def test_ability_without_the_flag_is_404(client: AsyncClient, alice: Actor) -> None:
-    assert (await _call(client, alice, "GET", "/learner/ability")).status_code == 404
+    assert (
+        await _call(client, alice, "GET", "/intelligence/learner_lab/ability")
+    ).status_code == 404

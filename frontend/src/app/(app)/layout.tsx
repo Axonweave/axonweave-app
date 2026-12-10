@@ -9,6 +9,12 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { LoadingPage } from "@/components/ui/loading";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/features/learning-spaces/command-palette";
+import { EnergyCheckin } from "@/features/intelligence/learner-model/energy-checkin";
+import { WinMoment } from "@/features/intelligence/experience/win-moment";
+import { WelcomeCard } from "@/features/intelligence/experience/welcome-card";
+import { BreakPrompt } from "@/features/intelligence/usage-signals/break-prompt";
+import { EnactmentOffer } from "@/features/intelligence/usage-signals/enactment-offer";
+import { IntelligenceProvider } from "@/features/intelligence/shared/intelligence-provider";
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthContext();
@@ -46,6 +52,12 @@ function AppShell({ children }: { children: React.ReactNode }) {
 
       <Toaster />
       <CommandPalette />
+      <IntelligenceProvider />
+      <EnactmentOffer />
+      <BreakPrompt />
+      <WelcomeCard />
+      <WinMoment />
+      <EnergyCheckin />
     </div>
   );
 }

@@ -11,6 +11,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { ScreenshotDoubt } from "@/features/intelligence/inputs/screenshot-doubt";
+import { DoubtActions } from "@/features/intelligence/tutor-policy/doubt-actions";
 import { Citations } from "./citations";
 import { Markdown } from "./markdown";
 import { QUICK_ACTIONS, type Doubt, type QuickAction } from "./use-doubts";
@@ -162,6 +164,7 @@ export function DoubtDialog({ doubt, streaming, onAsk, onClose }: Props) {
                     Send
                   </Button>
                 </div>
+                <ScreenshotDoubt />
                 {error && (
                   <p id="doubt-input-error" role="alert" className="text-destructive text-xs">
                     {error}
@@ -169,6 +172,14 @@ export function DoubtDialog({ doubt, streaming, onAsk, onClose }: Props) {
                 )}
               </form>
 
+              {lastTurn?.role === "assistant" && lastTurn.status !== "streaming" ? (
+                <DoubtActions
+                  messageId={doubt.messageId}
+                  text={doubt.text}
+                  explanation={lastTurn.content}
+                  disabled={streaming}
+                />
+              ) : null}
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button type="button" variant="outline" onClick={close}>
                   Back to answer

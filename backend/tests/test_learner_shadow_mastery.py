@@ -16,7 +16,9 @@ NOW = datetime.now(UTC)
 async def test_flag_off_is_404(client: AsyncClient, db_session: AsyncSession) -> None:
     user, auth = await make_learner(db_session, "shadow-off@example.com")
     world = await make_world(db_session, user, ["A"])
-    resp = await client.get(f"/api/v1/learner/subjects/{world.subject_id}/mastery-shadow", **auth)
+    resp = await client.get(
+        f"/api/v1/intelligence/learner_lab/subjects/{world.subject_id}/mastery-shadow", **auth
+    )
     assert resp.status_code == 404
 
 
@@ -31,7 +33,9 @@ async def test_prerequisite_lifts_a_thinly_evidenced_concept(
         edges=[("Fractions", "Algebra", "PREREQUISITE_OF", 0.9)],
         states={"Fractions": (0.95, 0.9, 12, NOW), "Algebra": (0.5, 0.2, 1, NOW)},
     )
-    resp = await client.get(f"/api/v1/learner/subjects/{world.subject_id}/mastery-shadow", **auth)
+    resp = await client.get(
+        f"/api/v1/intelligence/learner_lab/subjects/{world.subject_id}/mastery-shadow", **auth
+    )
     assert resp.status_code == 200
     data = resp.json()["data"]
     assert data["mode"] == "shadow" and data["concepts"] == 3
@@ -56,7 +60,9 @@ async def test_it_changes_nothing(
     before = (
         (await db_session.execute(select(LearnerConceptState.mastery_estimate))).scalars().all()
     )
-    await client.get(f"/api/v1/learner/subjects/{world.subject_id}/mastery-shadow", **auth)
+    await client.get(
+        f"/api/v1/intelligence/learner_lab/subjects/{world.subject_id}/mastery-shadow", **auth
+    )
     db_session.expire_all()
     after = (await db_session.execute(select(LearnerConceptState.mastery_estimate))).scalars().all()
     assert sorted(before) == sorted(after)
@@ -73,6 +79,8 @@ async def test_someone_elses_or_missing_subject_is_404(
     bob_user, _ = await make_learner(db_session, "shadow-bob@example.com")
     bobs = await make_world(db_session, bob_user, ["Secret"])
     for subject_id in (bobs.subject_id, uuid.uuid4()):
-        resp = await client.get(f"/api/v1/learner/subjects/{subject_id}/mastery-shadow", **alice)
+        resp = await client.get(
+            f"/api/v1/intelligence/learner_lab/subjects/{subject_id}/mastery-shadow", **alice
+        )
         assert resp.status_code == 404
         assert "Secret" not in resp.text

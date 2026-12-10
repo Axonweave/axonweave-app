@@ -6,7 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthContext } from "@/contexts/auth-context";
-import { StudyTrackingCard } from "@/features/learner-lab/study-tracking-card";
+import { StudyTrackingCard } from "@/features/intelligence/learner-lab/study-tracking-card";
+import { ReviewTimingCard } from "@/features/intelligence/practice/review-timing-card";
+import { ConceptMemoryCard } from "@/features/intelligence/learner-model/concept-memory-card";
+import { HiddenStrengths } from "@/features/intelligence/learner-model/hidden-strengths";
+import { CalibrationCard } from "@/features/intelligence/learner-model/calibration-card";
+import { MyDoubts } from "@/features/intelligence/usage-signals/my-doubts";
+import { LanguageSetting } from "@/features/intelligence/tutor-policy/language-setting";
+import { TryFirstSetting } from "@/features/intelligence/tutor-policy/try-first-setting";
+import { OnboardingCard } from "@/features/intelligence/learner-model/onboarding-card";
+import { LocalProfileSetting } from "@/features/intelligence/trust/local-profile-setting";
+import { PrivacyDashboard } from "@/features/intelligence/trust/privacy-dashboard";
 import { PreferencesForm } from "@/features/study/preferences-form";
 import { profileApi } from "@/lib/api/profile";
 import { ApiRequestError } from "@/lib/api/client";
@@ -531,6 +541,20 @@ export default function SettingsPage() {
         {tab === "learning" && (
           <div className="mt-6 empty:hidden">
             <StudyTrackingCard />
+          </div>
+        )}
+        {tab === "learning" && (
+          <div className="mt-6 empty:hidden">
+            <OnboardingCard />
+            <TryFirstSetting />
+            <LanguageSetting />
+            <CalibrationCard />
+            <HiddenStrengths />
+            <ConceptMemoryCard />
+            <ReviewTimingCard />
+            <MyDoubts />
+            <PrivacyDashboard />
+            <LocalProfileSetting />
           </div>
         )}
         {tab === "security" && <SecurityTab />}

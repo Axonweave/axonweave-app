@@ -9,9 +9,9 @@ from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import get_settings
-from app.learner_lab_adapters.recorder import record_study_event
-from app.models.learner_event import LearnerEvent
+from app.intelligence.learner_lab.data.models import LearnerEvent
+from app.intelligence.learner_lab.service.recorder import record_study_event
+from app.intelligence.learner_lab.service.service import EVENTS_PER_MINUTE
 from app.models.subject import Subject
 from app.models.user import User
 from app.models.workspace import Workspace
@@ -38,14 +38,18 @@ async def _count(db: AsyncSession, user_id: uuid.UUID | None = None) -> int:
 
 
 async def _allow(client: AsyncClient, auth: dict[str, object], enabled: bool = True) -> None:
-    resp = await client.put("/api/v1/learner/settings", json={"tracking_enabled": enabled}, **auth)
+    resp = await client.put(
+        "/api/v1/intelligence/learner_lab/settings", json={"tracking_enabled": enabled}, **auth
+    )
     assert resp.status_code == 200
 
 
 async def _send(
     client: AsyncClient, auth: dict[str, object], *events: dict[str, object]
 ) -> "object":
-    return await client.post("/api/v1/learner/events/batch", json={"events": list(events)}, **auth)
+    return await client.post(
+        "/api/v1/intelligence/learner_lab/events/batch", json={"events": list(events)}, **auth
+    )
 
 
 class TestFlag:
@@ -53,19 +57,25 @@ class TestFlag:
         self, client: AsyncClient, db_session: AsyncSession
     ) -> None:
         _, auth = await _learner(db_session, "flag-off@example.com")
-        settings = await client.get("/api/v1/learner/settings", **auth)
+        settings = await client.get("/api/v1/intelligence/learner_lab/settings", **auth)
         assert settings.status_code == 200
         assert settings.json()["data"]["available"] is False
         assert (
-            await client.put("/api/v1/learner/settings", json={"tracking_enabled": True}, **auth)
+            await client.put(
+                "/api/v1/intelligence/learner_lab/settings", json={"tracking_enabled": True}, **auth
+            )
         ).status_code == 404
         assert (await _send(client, auth, SESSION_MARK)).status_code == 404  # type: ignore[attr-defined]
-        assert (await client.get("/api/v1/learner/profile", **auth)).status_code == 404
-        assert (await client.delete("/api/v1/learner/events", **auth)).status_code == 404
+        assert (
+            await client.get("/api/v1/intelligence/learner_lab/profile", **auth)
+        ).status_code == 404
+        assert (
+            await client.delete("/api/v1/intelligence/learner_lab/events", **auth)
+        ).status_code == 404
 
     async def test_requires_a_session(self, client: AsyncClient, lab_on: None) -> None:
-        assert (await client.get("/api/v1/learner/settings")).status_code == 401
-        assert (await client.get("/api/v1/learner/profile")).status_code == 401
+        assert (await client.get("/api/v1/intelligence/learner_lab/settings")).status_code == 401
+        assert (await client.get("/api/v1/intelligence/learner_lab/profile")).status_code == 401
 
 
 class TestConsent:
@@ -73,7 +83,9 @@ class TestConsent:
         self, client: AsyncClient, db_session: AsyncSession, lab_on: None
     ) -> None:
         user, auth = await _learner(db_session, "no-consent@example.com")
-        view = (await client.get("/api/v1/learner/settings", **auth)).json()["data"]
+        view = (await client.get("/api/v1/intelligence/learner_lab/settings", **auth)).json()[
+            "data"
+        ]
         assert view == {
             "available": True,
             "tracking_enabled": False,
@@ -98,10 +110,14 @@ class TestConsent:
             {"kind": "session_end", "source": "tutor"},
         )
         assert resp.json()["data"]["recorded"] == 3  # type: ignore[attr-defined]
-        view = (await client.get("/api/v1/learner/settings", **auth)).json()["data"]
+        view = (await client.get("/api/v1/intelligence/learner_lab/settings", **auth)).json()[
+            "data"
+        ]
         assert view["tracking_enabled"] is True and view["decided"] is True
         assert view["event_count"] == 3
-        profile = (await client.get("/api/v1/learner/profile", **auth)).json()["data"]
+        profile = (await client.get("/api/v1/intelligence/learner_lab/profile", **auth)).json()[
+            "data"
+        ]
         assert profile["event_count"] == 3
         assert "answers in about" in profile["summary"]
         assert await _count(db_session, user.id) == 3
@@ -116,7 +132,9 @@ class TestConsent:
         resp = await _send(client, auth, SESSION_MARK, SESSION_MARK)
         assert resp.json()["data"]["recorded"] == 0  # type: ignore[attr-defined]
         assert await _count(db_session, user.id) == 1
-        view = (await client.get("/api/v1/learner/settings", **auth)).json()["data"]
+        view = (await client.get("/api/v1/intelligence/learner_lab/settings", **auth)).json()[
+            "data"
+        ]
         assert view["tracking_enabled"] is False and view["decided"] is True
 
     async def test_the_server_hook_records_nothing_when_off(
@@ -157,7 +175,7 @@ class TestInput:
     ) -> None:
         _, auth = await _learner(db_session, "rate@example.com")
         await _allow(client, auth)
-        limit = get_settings().learner_events_batch_per_minute_per_user
+        limit = EVENTS_PER_MINUTE
         for _ in range(limit):
             assert (await _send(client, auth, SESSION_MARK)).status_code == 200  # type: ignore[attr-defined]
         resp = await _send(client, auth, SESSION_MARK)
@@ -204,14 +222,16 @@ class TestOwnership:
         await _send(client, alice_auth, SESSION_MARK, SESSION_MARK)
         await _send(client, bob_auth, SESSION_MARK)
 
-        profile = (await client.get("/api/v1/learner/profile", **bob_auth)).json()["data"]
+        profile = (await client.get("/api/v1/intelligence/learner_lab/profile", **bob_auth)).json()[
+            "data"
+        ]
         assert profile["event_count"] == 1  # never Alice's two
 
-        deleted = await client.delete("/api/v1/learner/events", **alice_auth)
+        deleted = await client.delete("/api/v1/intelligence/learner_lab/events", **alice_auth)
         assert deleted.json()["data"]["deleted"] == 2
         assert await _count(db_session, alice.id) == 0
         assert await _count(db_session, bob.id) == 1  # Bob's history is untouched
-        again = await client.delete("/api/v1/learner/events", **alice_auth)
+        again = await client.delete("/api/v1/intelligence/learner_lab/events", **alice_auth)
         assert again.json()["data"]["deleted"] == 0
 
 
@@ -234,7 +254,7 @@ class TestRecorderNeverBreaksTheCaller:
 
 class TestLabStaysIsolated:
     def test_the_lab_imports_nothing_from_the_rest_of_the_app(self) -> None:
-        lab = Path(__file__).resolve().parents[1] / "app" / "learner_lab"
+        lab = Path(__file__).resolve().parents[1] / "app" / "intelligence" / "learner_lab" / "core"
         offenders: list[str] = []
         for path in lab.rglob("*.py"):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
@@ -246,6 +266,7 @@ class TestLabStaysIsolated:
                 offenders += [
                     f"{path.name}: {n}"
                     for n in names
-                    if (n == "app" or n.startswith("app.")) and not n.startswith("app.learner_lab")
+                    if (n == "app" or n.startswith("app."))
+                    and not n.startswith("app.intelligence.learner_lab.core")
                 ]
         assert offenders == []

@@ -16,8 +16,10 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import RateLimiter
+from app.intelligence.flags import is_enabled
+from app.intelligence.graph_learning.service import layout_from_recall as learned
+from app.intelligence.learner_lab.service.recorder import record_study_event
 from app.knowledge.learner_evidence import LearnerEvidenceService
-from app.learner_lab_adapters.recorder import record_study_event
 from app.models.revision_studio import LAYOUT_TYPES, RevisionNote, RevisionTopic
 from app.repositories.learner_state_repository import LearnerStateRepository
 from app.repositories.revision_studio_repository import RevisionStudioRepository
@@ -224,6 +226,12 @@ class RevisionStudioService:
             t for t in await repo.topics(user_id, subject_id) if t.parent_topic_id == topic.id
         ]
         child_notes = await repo.notes(user_id, [c.id for c in children])
+        layout, reason = effective_layout(topic), topic.layout_reason
+        if topic.layout_override is None and learned.enabled(user_id):
+            choice = await learned.learned_layout(self._db, user_id, topic.id, topic.layout_type)
+            if choice.basis == "history" and choice.layout != topic.layout_type:
+                layout = choice.layout
+                reason = "your own recall has been better on this shape"
         counts: dict[uuid.UUID, int] = defaultdict(int)
         for n in child_notes:
             counts[n.topic_id] += 1
@@ -233,9 +241,9 @@ class RevisionStudioService:
             "key": topic.key,
             "title": topic.title,
             "parent_topic_id": topic.parent_topic_id,
-            "layout_type": effective_layout(topic),
+            "layout_type": layout,
             "computed_layout": topic.layout_type,
-            "layout_reason": topic.layout_reason,
+            "layout_reason": reason,
             "layout_override": topic.layout_override,
             "status": topic.status,
             "updated_at": topic.updated_at,
@@ -293,7 +301,12 @@ class RevisionStudioService:
         return (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
 
     async def recall(
-        self, user_id: uuid.UUID, subject_id: uuid.UUID, note_id: uuid.UUID, got_it: bool
+        self,
+        user_id: uuid.UUID,
+        subject_id: uuid.UUID,
+        note_id: uuid.UUID,
+        got_it: bool,
+        confidence: str | None = None,
     ) -> dict[str, Any]:
         """Record one "got it" or "forgot" as learner evidence and return the note's new colour
         and its topic's updated summary."""
@@ -323,6 +336,11 @@ class RevisionStudioService:
             subject_id=subject_id,
             concept_id=node.id,
             correct=got_it,
+            meta=(
+                {"confidence": confidence}
+                if confidence and is_enabled("learner_model.calibration", str(user_id))
+                else None
+            ),
         )
         view = (await self._views(user_id, subject_id, [note], with_sources=True))[note.id]
         siblings = await self._repo.notes(user_id, [topic.id])

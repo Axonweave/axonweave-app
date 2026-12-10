@@ -130,10 +130,6 @@ class Settings(BaseSettings):
     knowledge_extraction_version: str = "k1"
     knowledge_misconception_model: str = ""
     knowledge_misconception_version: str = "m1"
-    # Learner Lab (Stage B). Off by default: every /learner endpoint answers 404 and nothing is
-    # recorded until it is switched on (docs/LEARNER_LAB.md).
-    learner_lab_enabled: bool = False
-    learner_events_batch_per_minute_per_user: int = Field(default=20, ge=1)
     # Revision Studio one-line notes. Empty model = the default model.
     revision_notes_model: str = ""
     # Research Studio paper analysis (Phase 7 M7.3). Empty model = the default model.
