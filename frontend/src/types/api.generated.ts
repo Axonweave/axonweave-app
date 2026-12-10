@@ -4950,6 +4950,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/experience/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Session
+         * @description A session for the minutes given: warm-up, practice, new material and a wrap-up.
+         */
+        get: operations["get_session_api_v1_intelligence_experience_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/planning/forecast": {
         parameters: {
             query?: never;
@@ -7077,6 +7097,35 @@ export interface components {
             minutes: number;
             /** Why */
             why: string | null;
+        };
+        /** ExperienceSessionOut */
+        ExperienceSessionOut: {
+            /** Minutes */
+            minutes: number;
+            /** Asked */
+            asked: number;
+            /** Steps */
+            steps: components["schemas"]["ExperienceStepOut"][];
+        };
+        /** ExperienceSessionResponse */
+        ExperienceSessionResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExperienceSessionOut"];
+        };
+        /** ExperienceStepOut */
+        ExperienceStepOut: {
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+            /** Minutes */
+            minutes: number;
+            /** Href */
+            href: string;
         };
         /** ExperienceTodayOut */
         ExperienceTodayOut: {
@@ -26270,6 +26319,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceWelcomeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_session_api_v1_intelligence_experience_session_get: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceSessionResponse"];
                 };
             };
             /** @description Validation Error */

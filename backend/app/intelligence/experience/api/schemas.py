@@ -30,3 +30,21 @@ class ExperienceWelcomeOut(BaseModel):
 class ExperienceWelcomeResponse(BaseModel):
     success: bool = True
     data: ExperienceWelcomeOut
+
+
+class ExperienceStepOut(BaseModel):
+    kind: str  # "warmup", "practice", "new" or "wrapup"
+    title: str
+    minutes: int
+    href: str
+
+
+class ExperienceSessionOut(BaseModel):
+    minutes: int  # the planned total (energy can shorten what was asked for)
+    asked: int
+    steps: list[ExperienceStepOut]
+
+
+class ExperienceSessionResponse(BaseModel):
+    success: bool = True
+    data: ExperienceSessionOut

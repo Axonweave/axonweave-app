@@ -521,5 +521,17 @@
     ],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "experience.session_composer": {
+    "enabled": false,
+    "description": "A 'Start a 25-minute session' button that builds warm-up, practice, new material and wrap-up for the minutes available.",
+    "risk": "Display only; reads the learner's own queue, plan and energy.",
+    "requires": [
+      "experience.today_screen",
+      "learner_model.energy_checkin",
+      "practice.personal_review_timing"
+    ],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

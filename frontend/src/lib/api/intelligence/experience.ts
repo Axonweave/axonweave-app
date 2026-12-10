@@ -12,3 +12,12 @@ export type WelcomeCard = components["schemas"]["ExperienceWelcomeOut"];
 export const welcomeApi = {
   get: () => api.get<WelcomeCard>("/intelligence/experience/welcome").then((r) => r.data),
 };
+
+export type ComposedSession = components["schemas"]["ExperienceSessionOut"];
+
+export const sessionApi = {
+  build: (minutes: number) =>
+    api
+      .get<ComposedSession>(`/intelligence/experience/session?minutes=${minutes}`)
+      .then((r) => r.data),
+};

@@ -1,16 +1,19 @@
 """experience endpoints, under /api/v1/intelligence/experience, each behind its own flag."""
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.core.dependencies import ActiveUser, DbSession
 from app.intelligence.experience.api.schemas import (
     ExperienceActionOut,
+    ExperienceSessionOut,
+    ExperienceSessionResponse,
+    ExperienceStepOut,
     ExperienceTodayOut,
     ExperienceTodayResponse,
     ExperienceWelcomeOut,
     ExperienceWelcomeResponse,
 )
-from app.intelligence.experience.service import today, welcome
+from app.intelligence.experience.service import session, today, welcome
 from app.intelligence.flags import require_flag
 
 router = APIRouter(prefix="/experience", tags=["experience"])
@@ -42,4 +45,23 @@ async def get_welcome(current_user: ActiveUser, db: DbSession) -> ExperienceWelc
     """The first card shown when the app opens, from the Today ranking and the last session."""
     return ExperienceWelcomeResponse(
         data=ExperienceWelcomeOut(**await welcome.view(db, current_user))
+    )
+
+
+@router.get(
+    "/session",
+    response_model=ExperienceSessionResponse,
+    dependencies=[Depends(require_flag("experience.session_composer"))],
+)
+async def get_session(
+    current_user: ActiveUser, db: DbSession, minutes: int = Query(default=25, ge=10, le=120)
+) -> ExperienceSessionResponse:
+    """A session for the minutes given: warm-up, practice, new material and a wrap-up."""
+    data = await session.build(db, current_user, minutes)
+    return ExperienceSessionResponse(
+        data=ExperienceSessionOut(
+            minutes=data["minutes"],
+            asked=data["asked"],
+            steps=[ExperienceStepOut(**s) for s in data["steps"]],
+        )
     )

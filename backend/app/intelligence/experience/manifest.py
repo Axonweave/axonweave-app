@@ -8,5 +8,6 @@ MANIFEST = Manifest(
     flags=(
         "experience.today_screen",
         "experience.welcome_card",
+        "experience.session_composer",
     ),
 )
