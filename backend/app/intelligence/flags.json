@@ -608,5 +608,29 @@
     "requires": [],
     "rollout_percent": 100,
     "allow_users": []
+  },
+  "inputs.screenshot_doubt": {
+    "enabled": false,
+    "description": "Lets the learner paste a screenshot into the doubt popup when the AI provider can read images; otherwise says it is not available.",
+    "risk": "Reads a capability only; no image is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "inputs.handwritten_notes": {
+    "enabled": false,
+    "description": "An 'Add a photo of your notes' option when the AI provider can read images; otherwise says it is not available.",
+    "risk": "Reads a capability only; no photo is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
+  },
+  "inputs.lecture_audio": {
+    "enabled": false,
+    "description": "An 'Add a lecture recording' option when the AI provider accepts audio; otherwise says it is not available.",
+    "risk": "Reads a capability only; no audio is read, sent or stored.",
+    "requires": [],
+    "rollout_percent": 100,
+    "allow_users": []
   }
 }

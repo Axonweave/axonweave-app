@@ -5546,6 +5546,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intelligence/inputs/screenshot-doubt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Screenshot Doubt
+         * @description Whether a screenshot can be asked about with the AI provider in use.
+         */
+        get: operations["get_screenshot_doubt_api_v1_intelligence_inputs_screenshot_doubt_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/inputs/handwritten-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Handwritten Notes
+         * @description Whether a photo of handwritten notes can be read with the AI provider in use.
+         */
+        get: operations["get_handwritten_notes_api_v1_intelligence_inputs_handwritten_notes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intelligence/inputs/lecture-audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Lecture Audio
+         * @description Whether a lecture recording can be turned into notes with the AI provider in use.
+         */
+        get: operations["get_lecture_audio_api_v1_intelligence_inputs_lecture_audio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intelligence/tutor_policy/try-first": {
         parameters: {
             query?: never;
@@ -8199,6 +8259,22 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["HistoryOut"];
+        };
+        /** InputsAvailabilityOut */
+        InputsAvailabilityOut: {
+            /** Available */
+            available: boolean;
+            /** Reason */
+            reason: string | null;
+        };
+        /** InputsAvailabilityResponse */
+        InputsAvailabilityResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["InputsAvailabilityOut"];
         };
         /** JobOut */
         JobOut: {
@@ -27776,6 +27852,99 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GraphRelatedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_screenshot_doubt_api_v1_intelligence_inputs_screenshot_doubt_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_handwritten_notes_api_v1_intelligence_inputs_handwritten_notes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_lecture_audio_api_v1_intelligence_inputs_lecture_audio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                aw_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputsAvailabilityResponse"];
                 };
             };
             /** @description Validation Error */

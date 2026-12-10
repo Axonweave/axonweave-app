@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { ScreenshotDoubt } from "@/features/intelligence/inputs/screenshot-doubt";
 import { DoubtActions } from "@/features/intelligence/tutor-policy/doubt-actions";
 import { Citations } from "./citations";
 import { Markdown } from "./markdown";
@@ -163,6 +164,7 @@ export function DoubtDialog({ doubt, streaming, onAsk, onClose }: Props) {
                     Send
                   </Button>
                 </div>
+                <ScreenshotDoubt />
                 {error && (
                   <p id="doubt-input-error" role="alert" className="text-destructive text-xs">
                     {error}
